@@ -3,7 +3,8 @@
 \caption{Part~A: Kernel Write-Amplification Telemetry on $2\text{M}$ Dirty Rows (\texttt{M4\_BASE} vs.\ \texttt{M4\_OPT}, Proving WAL/Redo \& Dirty-Page Flush Amplification Under $\ge 99.71\%$ Buffer Read Hit Ratio). Part~B: Hard-Cgroup Proportional Memory Parity Sensitivity ($65\%$ Buffer Rule Across $4$, $8$, and $16\text{ GiB}$ Container Limits; $N=3$ Reps/Cell, $180$ Verified Runs).}
 \label{tab:memsens}
 \scriptsize
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrr}
 \toprule
 \multicolumn{7}{c}{\textbf{Part A: Relational Kernel WAL / Redo, Data-Written, and Buffer-Pool Counter Diagnostics ($2\text{M}$ Rows)}} \\
@@ -36,5 +37,6 @@ MariaDB 12.3 & \texttt{M4\_OPT} & 4.24s & 221.9 & 106.3 & 100.00\% & 6,801 \\
 16 GiB (10649 MB) & \texttt{M4\_OPT} & 2.21s & 6.52s & 4.40s & 0.51s & 0.51s \\
 16 GiB (10649 MB) & \texttt{M6\_OPT} & 0.36s & 0.63s & 0.62s & 0.11s & 0.02s \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

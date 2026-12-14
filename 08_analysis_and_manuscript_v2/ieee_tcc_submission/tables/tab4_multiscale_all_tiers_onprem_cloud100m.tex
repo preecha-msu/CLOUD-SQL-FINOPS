@@ -1,9 +1,10 @@
 \begin{table*}[!t]
 \centering
-\caption{Complete Multi-Scale Median Latency Trajectories ($N=3$ Reps/Cell, $1{,}464$ Multi-Scale Runs) Across On-Premise ($1\text{M}$, $10\text{M}$, $50\text{M}$, $100\text{M}$ Rows), Dual-Cloud AMD N2D ($1\text{M}$, $10\text{M}$), and Live Google Cloud \texttt{n2-standard-8} Ultra-Scale ($10\text{M}$, $50\text{M}$, and $\mathbf{100\text{M}}$ Rows).}
+\caption{Complete Multi-Scale Median Latency Trajectories ($N=3$ Reps/Cell, $1{,}464$ Multi-Scale Runs) Across On-Premise ($1\text{M}$, $10\text{M}$, $50\text{M}$, $100\text{M}$ Rows), Dual-Cloud AMD N2D ($1\text{M}$, $10\text{M}$), and Live Google Cloud \texttt{n2-standard-8} Ultra-Scale ($10\text{M}$, $50\text{M}$, and $\mathbf{100\text{M}}$ Cold-Cache Rows Across PG17, MySQL~8.4, and DuckDB~2.0; `--' Denotes Engines Not Provisioned in the 3-Engine GCP Ultra-Scale Run).}
 \label{tab:multiscale}
-\fontsize{6.5pt}{7.8pt}\selectfont
+\scriptsize
 \setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
 \textbf{Module Spec (Scale Tiers \& Platform)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3 (PL-Compat)} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
@@ -46,5 +47,6 @@
 \texttt{M7\_OPT} (Cloud $1	ext{M} / 10	ext{M}$ (N2D)) & 3.10 / 12.08s & 22.05 / 235.12s & 22.81 / 243.79s & 1.05 / 4.54s & 11.76 / 3.79s \\
 \texttt{M7\_OPT} (Cloud $10	ext{M}/50	ext{M}/\mathbf{100	ext{M}}$ (GCP N2)) & 11.1 / 58.0 / \textbf{124.01s} & 98.9 / 504.9 / \textbf{1011.85s} & 230.5s / -- / -- & 4.9s / -- / -- & 1.5 / 7.4 / \textbf{15.43s} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

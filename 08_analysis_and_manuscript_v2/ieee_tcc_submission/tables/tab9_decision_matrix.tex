@@ -3,7 +3,8 @@
 \caption{Practitioner Workload-to-Engine Cloud FinOps Decision Matrix Derived From \FinOpsGrandTotalRuns{} Verified Open-Source Executions.}
 \label{tab:decision}
 \scriptsize
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{L{3.5cm}L{3.1cm}L{3.2cm}L{6.2cm}}
 \toprule
 \textbf{Enterprise Workload Archetype} & \textbf{Recommended Engine(s)} & \textbf{Anti-Pattern to Avoid} & \textbf{Empirical Justification \& Cloud FinOps Impact} \\
@@ -14,5 +15,6 @@ Selective indexed multi-table joins \& transactional ACID upserts (\texttt{TPC-H
 Long-horizon cloud SSD retention ($30\text{d}$--$1\text{yr}$ at $10^8$ rows) & \textbf{ClickHouse 24.8} (\texttt{ZSTD}) & Uncompressed PostgreSQL heap or synchronous InnoDB \texttt{LZ4} writes & ClickHouse \texttt{ZSTD} achieves $18.0\times$ compression ($5{,}343 \rightarrow 297\text{ MB}$), reducing 30-day disjoint \texttt{M7} TCO by $16.5\times$ ($\$0.9806 \rightarrow \$0.0596$). \\
 Legacy procedural \texttt{PL/SQL}-style package migration to zero-license OSS & \textbf{MariaDB 12.3} (PL-compat mode) or \textbf{PostgreSQL 17} & Row-by-row cursor loops \& two-pass \texttt{M4\_BASE} updates & MariaDB executes procedural package syntax natively; refactoring \texttt{M4} to single-pass CTAS cuts $100\text{M}$ runtime by $20.9\times$ ($7{,}508 \rightarrow 359\text{ s}$). \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

@@ -3,7 +3,8 @@
 \caption{Multi-Client Concurrency ($C \in \{1,4,8\}$, $N=5$/Cell, $450$ Runs): Median Throughput (\texttt{OnP/Intel-N2/AMD-N2D} QPS) With Client Tail Latency ($p_{95}$ \texttt{OnP/AMD-N2D} ms in Parentheses).}
 \label{tab:concurrency}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
 \textbf{Workload Mode ($C$)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3 (PL-Compat)} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
@@ -15,5 +16,6 @@
 \texttt{CONC\_MIXED\_RW} ($C=4$) & 79.5/26.2/8.6 (100/929ms) & 31.8/21.3/24.4 (251/326ms) & 9.8/29.5/26.2 (815/304ms) & 170.3/128.9/104.8 (46/75ms) & 265.3/54.9/13.1 (26/565ms) \\
 \texttt{CONC\_MIXED\_RW} ($C=8$) & 105.4/40.3/14.3 (150/1112ms) & 48.1/30.1/32.5 (330/489ms) & 13.5/37.1/36.4 (1180/437ms) & 200.3/152.0/161.3 (77/96ms) & 386.4/100.2/26.2 (37/565ms) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

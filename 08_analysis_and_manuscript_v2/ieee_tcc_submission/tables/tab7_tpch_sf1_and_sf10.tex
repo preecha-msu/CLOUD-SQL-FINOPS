@@ -3,7 +3,8 @@
 \caption{Out-of-Sample TPC-H Generalization Across $\text{SF}=1$ ($6.0\text{M}$ \texttt{lineitem} Rows, $N=5$/Cell, $450$ Runs: \texttt{OnP / Intel-N2 / AMD-N2D}) and Extended Big-Data $\text{SF}=10$ ($60.0\text{M}$ \texttt{lineitem} Rows, $90$ Runs: \texttt{Cold / Warm} Seconds).}
 \label{tab:tpch}
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
 \textbf{Query \& Scale Tier} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3 (PL-Compat)} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
@@ -26,5 +27,6 @@
 \texttt{TPCH\_RF1} ($\text{SF}=1$ OnP/N2/N2D) & 0.20 / 0.64 / 2.34s & 0.50 / 0.69 / 0.76s & 0.36 / 0.65 / 0.59s & 0.35 / 0.74 / 0.72s & 0.34 / 2.28 / 9.64s \\
 \texttt{TPCH\_RF1} (\textbf{$\text{SF}=10$ Cold/Warm}) & \textbf{0.18 / 0.15s} & \textbf{0.65 / 0.55s} & \textbf{0.97 / 0.70s} & \textbf{0.18 / 0.13s} & \textbf{0.04 / 0.04s} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

@@ -3,7 +3,8 @@
 \caption{Hardware Platforms, Five-Engine Parity Controls (Including Non-Procedural Baseline Semantics), and Two-Dimensional Workload Taxonomy (\texttt{M1}--\texttt{M7}).}
 \label{tab:taxonomy}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llL{4.7cm}L{4.8cm}l}
 \toprule
 \textbf{Platform / Module} & \textbf{Specification / Axis} & \textbf{Configuration or Baseline Pattern (\texttt{\_BASE})} & \textbf{Durability or Refactored Pattern (\texttt{\_OPT})} & \textbf{Corpus / FinOps Driver} \\
@@ -20,5 +21,6 @@ GCE AMD (\texttt{N2D}) & \texttt{n2d-standard-8} (EPYC Milan) & $8$ vCPUs, $32\t
 \texttt{M6} (Skewed Join) & 80/20 Zipfian Join & Repeated uncached dimension lookup on 80/20 keys & Pre-aggregated hash / dictionary-encoded join & Hash probe memory locality \\
 \texttt{M7} (Compression) & Persistent SSD TCO & Uncompressed heap / InnoDB / MergeTree layout & \texttt{LZ4} page (MySQL/MariaDB) or \texttt{ZSTD} columnar codec & Post-job \texttt{pd-ssd} (\$/GB-mo) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

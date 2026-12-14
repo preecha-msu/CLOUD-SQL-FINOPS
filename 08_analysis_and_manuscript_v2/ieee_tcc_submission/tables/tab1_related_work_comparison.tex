@@ -3,7 +3,8 @@
 \caption{Comparison of \textbf{PLSQL-FINOPS} With Representative Cloud Workflow Cost, Procedural Compilation, and Analytical Database Benchmarking Studies.}
 \label{tab:related}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{L{3.2cm}L{2.3cm}ccccccL{3.5cm}}
 \toprule
 \textbf{Study / Framework} & \textbf{Engines Evaluated} & \textbf{Proc./Set} & \textbf{JSON/Parq.} & \textbf{WAL/Buf.} & \textbf{Cgroup} & \textbf{Disjoint} & \textbf{Dual-Arch} & \textbf{Max Empirical Scale \& Scope} \\
@@ -19,5 +20,6 @@ Wang et al.\ \cite{wang2023reproducible} & Containerized cloud jobs & -- & -- & 
 \midrule
 \textbf{PLSQL-FINOPS (This Work)} & \textbf{5 OSS Engines (PG17, MySQL~8.4, MariaDB~12.3, ClickHouse~24.8, DuckDB~2.0)} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7}) & \textbf{\checkmark} (\texttt{M3}, \texttt{M4}) & \textbf{\checkmark} (WAL, Redo, Hit\%) & \textbf{\checkmark} ($4/8/16\text{ GiB}$) & \textbf{\checkmark} (Zero Double-Count + CUD) & \textbf{\checkmark} (OnP + Intel N2 + AMD N2D) & \textbf{$10^5$--$10^8$ rows On-Prem \& Cloud, $\text{TPC-H SF}=1/10$ ($60\text{M}$), $C=1..8$ (\FinOpsGrandTotalRuns{} runs)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
