@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering
+\caption{Comparison of \textbf{PLSQL-FINOPS} With Representative Cloud Workflow Cost, Procedural Compilation, and Analytical Database Benchmarking Studies.}
+\label{tab:related}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{L{3.2cm}L{2.3cm}ccccccL{3.5cm}}
+\toprule
+\textbf{Study / Framework} & \textbf{Engines Evaluated} & \textbf{Proc./Set} & \textbf{JSON/Parq.} & \textbf{WAL/Buf.} & \textbf{Cgroup} & \textbf{Disjoint} & \textbf{Dual-Arch} & \textbf{Max Empirical Scale \& Scope} \\
+ & & \textbf{Refactor} & \textbf{\& Dirty PII} & \textbf{Telemetry} & \textbf{Sensitivity} & \textbf{FinOps} & \textbf{Cloud} & \\
+\midrule
+Zhou \& He \cite{zhou2014transformation} & Cloud workflow tasks & -- & -- & -- & -- & Partial & -- & Workflow DAG monetary transformations \\
+Karagiannis et al.\ \cite{karagiannis2013scheduling} & ETL pipeline operators & -- & -- & -- & Partial & -- & -- & Multi-objective memory vs.\ latency ETL \\
+Duta et al.\ \cite{duta2020compiling} & PostgreSQL (PL/pgSQL) & \checkmark & -- & -- & -- & -- & -- & Procedural UDF-to-SQL compilation \\
+Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & Embedded/RDBMS OLAP & -- & Partial & -- & \checkmark & -- & -- & Fair benchmarking pitfalls \& DuckDB design \\
+Leis et al.\ \cite{leis2015good} & Relational join engines & -- & -- & Partial & -- & -- & -- & Join-order optimizer cardinality benchmark \\
+Schulze et al.\ \cite{schulze2024clickhouse} & ClickHouse MergeTree & -- & \checkmark & Partial & -- & -- & Partial & Columnar cloud OLAP \& codec architecture \\
+Wang et al.\ \cite{wang2023reproducible} & Containerized cloud jobs & -- & -- & -- & -- & -- & Partial & Portable cloud analytics reproducibility \\
+\midrule
+\textbf{PLSQL-FINOPS (This Work)} & \textbf{5 OSS Engines (PG17, MySQL~8.4, MariaDB~12.3, ClickHouse~24.8, DuckDB~2.0)} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7}) & \textbf{\checkmark} (\texttt{M3}, \texttt{M4}) & \textbf{\checkmark} (WAL, Redo, Hit\%) & \textbf{\checkmark} ($4/8/16\text{ GiB}$) & \textbf{\checkmark} (Zero Double-Count + CUD) & \textbf{\checkmark} (OnP + Intel N2 + AMD N2D) & \textbf{$10^5$--$10^8$ rows On-Prem \& Cloud, $\text{TPC-H SF}=1/10$ ($60\text{M}$), $C=1..8$ (\FinOpsGrandTotalRuns{} runs)} \\
+\bottomrule
+\end{tabular}
+\end{table*}

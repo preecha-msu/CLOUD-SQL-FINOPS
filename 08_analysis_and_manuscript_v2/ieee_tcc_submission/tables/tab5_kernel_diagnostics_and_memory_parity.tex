@@ -1,0 +1,40 @@
+\begin{table*}[!t]
+\centering
+\caption{Part~A: Kernel Write-Amplification Telemetry on $2\text{M}$ Dirty Rows (\texttt{M4\_BASE} vs.\ \texttt{M4\_OPT}, Proving WAL/Redo \& Dirty-Page Flush Amplification Under $\ge 99.71\%$ Buffer Read Hit Ratio). Part~B: Hard-Cgroup Proportional Memory Parity Sensitivity ($65\%$ Buffer Rule Across $4$, $8$, and $16\text{ GiB}$ Container Limits; $N=3$ Reps/Cell, $180$ Verified Runs).}
+\label{tab:memsens}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+\multicolumn{7}{c}{\textbf{Part A: Relational Kernel WAL / Redo, Data-Written, and Buffer-Pool Counter Diagnostics ($2\text{M}$ Rows)}} \\
+\midrule
+\textbf{Engine} & \textbf{Variant} & \textbf{Elapsed} & \textbf{WAL/Redo (MB)} & \textbf{Data Written (MB)} & \textbf{Buffer Hit Ratio} & \textbf{Flushed Pages / Mutated Tuples} \\
+\midrule
+PG 17.12 & \texttt{M4\_BASE} & 4.07s & 554.8 & 554.8 & 99.71\% & 2,000,000 \\
+PG 17.12 & \texttt{M4\_OPT} & 0.96s & 261.8 & 261.8 & 99.97\% & 1 \\
+MySQL 8.4 & \texttt{M4\_BASE} & 8.92s & 457.9 & 792.8 & 100.00\% & 19,576 \\
+MySQL 8.4 & \texttt{M4\_OPT} & 4.67s & 275.9 & 385.5 & 100.00\% & 6,074 \\
+MariaDB 12.3 & \texttt{M4\_BASE} & 7.48s & 1282.2 & 33.1 & 100.00\% & 2,092 \\
+MariaDB 12.3 & \texttt{M4\_OPT} & 4.24s & 221.9 & 106.3 & 100.00\% & 6,801 \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part B: Hard-Cgroup Proportional Memory Sensitivity ($4 / 8 / 16\text{ GiB}$ Total Container Cap, $180$ Runs)}} \\
+\midrule
+\textbf{Cgroup Cap (65\% Buf.)} & \textbf{Spec} & \textbf{PG17} & \textbf{MySQL 8.4} & \textbf{MariaDB 12.3} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
+\midrule
+4 GiB (2662 MB) & \texttt{M1\_OPT} & 0.36s & 1.22s & 1.15s & 0.13s & 0.03s \\
+4 GiB (2662 MB) & \texttt{M4\_BASE} & 3.28s & 9.30s & 7.69s & 0.38s & 0.48s \\
+4 GiB (2662 MB) & \texttt{M4\_OPT} & 2.17s & 5.83s & 4.41s & 0.48s & 0.46s \\
+4 GiB (2662 MB) & \texttt{M6\_OPT} & 0.36s & 0.65s & 0.61s & 0.11s & 0.02s \\
+\midrule
+8 GiB (5324 MB) & \texttt{M1\_OPT} & 0.37s & 1.39s & 1.18s & 0.12s & 0.02s \\
+8 GiB (5324 MB) & \texttt{M4\_BASE} & 3.24s & 9.28s & 7.53s & 0.36s & 0.48s \\
+8 GiB (5324 MB) & \texttt{M4\_OPT} & 2.16s & 5.74s & 4.48s & 0.49s & 0.47s \\
+8 GiB (5324 MB) & \texttt{M6\_OPT} & 0.35s & 0.63s & 0.60s & 0.12s & 0.02s \\
+\midrule
+16 GiB (10649 MB) & \texttt{M1\_OPT} & 0.37s & 1.19s & 1.19s & 0.13s & 0.02s \\
+16 GiB (10649 MB) & \texttt{M4\_BASE} & 3.28s & 9.36s & 7.48s & 0.37s & 0.56s \\
+16 GiB (10649 MB) & \texttt{M4\_OPT} & 2.21s & 6.52s & 4.40s & 0.51s & 0.51s \\
+16 GiB (10649 MB) & \texttt{M6\_OPT} & 0.36s & 0.63s & 0.62s & 0.11s & 0.02s \\
+\bottomrule
+\end{tabular}
+\end{table*}

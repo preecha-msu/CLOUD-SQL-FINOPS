@@ -1,10 +1,9 @@
 Dear Editor-in-Chief,
-IEEE Transactions on Cloud Computing,
 
-Please find enclosed our original regular paper manuscript entitled "PLSQL-FINOPS: Empirical Cost-Performance and Cross-Architecture Benchmarking of Five Open-Source Database Engines Across On-Premise and Dual-Architecture Google Cloud" for consideration for publication in IEEE Transactions on Cloud Computing.
+Please find enclosed our original regular paper manuscript entitled "PLSQL-FINOPS: Empirical Cost-Performance and Cross-Architecture Benchmarking of Five Open-Source Database Engines Up to 10^8 Rows Across On-Premise and Google Cloud" for consideration for publication.
 
-All benchmark harnesses, Terraform configurations, raw telemetry CSVs (4,380 verified executions across PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3, ClickHouse 24.8, and DuckDB 2.0), synthesized statistical macros, and SHA-256 manifests are publicly archived at:
-https://github.com/preecha-msu/PLSQL-FINOPS (release tag v2.0.0-ieee-tcc, commit d86700e).
+All @sha256-pinned container manifests, Terraform configurations, 17 raw telemetry CSVs (4,872 verified real executions across PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3 ORACLE mode, ClickHouse 24.8, and DuckDB 2.0, including kernel WAL/redo diagnostics, 4/8/16 GiB hard-cgroup memory sensitivity, 60M-row TPC-H SF=10, and 100M-row on-premise and Google Cloud runs), statistical scripts, and SHA-256 checksums are publicly archived under the MIT License at:
+https://github.com/preecha-msu/PLSQL-FINOPS (commit 95ef65b).
 
 We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. This research was financially supported by Mahasarakham University, and the author declares no conflicts of interest.
 
