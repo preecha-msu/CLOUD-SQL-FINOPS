@@ -1,0 +1,43 @@
+{
+  "bq_tables_found": [],
+  "bq_rows": [],
+  "cross_arch_spearman": {
+    "ONPREM_vs_N2_INTEL": {
+      "n_cells": 236,
+      "spearman_rho": 0.833,
+      "kendall_tau": 0.6779,
+      "p_value": 4.522765882942376e-62,
+      "median_latency_ratio_b_over_a": 2.126
+    },
+    "ONPREM_vs_N2D_AMD": {
+      "n_cells": 236,
+      "spearman_rho": 0.7303,
+      "kendall_tau": 0.5706,
+      "p_value": 1.3418117805237206e-40,
+      "median_latency_ratio_b_over_a": 1.923
+    },
+    "N2_INTEL_vs_N2D_AMD": {
+      "n_cells": 236,
+      "spearman_rho": 0.9156,
+      "kendall_tau": 0.7825,
+      "p_value": 1.4128330620218217e-94,
+      "median_latency_ratio_b_over_a": 0.991
+    }
+  },
+  "GCE_N2_INTEL_PDSSD": {
+    "runs": 1332,
+    "pure_kernel_s": 8594.37,
+    "active_vm_window_hr": 4.089,
+    "hourly_all_in_usd": 0.57374,
+    "pure_kernel_usd": 1.3697,
+    "modeled_vm_window_usd": 2.346
+  },
+  "GCE_N2D_AMD_PDSSD": {
+    "runs": 1332,
+    "pure_kernel_s": 8996.47,
+    "active_vm_window_hr": 4.504,
+    "hourly_all_in_usd": 0.51646,
+    "pure_kernel_usd": 1.2906,
+    "modeled_vm_window_usd": 2.3264
+  }
+}

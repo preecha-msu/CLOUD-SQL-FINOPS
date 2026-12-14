@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Empirical $10^8$-Row ($100\text{M}$) Median Latency and Amortized Cloud FinOps Cost (\texttt{n2d-standard-8} + $500\text{ GB pd-ssd}$, Including 30-Day Compressed Storage on \texttt{M7}; $*$ Marks Non-Dominated 2D Pareto-Optimal Engines).}
+\label{tab:finops100m}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{l|rrrrr|rrrrr}
+\toprule
+\textbf{Spec} & \multicolumn{5}{c|}{\textbf{Median Execution Latency at $10^8$ Rows}} & \multicolumn{5}{c}{\textbf{Cloud FinOps Batch + 30d Storage Cost (USD)}} \\
+ & PG17 & MySQL & MariaDB & ClickH. & DuckDB & PG17 & MySQL & MariaDB & ClickH. & DuckDB \\
+\midrule
+\texttt{M1\_OPT} & 96.28s & 221.98s & 175.04s & 12.75s & 10.43s* & \$0.0138 & \$0.0319 & \$0.0251 & \$0.0018 & \$0.0015 \\
+\texttt{M2\_OPT} & 9.30s & 58.22s & 698.12s & 1.07s & 1.04s* & \$0.0013 & \$0.0083 & \$0.1002 & \$0.0001 & \$0.0001 \\
+\texttt{M3\_OPT} & 16.71s & 22.39s & 15.36s & 2.54s* & 2.99s & \$0.0024 & \$0.0032 & \$0.0022 & \$0.0004 & \$0.0004 \\
+\texttt{M4\_BASE} & 670.32s & 8742.71s & 7507.81s & 60.07s* & 88.64s & \$0.0962 & \$1.2542 & \$1.0771 & \$0.0086 & \$0.0127 \\
+\texttt{M4\_OPT} & 200.65s & 3661.46s & 358.98s & 56.18s & 40.20s* & \$0.0288 & \$0.5253 & \$0.0515 & \$0.0081 & \$0.0058 \\
+\texttt{M5\_BASE} & 32.41s & 369.44s & 517.02s & 1.37s* & 5.57s & \$0.0046 & \$0.0530 & \$0.0742 & \$0.0002 & \$0.0008 \\
+\texttt{M5\_OPT} & 16.03s & 509.28s & 409.69s & 0.67s* & 2.90s & \$0.0023 & \$0.0731 & \$0.0588 & \$0.0001 & \$0.0004 \\
+\texttt{M6\_OPT} & 130.63s & 535.82s & 3142.80s & 14.14s & 7.30s* & \$0.0187 & \$0.0769 & \$0.4509 & \$0.0020 & \$0.0010 \\
+\texttt{M7\_BASE} & 102.99s & 478.70s & 214.02s & 34.02s* & 11.35s* & \$1.4135 & \$1.5428 & \$1.5111 & \$0.9806 & \$1.0822 \\
+\texttt{M7\_OPT} & 80.22s & 1471.70s & 1879.37s & 37.65s* & 12.07s* & \$1.4103 & \$0.7714 & \$0.8393 & \$0.0596 & \$0.3084 \\
+\bottomrule
+\end{tabular}
+\end{table*}

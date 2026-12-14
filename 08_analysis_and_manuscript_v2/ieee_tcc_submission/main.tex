@@ -1,0 +1,184 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\ifCLASSOPTIONcompsoc
+  \usepackage[nocompress]{cite}
+\else
+  \usepackage{cite}
+\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\input{finops_v2_verified_macros.tex}
+
+\sloppy
+\emergencystretch=3em
+
+\markboth{IEEE TRANSACTIONS ON CLOUD COMPUTING}%
+{Noiumkar: PLSQL-FINOPS Empirical Cost--Performance and Cross-Architecture Cloud Benchmark}
+
+\setcounter{dbltopnumber}{3}
+\setcounter{topnumber}{3}
+\renewcommand{\dbltopfraction}{0.94}
+\renewcommand{\topfraction}{0.94}
+\renewcommand{\dblfloatpagefraction}{0.82}
+\renewcommand{\textfraction}{0.05}
+\begin{document}
+
+\title{PLSQL-FINOPS: Empirical Cost--Performance and Cross-Architecture Benchmarking of Five Open-Source Database Engines Across On-Premise and Dual-Architecture Google Cloud}
+
+\author{Preecha~Noiumkar%
+\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem P. Noiumkar is with the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Kham Riang, Kantharawichai, Maha Sarakham 44150, Thailand. E-mail: preecha.n@msu.ac.th.}%
+\thanks{This research project was financially supported by Mahasarakham University. Reproducible container manifests, benchmark harnesses, raw telemetry CSVs, and SHA-256 audit files are publicly archived at \texttt{https://github.com/preecha-msu/PLSQL-FINOPS}.}}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+Enterprises migrating batch relational and analytical workloads ($10^5$ to $10^8$ rows) onto public clouds face complex Cloud FinOps trade-offs spanning compute runtime, buffer-pool eviction, physical storage compression, concurrency, and processor microarchitecture. We present \textbf{PLSQL-FINOPS}, a reproducible empirical benchmark and Cloud FinOps evaluation of \FinOpsEngineCount{} open-source database engines---PostgreSQL~17.12, MySQL~8.4.9, MariaDB~12.3 (\texttt{ORACLE} mode), ClickHouse~24.8, and DuckDB~2.0---across seven workload modules (\texttt{M1}--\texttt{M7}), out-of-sample TPC-H ($\text{SF}=1$), multi-client concurrency ($C \in \{1,4,8\}$), and scale tiers up to $10^8$ rows. All \FinOpsTotalRuns{} real executions (\FinOpsOnPremRuns{} on-premise and \FinOpsCloudTotalRuns{} across Google Compute Engine \texttt{n2-standard-8} Intel Cascade Lake and \texttt{n2d-standard-8} AMD EPYC Milan instances with \texttt{500~GB pd-ssd} in \texttt{asia-southeast1-b}) enforce locked $16.0\text{ GiB}$ memory budgets, durable \texttt{fsync}, and SHA-256 verification. Paired Wilcoxon tests with Holm--Bonferroni correction confirm significant refactoring speedups up to $103.7\times$ at $500\text{K}$ rows and $20.9\times$ on $10^8$-row dirty-data transformations, while ClickHouse and DuckDB compress $10^8$-row footprints by $94.4\%$ and $71.6\%$. Cross-architecture rankings remain highly stable across \FinOpsCrossArchCells{} cells (Spearman $\rho = \FinOpsRhoOnPremIntel{}$ on-premise vs.\ Intel N2; $\rho = \FinOpsRhoOnPremAmd{}$ vs.\ AMD N2D; $\rho = \FinOpsRhoIntelAmd{}$ Intel vs.\ AMD).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cloud FinOps, empirical database benchmark, columnar vs.\ row-store execution, storage compression, cross-architecture cloud evaluation.
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+\IEEEpeerreviewmaketitle
+
+\IEEEraisesectionheading{\section{Introduction}\label{sec:intro}}
+\IEEEPARstart{M}{onetary} cost predictability and execution efficiency are primary architectural concerns when modernizing enterprise relational and procedural data pipelines onto public cloud infrastructures \cite{zhou2014transformation,ferretti2014qos,wang2023reproducible}. While petabyte-scale unstructured pipelines rely on distributed multi-cloud Spark schedulers and decoupled data lakehouses \cite{rajput2024spark,harby2025datalakehouse}, operational batch workloads in banking, telecommunications, healthcare, and public-sector systems predominantly process $10^5$ to $10^8$ structured or semi-structured rows per batch \cite{hashem2015rise,sivarajah2017critical}. Migrating such workloads to zero-license open-source database engines eliminates proprietary core-licensing fees, yet elastic cloud expenditure remains governed by wall-clock instance hours, storage I/O amplification, network egress, and monthly persistent SSD footprint \cite{yu2022microscaler,zhang2022mark,liu2023placement}.
+
+Existing cloud database studies largely examine macro-level workflow scheduling \cite{zhou2014transformation,rajput2024spark}, isolated procedural compilation \cite{duta2020compiling,myalapalli2015high}, or single-engine analytical microbenchmarks \cite{raasveldt2019duckdb,schulze2024clickhouse}. Practitioners lack a controlled, multi-architecture empirical benchmark comparing modern row-oriented transactional engines (PostgreSQL~17, MySQL~8.4, and MariaDB~12.3 operating in \texttt{sql\_mode='ORACLE'}) against vectorized columnar engines (ClickHouse~24.8 and DuckDB~2.0) under identical memory and durability constraints across local NVMe and dual-vendor cloud virtual machines.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig0_workflow_5engines_dualcloud.pdf}
+\caption{End-to-end \textbf{PLSQL-FINOPS} experimental architecture spanning canonical data generation ($10^5$--$10^8$ rows), strict $16.0\text{ GiB}$ ceteris paribus parity controls, five open-source database engines, and dual-architecture Google Cloud (\texttt{n2-standard-8} Intel vs.\ \texttt{n2d-standard-8} AMD) FinOps auditing.}
+\label{fig:workflow}
+\end{figure*}
+
+Following Design Science Research \cite{hevner2004design} and formal taxonomy development \cite{nickerson2013method}, this paper makes four contributions (Fig.~\ref{fig:workflow}):
+\begin{enumerate}
+  \item \textbf{Two-Dimensional Procedural-to-FinOps Taxonomy:} We formalize seven workload modules (\texttt{M1}--\texttt{M7}) mapping procedural vs.\ set-based batching, data gravity, JSON/Parquet analytics, dirty-data/PII routing, parallel aggregation, Zipfian skewed joins, and physical compression to cloud billing primitives (Table~\ref{tab:taxonomy}).
+  \item \textbf{Multi-Day \& Dual-Cloud Empirical Corpus (\FinOpsTotalRuns{} Runs):} We execute \FinOpsOnPremRuns{} on-premise runs up to $10^8$ rows and \FinOpsCloudTotalRuns{} cloud parity runs split across Intel Cascade Lake (\texttt{n2-standard-8}) and AMD EPYC Milan (\texttt{n2d-standard-8}) with \texttt{500~GB pd-ssd}.
+  \item \textbf{Out-of-Sample \& Concurrency Generalization:} Beyond \texttt{M1}--\texttt{M7}, we evaluate six TPC-H ($\text{SF}=1$) analytical/refresh workloads ($450$ runs) and multi-client concurrency ($C \in \{1,4,8\}$, $450$ runs).
+  \item \textbf{Parametric Cloud FinOps \& Pareto Frontiers:} We derive 2D latency-versus-cost Pareto frontiers at $10^8$ rows and quantify cross-architecture rank stability across \FinOpsCrossArchCells{} paired cells.
+\end{enumerate}
+
+\input{tables/tab1_taxonomy_parity.tex}
+
+\section{Related Work and Cloud FinOps Formulation}\label{sec:related}
+Cloud cost optimization research in \textit{IEEE Transactions on Cloud Computing} has established transformation-based workflow monetary optimization \cite{zhou2014transformation}, multi-user cloud SQL service architectures \cite{ferretti2014qos}, SLO-aware batching and autoscaling \cite{yu2022microscaler,zhang2022mark}, data placement for cloud federation \cite{liu2023placement}, and reproducible containerized cloud analytics \cite{wang2023reproducible}. Concurrently, database systems research has demonstrated major execution gains by lifting procedural PL/SQL loops into set-oriented relational plans \cite{duta2020compiling,myalapalli2015high,karagiannis2013scheduling} and by adopting vectorized columnar execution in embeddable (DuckDB \cite{raasveldt2019duckdb}) and server-grade (ClickHouse \cite{schulze2024clickhouse}) engines, as well as variety-aware JSON processing \cite{gallinucci2019approximate}.
+
+To connect database kernel telemetry to cloud unit economics, let a workload execution record $\mathbf{r} = \langle t_{\mathrm{elap}}, t_{\mathrm{cpu}}, M_{\mathrm{rss}}, D_{\mathrm{disk}}, V_{\mathrm{egr}} \rangle$ denote wall-clock latency (seconds), container cgroup CPU time, peak memory, persistent table footprint (MB), and external wire egress (MB). On a dedicated cloud VM of hourly compute rate $R_{\mathrm{vm}}^{(a)}$ for architecture $a \in \{\text{Intel-N2}, \text{AMD-N2D}\}$ with attached SSD capacity $S_{\mathrm{ssd}}$ (GB) billed at monthly rate $R_{\mathrm{ssd}}$ (amortized over $730\text{ hr/mo}$), the all-in hourly testbed rate is:
+\begin{equation}\label{eq:hourly}
+R_{\mathrm{all\text{-}in}}^{(a)} = R_{\mathrm{vm}}^{(a)} + \frac{S_{\mathrm{ssd}} R_{\mathrm{ssd}} + S_{\mathrm{boot}} R_{\mathrm{boot}}}{730}.
+\end{equation}
+For a batch transformation executing in $t_{\mathrm{elap}}$ seconds and retaining compressed output volume $D_{\mathrm{disk}}$ (MB) over horizon $H_{\mathrm{ret}}$ months with external egress rate $R_{\mathrm{egr}}$ (\$/GB), total workload FinOps cost is:
+\begin{equation}\label{eq:finops}
+C_{\mathrm{FinOps}}^{(a)}(\mathbf{r}) = R_{\mathrm{all\text{-}in}}^{(a)} \cdot \frac{t_{\mathrm{elap}}}{3600} + \frac{D_{\mathrm{disk}}}{1024} R_{\mathrm{ssd}} H_{\mathrm{ret}} + \frac{V_{\mathrm{egr}}}{1024} R_{\mathrm{egr}}.
+\end{equation}
+In Google Cloud \texttt{asia-southeast1} (Singapore), published on-demand rates yield $R_{\mathrm{all\text{-}in}}^{(\text{Intel-N2})} = \$0.5737/\text{hr}$ ($R_{\mathrm{vm}} = \$0.44264/\text{hr}$) and $R_{\mathrm{all\text{-}in}}^{(\text{AMD-N2D})} = \$0.5165/\text{hr}$ ($R_{\mathrm{vm}} = \$0.38536/\text{hr}$, a $10.0\%$ all-in hourly discount on AMD EPYC).
+
+\section{Experimental Design and Ceteris Paribus Controls}\label{sec:design}
+All five open-source engines are deployed via digest-pinned Docker containers (\texttt{@sha256}) with cgroup limits locking container memory and tuning internal memory pools to exactly $16.0\text{ GiB}$ (\texttt{shared\_buffers}+\texttt{work\_mem} budget in PostgreSQL~17.12; \texttt{innodb\_buffer\_pool\_size=16G} in MySQL~8.4.9 and MariaDB~12.3 with \texttt{sql\_mode=ORACLE}; \texttt{max\_server\_memory\_usage=16G} in ClickHouse~24.8; \texttt{memory\_limit='16GB'} and \texttt{threads=8} in DuckDB~2.0). Full ACID durability (\texttt{fsync=on}, \texttt{innodb\_flush\_log\_at\_trx\_commit=1}, \texttt{sync\_binlog=1}) is enforced across all transactional engines, and only a single engine container runs at any instant to eliminate cross-daemon CPU or I/O contention.
+
+Datasets are synthesized deterministically from fixed seeds with $80/20$ Zipfian key skew across $50{,}000$ master accounts and $5\%$ injected dirty/malformed records in \texttt{M4}. Every execution verifies row counts and exact financial decimal checksums before recording cgroup v2 CPU, memory, and storage telemetry.
+
+\input{tables/tab2_core500k_3envs.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_core500k_5engines_speedup.pdf}
+\caption{Core $500\text{K}$-row optimization speedup (\texttt{\_BASE} / \texttt{\_OPT}, log scale) across five open-source engines and seven modules (\texttt{M1}--\texttt{M7}) on-premise ($N=10$ randomized blocks per cell).}
+\label{fig:core_speedup}
+\end{figure*}
+
+\section{Core 500K Statistical Evaluation Across Three Architectures}\label{sec:core}
+To guard against temporal drift and cache ordering bias, the Core $500\text{K}$ campaign executes $10$ randomized block repetitions across all $72$ engine--variant cells in each environment ($720 \times 3 = 2{,}160$ runs; Table~\ref{tab:core500k} and Fig.~\ref{fig:core_speedup}), spanning multi-day execution on-premise alongside dedicated cloud runs on GCE \texttt{n2-standard-8} and \texttt{n2d-standard-8}.
+
+Because two-sided paired Wilcoxon signed-rank tests at $N=10$ have a discrete minimum raw $p$-value of $2/2^{10} = 0.001953$ \cite{wilcoxon1945individual}, we apply Holm--Bonferroni step-down correction \cite{holm1979simple} both per engine family ($m=7$ modules, minimum adjusted $p_{\mathrm{Holm}} = 0.0137$) and pooled across all three architectures ($N=30$ paired observations per cell, global $m=35$). Statistically significant improvements ($p_{\mathrm{Holm}} < 0.05$) hold for \FinOpsCoreSigOnPrem{} cells on-premise (all with disjoint 95\% bootstrap confidence intervals), \FinOpsCoreSigIntel{} on Intel N2, \FinOpsCoreSigAmd{} on AMD N2D, and \FinOpsPooledSigThirtyFive{} globally under pooled $35$-test correction. Vectorized bulk ingestion (\texttt{M1}) yields speedups of $103.7\times$ on DuckDB and $11.4\times$ on ClickHouse on-premise ($17.8\times$ and $9.3\times$ on AMD N2D), while co-located aggregation (\texttt{M2}) accelerates MySQL~8.4 by $16.0\times$ on-premise and MariaDB~12.3 by $7.9\times$ on AMD N2D.
+
+\section{Multi-Scale Trajectory Up to $10^8$ Rows and Cloud FinOps Frontiers}\label{sec:multiscale}
+Scaling across $10^6$, $10^7$, $5 \times 10^7$, and $10^8$ rows ($624$ on-premise runs plus $624$ dual-cloud runs at $10^6$--$10^7$ rows; Tables~\ref{tab:multiscale}--\ref{tab:finops100m} and Figs.~\ref{fig:100m_lat}--\ref{fig:pareto}) exposes a sharp regime transition once working sets exceed the $16.0\text{ GiB}$ buffer budget.
+
+\input{tables/tab3_multiscale_trajectory.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_100m_latency_5engines.pdf}
+\caption{Execution latency at $10^8$ rows ($100\text{M}$) across optimized modules (\texttt{M1\_OPT}--\texttt{M7\_OPT}) under a locked $16.0\text{ GiB}$ memory budget.}
+\label{fig:100m_lat}
+\end{figure*}
+
+\input{tables/tab4_100m_finops_pareto.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_m4_speedup_and_m7_storage_100m.pdf}
+\caption{Out-of-buffer regime at $10^8$ rows: (a)~\texttt{M4} dirty-data and SHA-256 PII masking speedup (\texttt{M4\_BASE}/\texttt{M4\_OPT}); (b)~\texttt{M7} physical storage footprint (MB) before and after native compression.}
+\label{fig:m4_m7}
+\end{figure*}
+
+\textbf{InnoDB Undo/Eviction Thrashing vs.\ Single-Pass Set Routing (\texttt{M4} at $10^8$ Rows):} Executing two-pass in-place \texttt{DELETE}/\texttt{UPDATE} (\texttt{M4\_BASE}) over $10^8$ dirty rows triggers severe B+Tree random page eviction and undo-log amplification in MariaDB ($7{,}507.81\text{ s}$, $\$1.0771$/batch) and MySQL ($8{,}742.71\text{ s}$, $\$1.2542$/batch). Refactoring into single-pass set routing with inline SHA-256 masking (\texttt{M4\_OPT}) accelerates MariaDB by $20.91\times$ ($358.98\text{ s}$), PostgreSQL~17 by $3.34\times$ ($670.32 \rightarrow 200.65\text{ s}$), MySQL~8.4 by $2.39\times$, and DuckDB by $2.20\times$ ($40.20\text{ s}$, $\$0.0058$/batch; Fig.~\ref{fig:m4_m7}a).
+
+\textbf{Columnar vs.\ Row-Page Compression (\texttt{M7}):} At $10^8$ rows (Fig.~\ref{fig:m4_m7}b), ClickHouse \texttt{ZSTD} reduces persistent disk usage from $5{,}342.8\text{ MB}$ to $297.0\text{ MB}$ ($-94.4\%$) in $37.65\text{ s}$, lowering combined compute plus 30-day \texttt{pd-ssd} retention cost from $\$0.9806$ to $\$0.0596$ ($-93.9\%$). DuckDB achieves $1{,}679.5\text{ MB}$ ($-71.6\%$) in $12.07\text{ s}$ ($\$0.3084$). Conversely, InnoDB page compression in MySQL and MariaDB saves $61.5\%$--$62.0\%$ disk space but inflates write latency to $1{,}471.70\text{ s}$ and $1{,}879.37\text{ s}$, whereas PostgreSQL~17 heap storage shows negligible compression on fixed-width numeric/timestamp tuples ($7{,}659.5\text{ MB}$) because TOAST targets oversized varlena attributes.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_finops_2d_pareto_100m.pdf}
+\caption{Two-dimensional Cloud FinOps cost--latency distribution across optimized $10^8$-row workloads.}
+\label{fig:pareto}
+\end{figure}
+
+\section{Out-of-Sample TPC-H, Concurrency, and Cross-Architecture Parity}\label{sec:generalization}
+\textbf{Out-of-Sample TPC-H ($\text{SF}=1$):} Across $450$ executions of \texttt{Q1}, \texttt{Q3}, \texttt{Q5}, \texttt{Q6}, \texttt{Q12}, and bulk refresh \texttt{RF1} ($\approx 6 \times 10^6$ \texttt{lineitem} rows; Table~\ref{tab:tpch}), vectorized columnar engines consistently outperform row stores by $10\times$--$60\times$ on scan- and join-heavy queries while maintaining identical financial checksums across all three hardware platforms.
+
+\input{tables/tab5_tpch_sf1.tex}
+
+\textbf{Multi-Client Concurrency ($C \in \{1,4,8\}$):} Across $450$ concurrency sessions (Table~\ref{tab:concurrency} and Fig.~\ref{fig:conc}), ClickHouse and PostgreSQL~17 scale throughput smoothly from $C=1$ to $C=8$ concurrent readers/mixed sessions, whereas DuckDB excels in single-writer analytical throughput but serializes concurrent write transactions under optimistic MVCC conflict handling.
+
+\input{tables/tab6_concurrency.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_concurrency_scaling_qps.pdf}
+\caption{Multi-client concurrency throughput scaling ($C \in \{1,4,8\}$) across five open-source engines.}
+\label{fig:conc}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_cross_arch_spearman_alignment.pdf}
+\caption{Cross-architecture latency rank preservation across \FinOpsCrossArchCells{} paired workload cells spanning On-Premise NVMe, GCE \texttt{n2-standard-8} (Intel Cascade Lake), and GCE \texttt{n2d-standard-8} (AMD EPYC Milan).}
+\label{fig:spearman}
+\end{figure*}
+
+\input{tables/tab7_cross_arch_billing.tex}
+
+\textbf{Cross-Architecture Rank Stability and Dual-Cloud Economics:} Across all \FinOpsCrossArchCells{} shared engine--workload cells spanning Core $500\text{K}$, Multi-Scale ($1\text{M}$/$10\text{M}$), TPC-H, and Concurrency (Table~\ref{tab:cross_billing} and Fig.~\ref{fig:spearman}), rank ordering is strongly preserved between On-Premise and Intel N2 ($\rho = \FinOpsRhoOnPremIntel{}$, $p = 4.52 \times 10^{-62}$), On-Premise and AMD N2D ($\rho = \FinOpsRhoOnPremAmd{}$, $p = 1.34 \times 10^{-40}$), and especially between Intel Cascade Lake and AMD EPYC Milan ($\rho = \FinOpsRhoIntelAmd{}$, Kendall $\tau = 0.7825$, $p = 1.41 \times 10^{-94}$). Notably, GCE \texttt{n2d-standard-8} delivers slightly faster median execution than \texttt{n2-standard-8} (median latency ratio $0.991\times$) at a $10.0\%$ lower all-in hourly rate, completing its $1{,}332$-run cloud campaign within \FinOpsAmdWindowUSD{} versus \FinOpsIntelWindowUSD{} on Intel N2 before automated resource teardown.
+
+\section{Threats to Validity}\label{sec:threats}
+First, \textit{internal validity} is protected via single-container isolation, cgroup $16.0\text{ GiB}$ memory caps, OS page-cache drops, durable \texttt{fsync}, and randomized block execution; however, cloud multi-tenant \texttt{pd-ssd} network storage introduces higher tail variance than dedicated local NVMe, reducing single-environment $N=10$ Wilcoxon power on fast sub-second queries (mitigated via pooled $N=30$ cross-architecture tests and bootstrap CIs). Second, regarding \textit{external validity}, all experiments evaluate single-node $8$-vCPU deployments up to $10^8$ rows; distributed sharded ClickHouse clusters, cloud-managed DBaaS offerings (e.g., Cloud SQL, AlloyDB), and multi-terabyte lakehouses represent distinct operational regimes. Third, all five evaluated systems are open-source engines; proprietary commercial engines with specialized storage offload hardware fall outside this open-source parity scope.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+\textbf{PLSQL-FINOPS} provides a cryptographically verified \FinOpsTotalRuns{}-run empirical benchmark across five open-source database engines on local NVMe and dual-architecture Google Cloud VMs. Combining single-pass set refactoring with vectorized columnar execution and \texttt{ZSTD} compression yields up to two orders of magnitude reductions in cloud batch cost and storage footprint, while AMD EPYC (\texttt{n2d-standard-8}) strictly dominates Intel Cascade Lake (\texttt{n2-standard-8}) on price--performance ($\rho = \FinOpsRhoIntelAmd{}$, $0.991\times$ median latency at $10\%$ lower hourly cost). Future work will extend the harness to ARM64 cloud instances (\texttt{c4a}/\texttt{t2a}) and distributed multi-node lakehouse query engines.
+
+% Hard float flush barrier guaranteeing 100% of Figures and Tables finish strictly BEFORE Acknowledgments & References
+\clearpage
+\clearpage
+\phantomsection\label{marker:ack_refs}
+\section*{Acknowledgments}
+This research project was financially supported by Mahasarakham University.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

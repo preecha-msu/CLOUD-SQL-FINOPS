@@ -1,0 +1,25 @@
+\begin{table}[!t]
+\centering
+\caption{Multi-Scale Median Latency Trajectory From In-Buffer ($10^7$ Rows) to Out-of-Buffer ($10^8$ Rows) Under Locked $16.0\text{ GiB}$ Memory.}
+\label{tab:multiscale}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{l|rrrrr}
+\toprule
+\textbf{Workload (Scale)} & \textbf{PG17} & \textbf{MySQL} & \textbf{MariaDB} & \textbf{ClickH.} & \textbf{DuckDB} \\
+\midrule
+\texttt{M1\_OPT} (10M) & 5.66s & 24.71s & 16.58s & 1.03s & 0.95s \\
+\texttt{M1\_OPT} (100M) & 96.28s & 221.98s & 175.04s & 12.75s & 10.43s \\
+\texttt{M2\_OPT} (10M) & 0.51s & 2.50s & 2.07s & 0.18s & 0.35s \\
+\texttt{M2\_OPT} (100M) & 9.30s & 58.22s & 698.12s & 1.07s & 1.04s \\
+\texttt{M3\_OPT} (10M) & 6.46s & 12.34s & 7.80s & 1.13s & 0.84s \\
+\texttt{M3\_OPT} (100M) & 16.71s & 22.39s & 15.36s & 2.54s & 2.99s \\
+\texttt{M4\_OPT} (10M) & 16.26s & 42.78s & 24.37s & 3.21s & 3.24s \\
+\texttt{M4\_OPT} (100M) & 200.65s & 3661.46s & 358.98s & 56.18s & 40.20s \\
+\texttt{M5\_OPT} (10M) & 1.95s & 18.34s & 3.61s & 0.19s & 0.43s \\
+\texttt{M5\_OPT} (100M) & 16.03s & 509.28s & 409.69s & 0.67s & 2.90s \\
+\texttt{M6\_OPT} (10M) & 8.20s & 42.10s & 23.97s & 1.11s & 0.59s \\
+\texttt{M6\_OPT} (100M) & 130.63s & 535.82s & 3142.80s & 14.14s & 7.30s \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\centering
+\caption{Core $500\text{K}$-Row Optimization Speedup (\texttt{BASE}/\texttt{OPT}) Across Three Hardware Architectures ($2{,}160$ Verified Runs, $N=10$ Randomized Paired Blocks/Cell; $*$ Denotes Per-Engine Holm--Bonferroni $p_{\mathrm{Holm}} < 0.05$).}
+\label{tab:core500k}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{l|rrrrr|rrrrr|rrrrr}
+\toprule
+\textbf{Mod.} & \multicolumn{5}{c|}{\textbf{On-Premise NVMe ($720$ Runs)}} & \multicolumn{5}{c|}{\textbf{GCE \texttt{n2-standard-8} Intel ($720$ Runs)}} & \multicolumn{5}{c}{\textbf{GCE \texttt{n2d-standard-8} AMD ($720$ Runs)}} \\
+ & PG17 & MySQL & MariaDB & ClickH. & DuckDB & PG17 & MySQL & MariaDB & ClickH. & DuckDB & PG17 & MySQL & MariaDB & ClickH. & DuckDB \\
+\midrule
+\texttt{M1} & 1.5$\times$* & 1.4$\times$* & 1.6$\times$* & 11.4$\times$* & 103.7$\times$* & 0.9$\times$ & 1.1$\times$ & 1.7$\times$* & 7.0$\times$* & 12.7$\times$* & 1.3$\times$ & 1.1$\times$ & 1.8$\times$* & 9.3$\times$* & 17.8$\times$* \\
+\texttt{M2} & 5.6$\times$* & 16.0$\times$* & 6.0$\times$* & 4.9$\times$* & 4.4$\times$* & 0.9$\times$ & 2.1$\times$* & 5.6$\times$* & 2.0$\times$* & 1.3$\times$ & 0.8$\times$ & 2.7$\times$* & 7.9$\times$* & 2.3$\times$* & 1.1$\times$ \\
+\texttt{M3} & 1.0$\times$ & 1.1$\times$* & 1.5$\times$* & 1.0$\times$ & 1.0$\times$ & 1.0$\times$ & 1.0$\times$ & 1.4$\times$* & 1.4$\times$ & 0.4$\times$ & 1.1$\times$ & 1.0$\times$ & 1.4$\times$* & 1.2$\times$ & 0.5$\times$ \\
+\texttt{M4} & 1.5$\times$* & 2.4$\times$* & 2.6$\times$* & 1.7$\times$* & 1.1$\times$* & 1.2$\times$ & 2.3$\times$* & 2.7$\times$* & 1.9$\times$ & 0.5$\times$ & 1.4$\times$* & 2.4$\times$* & 2.7$\times$* & 1.7$\times$ & 1.0$\times$ \\
+\texttt{M5} & 1.1$\times$* & 1.0$\times$ & 0.9$\times$* & 1.0$\times$ & 1.0$\times$ & 1.1$\times$ & 0.9$\times$ & 0.9$\times$ & 0.8$\times$ & 1.0$\times$ & 1.1$\times$ & 0.9$\times$ & 0.9$\times$* & 0.9$\times$ & 0.9$\times$ \\
+\texttt{M6} & 2.0$\times$* & 1.8$\times$* & 2.6$\times$* & 1.1$\times$* & 1.0$\times$ & 1.1$\times$* & 1.6$\times$* & 3.1$\times$ & 0.8$\times$ & 1.3$\times$ & 1.4$\times$ & 2.4$\times$* & 3.8$\times$* & 1.0$\times$ & 1.1$\times$ \\
+\texttt{M7} & 1.2$\times$ & 0.2$\times$* & 0.1$\times$* & 0.7$\times$* & 1.0$\times$ & 1.1$\times$ & 0.3$\times$* & 0.2$\times$* & 0.7$\times$ & 0.5$\times$ & 1.1$\times$ & 0.2$\times$* & 0.2$\times$* & 0.8$\times$ & 0.5$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
