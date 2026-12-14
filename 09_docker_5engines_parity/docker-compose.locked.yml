@@ -1,0 +1,128 @@
+name: plsql_finops_5engines
+
+services:
+  pg17:
+    image: postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    container_name: finops_pg17
+    profiles: ["pg17"]
+    cpus: 8.0
+    mem_limit: 26g
+    shm_size: "10g"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${FINOPS_BENCH_PASS:-FinOps2026_Bench}
+      POSTGRES_DB: finops_bench
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - pg17_ext4_vol:/var/lib/postgresql/data
+      - ./configs/postgresql_fair.conf:/etc/postgresql/postgresql.conf:ro
+      - ${FINOPS_LAKE_DIR}:/mnt/lake:ro
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+
+  mysql84:
+    image: mysql@sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084
+    container_name: finops_mysql84
+    profiles: ["mysql84"]
+    cpus: 8.0
+    mem_limit: 26g
+    environment:
+      MYSQL_ROOT_PASSWORD: ${FINOPS_BENCH_PASS:-FinOps2026_Bench}
+      MYSQL_DATABASE: finops_bench
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - mysql84_ext4_vol:/var/lib/mysql
+      - ${FINOPS_LAKE_DIR}:/mnt/lake:ro
+    command:
+      - "mysqld"
+      - "--innodb-buffer-pool-size=16G"
+      - "--innodb-buffer-pool-instances=8"
+      - "--innodb-redo-log-capacity=4G"
+      - "--innodb-log-buffer-size=64M"
+      - "--innodb-flush-log-at-trx-commit=1"
+      - "--innodb-doublewrite=ON"
+      - "--innodb-flush-method=O_DIRECT"
+      - "--innodb-io-capacity=4000"
+      - "--innodb-io-capacity-max=10000"
+      - "--innodb-parallel-read-threads=4"
+      - "--temptable-max-ram=2G"
+      - "--skip-log-bin"
+      - "--local-infile=1"
+      - "--secure-file-priv="
+      - "--max-connections=150"
+      - "--net-read-timeout=3600"
+      - "--net-write-timeout=3600"
+
+  mariadb_plsql:
+    image: mariadb@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba
+    container_name: finops_mariadb_plsql
+    profiles: ["mariadb_plsql"]
+    cpus: 8.0
+    mem_limit: 26g
+    environment:
+      MARIADB_ROOT_PASSWORD: ${FINOPS_BENCH_PASS:-FinOps2026_Bench}
+      MARIADB_DATABASE: finops_bench
+    ports:
+      - "127.0.0.1:13308:3306"
+    volumes:
+      - mariadb_ext4_vol:/var/lib/mysql
+      - ${FINOPS_LAKE_DIR}:/mnt/lake:ro
+    command:
+      - "mariadbd"
+      - "--sql-mode=ORACLE,STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+      - "--innodb-buffer-pool-size=16G"
+      - "--innodb-log-file-size=4G"
+      - "--innodb-log-buffer-size=64M"
+      - "--innodb-flush-log-at-trx-commit=1"
+      - "--innodb-doublewrite=ON"
+      - "--innodb-flush-method=O_DIRECT"
+      - "--innodb-io-capacity=4000"
+      - "--innodb-io-capacity-max=10000"
+      - "--skip-log-bin"
+      - "--local-infile=1"
+      - "--secure-file-priv="
+      - "--max-connections=150"
+      - "--net-read-timeout=3600"
+      - "--net-write-timeout=3600"
+
+  clickhouse:
+    image: clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b
+    container_name: finops_clickhouse
+    profiles: ["clickhouse"]
+    cpus: 8.0
+    mem_limit: 26g
+    environment:
+      CLICKHOUSE_DB: finops_bench
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ${FINOPS_BENCH_PASS:-FinOps2026_Bench}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+      CLICKHOUSE_DO_NOT_CHOWN: "1"
+    ports:
+      - "127.0.0.1:18123:8123"
+      - "127.0.0.1:19000:9000"
+    volumes:
+      - clickhouse_ext4_vol:/var/lib/clickhouse
+      - ./configs/clickhouse_fair_config.xml:/etc/clickhouse-server/config.d/fair.xml:ro
+      - ./configs/clickhouse_fair_users.xml:/etc/clickhouse-server/users.d/fair_users.xml:ro
+      - ${FINOPS_LAKE_DIR}:/mnt/lake:ro
+
+  duckdb:
+    build:
+      context: ./duckdb_image
+      dockerfile: Dockerfile
+    image: finops/duckdb-locked:v2
+    container_name: finops_duckdb
+    profiles: ["duckdb"]
+    cpus: 8.0
+    mem_limit: 26g
+    volumes:
+      - duckdb_ext4_vol:/var/lib/duckdb
+      - ${FINOPS_LAKE_DIR}:/mnt/lake:ro
+
+volumes:
+  pg17_ext4_vol:
+  mysql84_ext4_vol:
+  mariadb_ext4_vol:
+  clickhouse_ext4_vol:
+  duckdb_ext4_vol:

@@ -1,0 +1,84 @@
+{
+  "audited_utc": "2026-12-11T11:50:00.824441+00:00",
+  "ground_truth": {
+    "n_fact": 100000,
+    "n_acct": 5000,
+    "n_json": 50000,
+    "n_m1": 20000,
+    "n_m6": 25000,
+    "fact_total_sum": "251471627.94",
+    "M1": {
+      "rows_out": 20000,
+      "checksum": "50856965.93"
+    },
+    "M2": {
+      "rows_out": 20,
+      "matched_events": 5000,
+      "checksum": "12478166.37"
+    },
+    "M3": {
+      "rows_out": 2,
+      "matched_events": 50000,
+      "checksum": "15687500.00"
+    },
+    "M4": {
+      "rows_out": 95000,
+      "checksum": "238993461.57",
+      "quar_rows": 5000,
+      "quar_sum": "-12478166.37",
+      "cust_1_sha256": "0d77fa3891d8ecce9e483f54efa5177740c2f483bc789e86b6720fc472c47ada"
+    },
+    "M5": {
+      "rows_out": 4918,
+      "checksum": "251471627.94",
+      "total_master_accounts": 5000
+    },
+    "M6": {
+      "rows_out": 25000,
+      "checksum": "558145.78"
+    },
+    "M7": {
+      "rows_out": 100000,
+      "checksum": "251471627.94"
+    }
+  },
+  "pg17_m5_explain": {
+    "M5_BASE": {
+      "execution_ms": 25.66,
+      "workers": []
+    },
+    "M5_OPT": {
+      "execution_ms": 21.666,
+      "workers": [
+        {
+          "node": "Gather",
+          "planned": 4,
+          "launched": 4
+        }
+      ]
+    }
+  },
+  "duckdb_m7_codecs": {
+    "M7_BASE": [
+      "Uncompressed",
+      "Constant"
+    ],
+    "M7_OPT": [
+      "BitPacking",
+      "ZSTD",
+      "Constant"
+    ]
+  },
+  "m3_jsonl_vs_parquet_ablation": {
+    "CLICKHOUSE": {
+      "M3_OPT": 0.1972,
+      "M3_PARQUET": 0.1484
+    },
+    "DUCKDB": {
+      "M3_OPT": 0.4446,
+      "M3_PARQUET": 0.3455
+    }
+  },
+  "total_verified_runs": 72,
+  "csv_sha256": "9225c8ae7580865bd03a0654d6ad7cdd8e1c72c015f57c807fa8c6b1c3aad389"
+}

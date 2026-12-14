@@ -1,0 +1,9 @@
+services:
+  pg17:
+    ports: !reset []
+  mysql84:
+    ports: !reset []
+  mariadb_plsql:
+    ports: !reset []
+  clickhouse:
+    ports: !reset []

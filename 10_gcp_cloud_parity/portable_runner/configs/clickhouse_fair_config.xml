@@ -1,0 +1,5 @@
+<clickhouse>
+    <max_server_memory_usage>17179869184</max_server_memory_usage>
+    <max_concurrent_queries>64</max_concurrent_queries>
+    <user_files_path>/mnt/</user_files_path>
+</clickhouse>

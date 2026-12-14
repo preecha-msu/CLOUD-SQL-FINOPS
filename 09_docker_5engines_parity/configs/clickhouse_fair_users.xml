@@ -1,0 +1,9 @@
+<clickhouse>
+    <profiles>
+        <default>
+            <max_memory_usage>15032385536</max_memory_usage>
+            <max_threads>8</max_threads>
+            <fsync_metadata>1</fsync_metadata>
+        </default>
+    </profiles>
+</clickhouse>

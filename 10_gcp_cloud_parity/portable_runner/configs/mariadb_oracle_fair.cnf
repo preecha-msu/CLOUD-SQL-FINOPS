@@ -1,0 +1,16 @@
+[mariadbd]
+sql_mode = ORACLE,STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+innodb_buffer_pool_size = 16G
+innodb_log_file_size = 4G
+innodb_log_buffer_size = 64M
+innodb_flush_log_at_trx_commit = 1
+innodb_doublewrite = ON
+innodb_flush_method = O_DIRECT
+innodb_io_capacity = 4000
+innodb_io_capacity_max = 10000
+skip-log-bin
+local_infile = 1
+secure_file_priv = ""
+max_connections = 150
+net_read_timeout = 3600
+net_write_timeout = 3600

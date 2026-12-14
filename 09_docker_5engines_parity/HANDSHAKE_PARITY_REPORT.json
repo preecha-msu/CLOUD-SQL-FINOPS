@@ -1,0 +1,10 @@
+{
+  "verified_utc": "2026-12-11T11:30:22.866191+00:00",
+  "engines": {
+    "POSTGRESQL_17": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit | shared_buffers=8GB | eff_cache=16GB | fsync=on | par_gather=0",
+    "MYSQL_8_4": "version=8.4.9 | buf_bytes=17179869184 | buf_gb=16.0 | redo_gb=4.0 | trx_commit=1 | flush=O_DIRECT",
+    "MARIADB_PLSQL": "version=12.3.4-MariaDB-ubu2404 | buf_bytes=17179869184 | redo_gb=4.0 | plsql_out_sum=351.37",
+    "CLICKHOUSE_LTS": "version=24.8.14.39 | server_mem_bytes=17179869184 (16.0 GiB) | query_mem_bytes=15032385536 | max_threads=8 | type=Decimal(38, 2) | sum=351.37",
+    "DUCKDB_LINUX": "version=v2.0.0 | build=d54cbbe3df | os=Linux-x86_64 | mem_limit=16.0 GiB (17179869184 B) | threads=8 | sum=351.37"
+  }
+}

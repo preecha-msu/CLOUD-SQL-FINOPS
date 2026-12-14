@@ -1,0 +1,18 @@
+[mysqld]
+innodb_buffer_pool_size = 16G
+innodb_buffer_pool_instances = 8
+innodb_redo_log_capacity = 4G
+innodb_log_buffer_size = 64M
+innodb_flush_log_at_trx_commit = 1
+innodb_doublewrite = ON
+innodb_flush_method = O_DIRECT
+innodb_io_capacity = 4000
+innodb_io_capacity_max = 10000
+innodb_parallel_read_threads = 4
+temptable_max_ram = 2G
+skip-log-bin
+local_infile = 1
+secure_file_priv = ""
+max_connections = 150
+net_read_timeout = 3600
+net_write_timeout = 3600
