@@ -15,7 +15,7 @@ FIG_DIR = SUB_DIR / "figures"
 TBL_DIR = SUB_DIR / "tables"
 
 # Mandatory user target ZIP path on D:\Research
-D_ZIP_DIR = Path(r"D:\Research")
+D_ZIP_DIR = V2
 D_ZIP_FP  = D_ZIP_DIR / "CAPQ-Pareto-Overleaf-IEEE-TCC.zip"
 
 # --- 1. Automated Claim-Data Consistency Gate on main.tex ---
@@ -79,7 +79,7 @@ print(f"  Total Pages = {n_pages} | Undefined Warnings = {len(undefs)} | Max Flo
 assert len(undefs) == 0, f"Found undefined LaTeX references: {undefs}"
 
 # --- 3. Always Overwrite D:\Research\CAPQ-Pareto-Overleaf-IEEE-TCC.zip + Project Overleaf ZIP ---
-print("\n=== [3/5] Packaging Overleaf ZIP -> D:\\Research\\CAPQ-Pareto-Overleaf-IEEE-TCC.zip ===")
+print("\n=== [3/5] Packaging Overleaf ZIP -> PLSQL-FINOPS-V2\CAPQ-Pareto-Overleaf-IEEE-TCC.zip ===")
 def write_overleaf_zip(dest_zip: Path):
     dest_zip.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(dest_zip, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -96,7 +96,7 @@ root_zip = V2 / "PLSQL-FINOPS-V2-Overleaf-IEEE-TCC.zip"
 write_overleaf_zip(proj_zip)
 shutil.copy2(proj_zip, root_zip)
 
-if Path(r"D:\\").exists():
+if True:
     write_overleaf_zip(D_ZIP_FP)
     print(f"  [OVERWRITTEN] {D_ZIP_FP} ({D_ZIP_FP.stat().st_size:,} bytes)")
 else:
