@@ -1,0 +1,27 @@
+\begin{table}[!t]
+\centering
+\caption{Hard-Cgroup Proportional Memory Parity Sensitivity ($65\%$ Buffer Rule Across $4$, $8$, and $16\text{ GiB}$ Container Limits; $2\text{M}$ Rows, $N=3$ Reps/Cell, $180$ Verified Runs).}
+\label{tab:memsens}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{l|rrrrr}
+\toprule
+\textbf{Cgroup Cap \& Spec} & \textbf{PG17} & \textbf{MySQL} & \textbf{MariaDB} & \textbf{ClickH.} & \textbf{DuckDB} \\
+\midrule
+4 GiB \texttt{M1\_OPT} & 0.36s & 1.22s & 1.15s & 0.13s & 0.03s \\
+4 GiB \texttt{M4\_BASE} & 3.28s & 9.30s & 7.69s & 0.38s & 0.48s \\
+4 GiB \texttt{M4\_OPT} & 2.17s & 5.83s & 4.41s & 0.48s & 0.46s \\
+4 GiB \texttt{M6\_OPT} & 0.36s & 0.65s & 0.61s & 0.11s & 0.02s \\
+\midrule
+8 GiB \texttt{M1\_OPT} & 0.37s & 1.39s & 1.18s & 0.12s & 0.02s \\
+8 GiB \texttt{M4\_BASE} & 3.24s & 9.28s & 7.53s & 0.36s & 0.48s \\
+8 GiB \texttt{M4\_OPT} & 2.16s & 5.74s & 4.48s & 0.49s & 0.47s \\
+8 GiB \texttt{M6\_OPT} & 0.35s & 0.63s & 0.60s & 0.12s & 0.02s \\
+\midrule
+16 GiB \texttt{M1\_OPT} & 0.37s & 1.19s & 1.19s & 0.13s & 0.02s \\
+16 GiB \texttt{M4\_BASE} & 3.28s & 9.36s & 7.48s & 0.37s & 0.56s \\
+16 GiB \texttt{M4\_OPT} & 2.21s & 6.52s & 4.40s & 0.51s & 0.51s \\
+16 GiB \texttt{M6\_OPT} & 0.36s & 0.63s & 0.62s & 0.11s & 0.02s \\
+\bottomrule
+\end{tabular}
+\end{table}

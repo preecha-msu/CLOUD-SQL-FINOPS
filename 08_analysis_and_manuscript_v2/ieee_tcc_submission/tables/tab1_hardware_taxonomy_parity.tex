@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Hardware Platforms, Five-Engine Parity Controls (Including Non-Procedural Baseline Semantics), and Two-Dimensional Workload Taxonomy (\texttt{M1}--\texttt{M7}).}
+\label{tab:taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llL{4.7cm}L{4.8cm}l}
+\toprule
+\textbf{Platform / Module} & \textbf{Specification / Axis} & \textbf{Configuration or Baseline Pattern (\texttt{\_BASE})} & \textbf{Durability or Refactored Pattern (\texttt{\_OPT})} & \textbf{Corpus / Driver} \\
+\midrule
+On-Premise (\texttt{LOCAL}) & Intel Core i5-13420H (8C/12T) & $63.7\text{ GiB}$ Host RAM, PCIe Gen4x4 NVMe ($1\text{ TB}$) & WSL2 Linux \texttt{6.18.33.2}; Docker \texttt{--cpus=8} cap & $1{,}992$ verified runs \\
+GCE Intel (\texttt{N2}) & \texttt{n2-standard-8} (Cascade Lake) & $8$ vCPUs, $32\text{ GiB}$ RAM, $500\text{ GB pd-ssd}$ & \texttt{asia-southeast1-b}; $\$0.4426/\text{h}$ VM ($\$0.5737/\text{h}$ exec) & $1{,}548$ runs (up to $10^8$) \\
+GCE AMD (\texttt{N2D}) & \texttt{n2d-standard-8} (EPYC Milan) & $8$ vCPUs, $32\text{ GiB}$ RAM, $500\text{ GB pd-ssd}$ & \texttt{asia-southeast1-b}; $\$0.3854/\text{h}$ VM ($\$0.5165/\text{h}$ exec) & $1{,}332$ verified runs \\
+\midrule
+\texttt{M1} (Batch ELT) & Ingestion \& Upsert & Stored-proc cursor loop (PG/MySQL/MariaDB); iterative single-row driver \texttt{INSERT} loop (ClickHouse/DuckDB, $20\text{K}$--$50\text{K}$ cap) & Single set-based bulk upsert / vectorized \texttt{INSERT..SELECT} & Compute hrs \& WAL/part-merge \\
+\texttt{M2} (Data Gravity) & Egress Control & Full-table wire streaming to client process & In-database predicate filtering \& regional aggregation & WAN egress (\$/GB) vs.\ CPU \\
+\texttt{M3} (Semi-Struct.) & JSON \& Parquet & Raw JSON text table load \& unindexed scan & Native \texttt{JSON\_TABLE} (\texttt{\_OPT}) \& \texttt{ZSTD} Parquet (\texttt{\_PARQUET}) & Parse CPU \& scan I/O \\
+\texttt{M4} (Governance) & Dirty Data \& PII & Two-pass in-place \texttt{DELETE} + \texttt{UPDATE} SHA-256 & Single-pass set projection + inline SHA-256 masking & WAL/Redo \& dirty-page I/O \\
+\texttt{M5} (Parallelism) & Multi-Core Rollup & Single-thread serial aggregation ($1$ worker) & Parallel / $8$-worker chunked rollup aggregation & Runtime vs.\ worker spawn \\
+\texttt{M6} (Skewed Join) & 80/20 Zipfian Join & Repeated uncached dimension lookup on 80/20 keys & Pre-aggregated hash / dictionary-encoded join & Hash probe locality \\
+\texttt{M7} (Compression) & Persistent SSD TCO & Uncompressed heap / InnoDB / MergeTree layout & \texttt{LZ4} page (MySQL/MariaDB) or \texttt{ZSTD} columnar codec & Post-job \texttt{pd-ssd} (\$/GB-mo) \\
+\bottomrule
+\end{tabular}
+\end{table*}

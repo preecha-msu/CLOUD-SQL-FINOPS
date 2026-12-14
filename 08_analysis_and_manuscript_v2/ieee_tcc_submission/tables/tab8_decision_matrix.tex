@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\centering
+\caption{Practitioner Workload-to-Engine Cloud FinOps Decision Matrix Derived From \FinOpsGrandTotalRuns{} Empirical Executions.}
+\label{tab:decision}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{L{3.5cm}L{3.1cm}L{3.2cm}L{6.2cm}}
+\toprule
+\textbf{Enterprise Workload Archetype} & \textbf{Recommended Engine(s)} & \textbf{Pattern to Avoid} & \textbf{Empirical Justification \& FinOps Impact} \\
+\midrule
+Ephemeral single-node batch ELT, dirty-data PII cleansing, \& Parquet analytics ($10^6$--$10^8$ rows) & \textbf{DuckDB 2.0} or \textbf{ClickHouse 24.8} & Two-pass in-place InnoDB \texttt{DELETE}/\texttt{UPDATE} (\texttt{M4\_BASE}) & DuckDB completes $100\text{M}$ \texttt{M1\_OPT} in $10.43\text{ s}$ ($5.53\text{ s}$ on GCE N2) and \texttt{M4\_OPT} in $40.20\text{ s}$ ($\$0.0058$), avoiding $1.25\text{ GB}$+ InnoDB redo/undo write amplification. \\
+Multi-client cloud analytical \& mixed-RW serving ($C=8$) on networked \texttt{pd-ssd} & \textbf{ClickHouse 24.8} (Cloud) / \textbf{DuckDB 2.0} (Local NVMe) & Unindexed row-store scans or cold-cache file re-opens on \texttt{pd-ssd} & On GCE AMD N2D ($C=8$), ClickHouse sustains $146.4$--$161.3\text{ QPS}$ ($p_{95} \le 107\text{ ms}$), whereas DuckDB leads on local NVMe ($386$--$395\text{ QPS}$, $p_{95} \le 37\text{ ms}$). \\
+Selective indexed multi-table joins \& transactional ACID upserts (\texttt{TPC-H Q3/Q5/Q12}, \texttt{RF1}) & \textbf{PostgreSQL 17.12} & Unindexed full columnar scans on high-selectivity joins & At $\text{SF}=10$ ($60\text{M}$ \texttt{lineitem}), indexed PG17 executes \texttt{Q3}/\texttt{Q5}/\texttt{Q12} in $0.09\text{ s}$ warm ($66\times$ faster than ClickHouse $6.66\text{ s}$ on \texttt{Q5}). \\
+Long-horizon cloud SSD retention ($30\text{d}$--$1\text{yr}$ at $10^8$ rows) & \textbf{ClickHouse 24.8} (\texttt{ZSTD}) & Uncompressed PostgreSQL heap or synchronous InnoDB \texttt{LZ4} writes & ClickHouse \texttt{ZSTD} achieves $18.0\times$ compression ($5{,}343 \rightarrow 297\text{ MB}$), reducing 30-day disjoint \texttt{M7} TCO by $16.5\times$ ($\$0.9806 \rightarrow \$0.0596$). \\
+Legacy Oracle \texttt{PL/SQL} package migration without license fees & \textbf{MariaDB 12.3} (\texttt{ORACLE} mode) or \textbf{PostgreSQL 17} & Row-by-row cursor loops \& two-pass \texttt{M4\_BASE} updates & MariaDB runs native \texttt{PL/SQL} syntax directly; refactoring \texttt{M4} to single-pass CTAS cuts $100\text{M}$ runtime by $20.9\times$ ($7{,}508 \rightarrow 359\text{ s}$). \\
+\bottomrule
+\end{tabular}
+\end{table*}

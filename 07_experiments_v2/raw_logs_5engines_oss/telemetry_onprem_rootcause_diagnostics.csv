@@ -1,0 +1,7 @@
+engine,spec,rows,elapsed_s,wal_or_redo_mb,data_written_mb,buffer_hit_ratio,pages_read_disk,pages_flushed_or_tuples_mutated,mechanism
+PG17,M4_BASE,2000000,4.0666,554.79,554.79,0.9971,16757,2000000,2-pass MVCC dead-tuple + WAL full-page writes
+PG17,M4_OPT,2000000,0.9595,261.8,261.8,0.9997,14,1,1-pass CTAS sequential projection
+MYSQL84,M4_BASE,2000000,8.9207,457.91,792.84,1.0,0,19576,InnoDB Undo+Redo+Doublewrite dirty-page flush amplification
+MYSQL84,M4_OPT,2000000,4.6668,275.89,385.53,1.0,0,6074,1-pass bulk sequential B+Tree build
+MARIADB123,M4_BASE,2000000,7.4821,1282.16,33.08,1.0,0,2092,InnoDB Undo+Redo+Doublewrite dirty-page flush amplification
+MARIADB123,M4_OPT,2000000,4.2365,221.89,106.27,1.0,0,6801,1-pass bulk sequential B+Tree build

@@ -17,3 +17,13 @@ __pycache__/
 08_manuscript_ieee_tcc/*.fdb_latexmk
 08_manuscript_ieee_tcc/*.fls
 08_manuscript_ieee_tcc/main.pdf
+
+# LaTeX build artifacts & temporary logs
+*.aux
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+texput.log
+main.log
+Gemini_Generated_Image*

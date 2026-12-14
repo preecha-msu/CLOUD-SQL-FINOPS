@@ -1,12 +1,12 @@
 \begin{table*}[!t]
 \centering
-\caption{Empirical $10^8$-Row ($100\text{M}$) Median Latency (Including \texttt{M3\_PARQUET}), \texttt{M7} Persistent Storage Footprint (MB), and Amortized Cloud FinOps Cost (\texttt{n2d-standard-8} + $500\text{ GB pd-ssd}$, Including 30-Day Retention on \texttt{M7}; $*$ Marks 2D Pareto-Optimal Engines).}
+\caption{Disjoint Zero-Double-Count $10^8$-Row ($100\text{M}$, $N=3$ Reps/Cell) Median Latency, \texttt{M7} Storage Compression Ratio, and Cloud TCO on \texttt{n2d-standard-8} (Execution Cost Plus Post-Job 30-Day Residual \texttt{pd-ssd} Retention on \texttt{M7}; $*$ Marks Non-Dominated 2D Pareto Engines).}
 \label{tab:finops100m}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.7pt}
 \begin{tabular}{l|rrrrr|rrrrr}
 \toprule
-\textbf{Workload / Metric} & \multicolumn{5}{c|}{\textbf{100M Median Latency (s) [Bottom Row: Raw \texttt{M7\_BASE} MB]}} & \multicolumn{5}{c}{\textbf{FinOps Cost (USD) [Bottom Row: Compressed \texttt{M7\_OPT} MB]}} \\
+\textbf{Spec / Metric} & \multicolumn{5}{c|}{\textbf{100M Median Latency (s) [Bottom: Raw \texttt{M7} MB]}} & \multicolumn{5}{c}{\textbf{Disjoint Cloud Cost (USD) [Bottom: Opt MB (Ratio)]}} \\
  & PG17 & MySQL & MariaDB & ClickH. & DuckDB & PG17 & MySQL & MariaDB & ClickH. & DuckDB \\
 \midrule
 \texttt{M1\_OPT} & 96.28s & 221.98s & 175.04s & 12.75s & 10.43s* & \$0.0138 & \$0.0319 & \$0.0251 & \$0.0018 & \$0.0015 \\
@@ -18,10 +18,10 @@
 \texttt{M5\_BASE} & 32.41s & 369.44s & 517.02s & 1.37s* & 5.57s & \$0.0046 & \$0.0530 & \$0.0742 & \$0.0002 & \$0.0008 \\
 \texttt{M5\_OPT} & 16.03s & 509.28s & 409.69s & 0.67s* & 2.90s & \$0.0023 & \$0.0731 & \$0.0588 & \$0.0001 & \$0.0004 \\
 \texttt{M6\_OPT} & 130.63s & 535.82s & 3142.80s & 14.14s & 7.30s* & \$0.0187 & \$0.0769 & \$0.4509 & \$0.0020 & \$0.0010 \\
-\texttt{M7\_BASE} & 102.99s & 478.70s & 214.02s & 34.02s* & 11.35s* & \$1.4135 & \$1.5428 & \$1.5111 & \$0.9806 & \$1.0822 \\
-\texttt{M7\_OPT} & 80.22s & 1471.70s & 1879.37s & 37.65s* & 12.07s* & \$1.4103 & \$0.7714 & \$0.8393 & \$0.0596 & \$0.3084 \\
+\texttt{M7\_BASE} & 102.99s & 478.70s & 214.02s & 34.02s* & 11.35s* & \$1.4135 & \$1.5425 & \$1.5110 & \$0.9806 & \$1.0822 \\
+\texttt{M7\_OPT} & 80.22s & 1471.70s & 1879.37s & 37.65s* & 12.07s* & \$1.4102 & \$0.7711 & \$0.8389 & \$0.0596 & \$0.3084 \\
 \midrule
-\texttt{M7} Footprint (Raw $\rightarrow$ Opt MB) & 7,660 & 8,072 & 8,107 & 5,343 & 5,917 & 7,660 (-0.0\%) & 3,068 (-62.0\%) & 3,120 (-61.5\%) & 297 (-94.4\%) & 1,680 (-71.6\%) \\
+\texttt{M7} Disk MB (Raw $\rightarrow$ Opt) & 7,660 & 8,072 & 8,107 & 5,343 & 5,917 & 7,660 (1.0$\times$) & 3,068 (2.6$\times$) & 3,120 (2.6$\times$) & 297 (18.0$\times$) & 1,680 (3.5$\times$) \\
 \bottomrule
 \end{tabular}
 \end{table*}
