@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  14 DEC 2026 19:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  14 DEC 2026 20:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -215,12 +215,49 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 )
+(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen181
+\ar@mcellbox=\box57
+\extrarowheight=\dimen182
+\NC@list=\toks25
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box58
+)
+(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen183
+\lightrulewidth=\dimen184
+\cmidrulewidth=\dimen185
+\belowrulesep=\dimen186
+\belowbottomsep=\dimen187
+\aboverulesep=\dimen188
+\abovetopsep=\dimen189
+\cmidrulesep=\dimen190
+\cmidrulekern=\dimen191
+\defaultaddspace=\dimen192
+\@cmidla=\count302
+\@cmidlb=\count303
+\@aboverulesep=\dimen193
+\@belowrulesep=\dimen194
+\@thisruleclass=\count304
+\@lastruleclass=\count305
+\@thisrulewidth=\dimen195
+)
+(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip57
+\multirow@cntb=\count306
+\multirow@dima=\skip58
+\bigstrutjot=\dimen196
+)
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
-\KV@toks@=\toks25
+\KV@toks@=\toks26
 )
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
@@ -237,46 +274,9 @@ Package graphics Info: Driver file: pdftex.def on input line 106.
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen181
-\Gin@req@width=\dimen182
-) (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
-Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen183
-\ar@mcellbox=\box57
-\extrarowheight=\dimen184
-\NC@list=\toks26
-\extratabsurround=\skip55
-\backup@length=\skip56
-\ar@cellbox=\box58
-)
-(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
-Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen185
-\lightrulewidth=\dimen186
-\cmidrulewidth=\dimen187
-\belowrulesep=\dimen188
-\belowbottomsep=\dimen189
-\aboverulesep=\dimen190
-\abovetopsep=\dimen191
-\cmidrulesep=\dimen192
-\cmidrulekern=\dimen193
-\defaultaddspace=\dimen194
-\@cmidla=\count302
-\@cmidlb=\count303
-\@aboverulesep=\dimen195
-\@belowrulesep=\dimen196
-\@thisruleclass=\count304
-\@lastruleclass=\count305
-\@thisrulewidth=\dimen197
-)
-(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
-Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip57
-\multirow@cntb=\count306
-\multirow@dima=\skip58
-\bigstrutjot=\dimen198
-)
-(C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+\Gin@req@height=\dimen197
+\Gin@req@width=\dimen198
+) (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
@@ -593,164 +593,133 @@ File: upzd.fd 2001/06/04 font definitions for U/pzd.
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <8.03> not available
 (Font)              Font shape `T1/pcr/m/sl' tried instead on input line 52.
 
-Underfull \hbox (badness 2158) in paragraph at lines 52--52
-\T1/ppl/m/it/8.03 (+20) ver-sity. Re-pro-ducible con-tainer man-i-fests, bench-
-mark har-nesses, raw
- []
-
-
-Underfull \hbox (badness 1728) in paragraph at lines 52--52
-\T1/ppl/m/it/8.03 (+20) teleme-try CSVs, and SHA-256 au-dit files are pub-licly
- archived at
+Underfull \hbox (badness 1552) in paragraph at lines 52--52
+\T1/ppl/m/it/8.03 (+20) try CSVs (4,380 ver-i-fied ex-e-cu-tions), and SHA-256 
+au-dit files are
  []
 
 LaTeX Font Info:    Calculating math sizes for size <9.53561> on input line 56.
 
-<figures/fig0_workflow_5engines_dualcloud.pdf, id=55, 758.835pt x 238.49101pt>
-File: figures/fig0_workflow_5engines_dualcloud.pdf Graphic file (type pdf)
-<use figures/fig0_workflow_5engines_dualcloud.pdf>
-Package pdftex.def Info: figures/fig0_workflow_5engines_dualcloud.pdf  used on 
-input line 62.
-(pdftex.def)             Requested size: 507.57408pt x 159.52612pt.
-(tables/tab1_taxonomy_parity.tex
+<figures/fig1_unified_5engine_dualcloud_workflow.pdf, id=55, 1064.57722pt x 558
+.68723pt>
+File: figures/fig1_unified_5engine_dualcloud_workflow.pdf Graphic file (type pd
+f)
+<use figures/fig1_unified_5engine_dualcloud_workflow.pdf>
+Package pdftex.def Info: figures/fig1_unified_5engine_dualcloud_workflow.pdf  u
+sed on input line 62.
+(pdftex.def)             Requested size: 507.57408pt x 266.36807pt.
+(tables/tab1_taxonomy_and_5engine_parity.tex
 LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 7.
 
-Overfull \hbox (6.7743pt too wide) in paragraph at lines 7--20
- [][] 
- []
-
-) [1{C:/Users/ACER/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/A
-CER/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
-
-
-]
-Underfull \hbox (badness 4303) in paragraph at lines 80--81
-\T1/ppl/m/n/9.53561 (+20) eco-nomics, let a work-load ex-e-cu-tion record $\OT1
-/cmr/bx/n/10 r \OT1/cmr/m/n/10 =
+Overfull \hbox (4.02097pt too wide) in paragraph at lines 12--12
+\T1/pcr/m/n/7.02625 innodb_flush_log_at_trx_commit=1|  
  []
 
 
-Underfull \vbox (badness 1596) has occurred while \output is active []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ppl/m/n/9.53561 (+20) Post-greSQL 17.12; \T1/pcr/m/n/9.53561 innodb_buffer_
-pool_size=16G
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ppl/m/n/9.53561 (+20) in MySQL 8.4.9 and Mari-aDB 12.3 with
- []
-
-
-Underfull \hbox (badness 7221) in paragraph at lines 91--92
-\T1/pcr/m/n/9.53561 sql_mode=ORACLE\T1/ppl/m/n/9.53561 (+20) ; \T1/pcr/m/n/9.53
-561 max_server_memory_usage=16G
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ppl/m/n/9.53561 (+20) in Click-House 24.8; \T1/pcr/m/n/9.53561 memory_limit
-='16GB' \T1/ppl/m/n/9.53561 (+20) and
- []
-
-
-Underfull \hbox (badness 4181) in paragraph at lines 91--92
-\T1/pcr/m/n/9.53561 threads=8 \T1/ppl/m/n/9.53561 (+20) in DuckDB 2.0). Full AC
-ID dura-bil-ity
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ppl/m/n/9.53561 (+20) (\T1/pcr/m/n/9.53561 fsync=on\T1/ppl/m/n/9.53561 (+20
-) , \T1/pcr/m/n/9.53561 innodb_flush_log_at_trx_commit=1\T1/ppl/m/n/9.53561 (+2
-0) ,
- []
-
-
-Underfull \hbox (badness 2126) in paragraph at lines 91--92
-\T1/pcr/m/n/9.53561 sync_binlog=1\T1/ppl/m/n/9.53561 (+20) ) is en-forced acros
-s all trans-ac-tional
- []
-
-[2 <./figures/fig0_workflow_5engines_dualcloud.pdf>]
-(tables/tab2_core500k_3envs.tex)
-<figures/fig1_core500k_5engines_speedup.pdf, id=258, 621.52202pt x 252.945pt>
-File: figures/fig1_core500k_5engines_speedup.pdf Graphic file (type pdf)
-<use figures/fig1_core500k_5engines_speedup.pdf>
-Package pdftex.def Info: figures/fig1_core500k_5engines_speedup.pdf  used on in
-put line 99.
-(pdftex.def)             Requested size: 492.03667pt x 200.25278pt.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 109.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 109.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 109.
-
-(tables/tab3_multiscale_trajectory.tex)
-<figures/fig3_100m_latency_5engines.pdf, id=267, 621.52202pt x 252.945pt>
-File: figures/fig3_100m_latency_5engines.pdf Graphic file (type pdf)
-<use figures/fig3_100m_latency_5engines.pdf>
-Package pdftex.def Info: figures/fig3_100m_latency_5engines.pdf  used on input 
-line 116.
-(pdftex.def)             Requested size: 492.03667pt x 200.25278pt.
- (tables/tab4_100m_finops_pareto.tex)
-<figures/fig4_m4_speedup_and_m7_storage_100m.pdf, id=268, 737.15402pt x 252.945
-pt>
-File: figures/fig4_m4_speedup_and_m7_storage_100m.pdf Graphic file (type pdf)
-<use figures/fig4_m4_speedup_and_m7_storage_100m.pdf>
-Package pdftex.def Info: figures/fig4_m4_speedup_and_m7_storage_100m.pdf  used 
-on input line 125.
-(pdftex.def)             Requested size: 492.03667pt x 168.83928pt.
-<figures/fig5_finops_2d_pareto_100m.pdf, id=271, 549.25201pt x 274.626pt>
-File: figures/fig5_finops_2d_pareto_100m.pdf Graphic file (type pdf)
-<use figures/fig5_finops_2d_pareto_100m.pdf>
-Package pdftex.def Info: figures/fig5_finops_2d_pareto_100m.pdf  used on input 
-line 136.
-(pdftex.def)             Requested size: 252.94499pt x 126.47195pt.
-
-(tables/tab5_tpch_sf1.tex) (tables/tab6_concurrency.tex
-Overfull \hbox (20.12604pt too wide) in paragraph at lines 7--17
+Overfull \hbox (38.12209pt too wide) in paragraph at lines 7--26
  [][] 
  []
 
 )
-<figures/fig6_concurrency_scaling_qps.pdf, id=275, 607.068pt x 245.718pt>
-File: figures/fig6_concurrency_scaling_qps.pdf Graphic file (type pdf)
-<use figures/fig6_concurrency_scaling_qps.pdf>
-Package pdftex.def Info: figures/fig6_concurrency_scaling_qps.pdf  used on inpu
-t line 152.
-(pdftex.def)             Requested size: 252.94499pt x 102.37975pt.
-<figures/fig2_cross_arch_spearman_alignment.pdf, id=276, 809.42403pt x 231.2639
-9pt>
-File: figures/fig2_cross_arch_spearman_alignment.pdf Graphic file (type pdf)
-<use figures/fig2_cross_arch_spearman_alignment.pdf>
-Package pdftex.def Info: figures/fig2_cross_arch_spearman_alignment.pdf  used o
-n input line 159.
-(pdftex.def)             Requested size: 497.22107pt x 142.06241pt.
- (tables/tab7_cross_arch_billing.tex
-Overfull \hbox (28.77618pt too wide) in paragraph at lines 7--19
+Underfull \vbox (badness 6691) has occurred while \output is active []
+
+ [1{C:/Users/ACER/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/AC
+ER/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
+
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [2 <./figures/fig1_unified_5engine_dualcloud_workflow.pdf>]
+(tables/tab2_core500k_3envs.tex)
+<figures/fig2_core500k_3envs_speedup_ci.pdf, id=139, 988.74803pt x 259.8407pt>
+File: figures/fig2_core500k_3envs_speedup_ci.pdf Graphic file (type pdf)
+<use figures/fig2_core500k_3envs_speedup_ci.pdf>
+Package pdftex.def Info: figures/fig2_core500k_3envs_speedup_ci.pdf  used on in
+put line 96.
+(pdftex.def)             Requested size: 507.57408pt x 133.38927pt.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 104.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 104.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 104.
+
+(tables/tab3_multiscale_all_tiers.tex
+Overfull \hbox (3.5655pt too wide) in paragraph at lines 7--48
  [][] 
  []
 
-) [3] [4 <./figures/fig1_core500k_5engines_speedup.pdf> <./figures/fig3_100m_la
-tency_5engines.pdf>] [5 <./figures/fig4_m4_speedup_and_m7_storage_100m.pdf>]
-[6
+)
+<figures/fig3_multiscale_trajectory_1m_to_100m.pdf, id=146, 1082.09604pt x 233.
+71503pt>
+File: figures/fig3_multiscale_trajectory_1m_to_100m.pdf Graphic file (type pdf)
+
+<use figures/fig3_multiscale_trajectory_1m_to_100m.pdf>
+Package pdftex.def Info: figures/fig3_multiscale_trajectory_1m_to_100m.pdf  use
+d on input line 111.
+(pdftex.def)             Requested size: 507.57408pt x 109.62852pt.
+ (tables/tab4_100m_finops_and_m7_storage.tex
+Overfull \hbox (18.32278pt too wide) in paragraph at lines 7--27
+ [][] 
+ []
+
+)
+<figures/fig4_100m_out_of_buffer_m4_m7.pdf, id=147, 993.75667pt x 270.24263pt>
+File: figures/fig4_100m_out_of_buffer_m4_m7.pdf Graphic file (type pdf)
+<use figures/fig4_100m_out_of_buffer_m4_m7.pdf>
+Package pdftex.def Info: figures/fig4_100m_out_of_buffer_m4_m7.pdf  used on inp
+ut line 120.
+(pdftex.def)             Requested size: 507.57408pt x 138.02809pt.
+<figures/fig5_finops_2d_pareto_and_pipeline_cost.pdf, id=150, 878.28995pt x 285
+.48732pt>
+File: figures/fig5_finops_2d_pareto_and_pipeline_cost.pdf Graphic file (type pd
+f)
+<use figures/fig5_finops_2d_pareto_and_pipeline_cost.pdf>
+Package pdftex.def Info: figures/fig5_finops_2d_pareto_and_pipeline_cost.pdf  u
+sed on input line 129.
+(pdftex.def)             Requested size: 497.22107pt x 161.61864pt.
+ (tables/tab5_tpch_3envs.tex) (tables/tab6_concurrency_3envs.tex)
+<figures/fig6_tpch_and_concurrency_3envs.pdf, id=156, 1115.3009pt x 249.10724pt
+>
+File: figures/fig6_tpch_and_concurrency_3envs.pdf Graphic file (type pdf)
+<use figures/fig6_tpch_and_concurrency_3envs.pdf>
+Package pdftex.def Info: figures/fig6_tpch_and_concurrency_3envs.pdf  used on i
+nput line 145.
+(pdftex.def)             Requested size: 507.57408pt x 113.36676pt.
+<figures/fig7_cross_arch_spearman_236cells.pdf, id=159, 950.55995pt x 249.31265
+pt>
+File: figures/fig7_cross_arch_spearman_236cells.pdf Graphic file (type pdf)
+<use figures/fig7_cross_arch_spearman_236cells.pdf>
+Package pdftex.def Info: figures/fig7_cross_arch_spearman_236cells.pdf  used on
+ input line 154.
+(pdftex.def)             Requested size: 507.57408pt x 133.12796pt.
+
+(tables/tab7_cross_arch_and_billing.tex
+Overfull \hbox (28.17615pt too wide) in paragraph at lines 7--19
+ [][] 
+ []
+
+) [3]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
- <./figures/fig5_finops_2d_pareto_100m.pdf> <./figures/fig6_concurrency_scaling
-_qps.pdf>] [7
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- <./figures/fig2_cross_arch_spearman_alignment.pdf>] (main.bbl)
-[8
+ [4 <./figures/fig2_core500k_3envs_speedup_ci.pdf> <./figures/fig3_multiscale_t
+rajectory_1m_to_100m.pdf> <./figures/fig4_100m_out_of_buffer_m4_m7.pdf>] [5 <./
+figures/fig5_finops_2d_pareto_and_pipeline_cost.pdf> <./figures/fig6_tpch_and_c
+oncurrency_3envs.pdf> <./figures/fig7_cross_arch_spearman_236cells.pdf>] [6
+
+] [7
+
+] (main.bbl) [8
 
 
 
@@ -761,42 +730,41 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 6B3D7B357E40CA70CD7A1E55055636A3;2203.
+(rerunfilecheck)             Checksum: 95E2C6E5873D7C0B55BF521E8B556F41;2201.
  ) 
 Here is how much of TeX's memory you used:
- 14485 strings out of 467871
- 233074 string characters out of 5418860
- 721454 words of memory out of 5000000
- 42665 multiletter control sequences out of 15000+600000
- 755829 words of font info for 469 fonts, out of 8000000 for 9000
+ 14479 strings out of 467871
+ 233362 string characters out of 5418860
+ 739744 words of memory out of 5000000
+ 42663 multiletter control sequences out of 15000+600000
+ 755542 words of font info for 467 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,79p,1620b,485s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1608b,485s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
 mbx10.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
 nts/cm/cmmi10.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/publ
 ic/amsfonts/cm/cmmi7.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/typ
 e1/public/amsfonts/cm/cmmi8.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fo
 nts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ACER/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/ACER/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/ACER/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/ACER/AppData
-/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ACER/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/User
-s/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><
-C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy
-8.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb
-8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucr
-r8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/uc
-rro8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic
-/uhvb8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvet
-ic/uhvr8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/pala
-tino/uplb8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/pa
-latino/uplr8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/
-palatino/uplri8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/u
-rw/zapfding/uzdr.pfb>
-Output written on main.pdf (8 pages, 511691 bytes).
+KTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/ACER/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/ACER/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ACER/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ACER
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Use
+rs/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+<C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb
+><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pf
+b><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrro8a.
+pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8
+a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhv
+r8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/u
+plb8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino
+/uplr8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palati
+no/uplri8a.pfb><C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/urw/zap
+fding/uzdr.pfb>
+Output written on main.pdf (8 pages, 567167 bytes).
 PDF statistics:
- 520 PDF objects out of 1000 (max. 8388607)
+ 488 PDF objects out of 1000 (max. 8388607)
  60 named destinations out of 1000 (max. 500000)
  91244 words of extra memory for PDF output out of 106986 (max. 10000000)
 
