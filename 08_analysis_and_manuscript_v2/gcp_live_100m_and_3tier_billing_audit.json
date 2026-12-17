@@ -1,0 +1,46 @@
+{
+  "project": "cascade-sql-v4-msu-2026",
+  "zone": "asia-southeast1-b",
+  "vm_name": "finops-v2-100m-3tier-n2d8",
+  "machine_type": "n2d-standard-8",
+  "reps_100m": 3,
+  "events": [
+    {
+      "utc": "2026-12-15T18:09:29Z",
+      "event": "CREATE_VM",
+      "detail": "Provisioning n2d-standard-8 + 50GB pd-standard boot + 375GB Local NVMe SSD..."
+    },
+    {
+      "utc": "2026-12-15T18:10:30Z",
+      "event": "BOOTSTRAP_DIGEST_LOCKED_IMAGES",
+      "detail": "Formatting 375GB Local NVMe & pulling @sha256-locked 5-engine containers..."
+    },
+    {
+      "utc": "2026-12-15T18:12:59Z",
+      "event": "SUITE_4A_TIER1_LOCAL_NVME",
+      "detail": "Benchmarking Tier 1: Hypervisor-Attached 375 GB Local NVMe SSD (20M rows, 5 engines)..."
+    },
+    {
+      "utc": "2026-12-16T04:37:18Z",
+      "event": "SUITE_4A_TIER2_PD_BALANCED",
+      "detail": "Attaching & benchmarking Tier 2: 500 GB pd-balanced (20M rows, 5 engines)..."
+    },
+    {
+      "utc": "2026-12-16T06:57:11Z",
+      "event": "SUITE_4A_TIER3_AND_4B_100M",
+      "detail": "Attaching 500 GB pd-ssd for Tier 3 (20M) + Complete 5-Engine 100M Suite (N=3 reps)..."
+    },
+    {
+      "utc": "2026-12-16T09:29:51Z",
+      "event": "ZERO_LEAK_TEARDOWN",
+      "detail": "Deleting GCE VM and Persistent Disks..."
+    }
+  ],
+  "gce_creation_timestamp": "2026-12-15T10:09:34.128-08:00",
+  "measured_vm_wall_seconds": 55229.85,
+  "measured_vm_wall_hours": 15.3416,
+  "exact_gcp_sku_hourly_usd": 0.56166,
+  "exact_campaign_billed_usd": 8.6168,
+  "post_teardown_remaining_vms": [],
+  "post_teardown_remaining_disks": []
+}

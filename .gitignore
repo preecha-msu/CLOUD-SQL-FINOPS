@@ -27,3 +27,11 @@ __pycache__/
 texput.log
 main.log
 Gemini_Generated_Image*
+07_experiments_v2/tpch_sf10_verified_data/
+07_experiments_v2/task3_outofcore_ablation_data/
+07_experiments_v2/tpch_parity_gate_tmp/
+07_experiments_v2/data_lake/canonical_fact_1m.csv
+07_experiments_v2/raw_logs/gcp_dual_arch/*/fact_tx.csv
+07_experiments_v2/raw_logs/gcp_dual_arch/*/dirty_src.csv
+01_workloads/pilot_generated/
+*.tar.gz

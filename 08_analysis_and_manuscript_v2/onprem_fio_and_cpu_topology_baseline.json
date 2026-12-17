@@ -1,0 +1,7 @@
+{
+  "seq_write_fsync_mib_s": 199.0,
+  "seq_read_mib_s": 290.1,
+  "sync_16k_fsync_iops": 222.3,
+  "lscpu_summary": "CPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nModel name:                              13th Gen Intel(R) Core(TM) i5-13420H\nThread(s) per core:                      2\nCore(s) per socket:                      4\nNUMA node0 CPU(s):                       0-7",
+  "captured_utc": "2026-12-15T08:12:00Z"
+}

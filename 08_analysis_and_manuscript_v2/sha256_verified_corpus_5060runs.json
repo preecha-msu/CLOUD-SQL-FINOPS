@@ -1,0 +1,231 @@
+{
+  "verified_runs": 5060,
+  "artifact_count": 45,
+  "artifacts": [
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/fio_local_nvme.json",
+      "bytes": 165,
+      "sha256": "9ca4e2ce45a92a39e58a2d197a533edda6e9d0685290f065411ad23c81e21598"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/fio_pd_balanced.json",
+      "bytes": 164,
+      "sha256": "2fce974d8694052de3543e340971b73ca89e624ec82372c1485b83470792f7ab"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/fio_pd_ssd.json",
+      "bytes": 160,
+      "sha256": "ae23769be12ede95af6bdfc782fccd605e135d4b951610d092dd7efa57365f4d"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_100m_5engines_quiesced.csv",
+      "bytes": 17715,
+      "sha256": "41db47f24e8899384b24eff73b11a1b47b2741aec62fc6f19c21d39eceefba24"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_3tier_storage_20m.csv",
+      "bytes": 32777,
+      "sha256": "7a60b7ae0fbfc5c6d297b03c7c02815fb2a4a8eebfa884ea1f83c59752fb1945"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_concurrency_5engines_150runs.csv",
+      "bytes": 22996,
+      "sha256": "7737a86c654fc551df1bb24eeb68f986c523ec77a64111c249648cd08f348da5"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_core500k_5engines_720runs.csv",
+      "bytes": 104813,
+      "sha256": "c5a4559f3c3e74074f9157a40211926f2e6701dd10244bac1fcffddf1bf1eabe"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_memory_sensitivity_180runs.csv",
+      "bytes": 16868,
+      "sha256": "74761bc5ae96f678ed425f92e2cc923877df173a7944cbae19865222a825b0fe"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_multiscale_5engines.csv",
+      "bytes": 91495,
+      "sha256": "f36b77964c48a9b643003612c4ef55b034b27844fb39ddf4f6534db262017f15"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_outofcore_20m_cgroup_4_8_16gib.csv",
+      "bytes": 3610,
+      "sha256": "29381aaeb6e9d4d27ea5915d4fc10343eb91274299da1b0694b4ddb042156470"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_quiesce_mariadb_100m_m2_5reps.csv",
+      "bytes": 722,
+      "sha256": "7d828938329624b177da3d0fccdec6eed0b6b33d8b84b97681891ef33ab04aaa"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_rootcause_diagnostics.csv",
+      "bytes": 755,
+      "sha256": "3ad74949324ddb421e1adc8350df00765ddf52fc77c0ca45c63f3bafeb353eb3"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_90runs.csv",
+      "bytes": 8792,
+      "sha256": "8d3b42ac97076621865c3e01e7972e16c74abe992b391794e79ef08fe71a6f9a"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_realdata_compression.csv",
+      "bytes": 1155,
+      "sha256": "9691754ee986ba214359359f67c1efcff7cc33cedfbd090d8deac5b2b6d699a9"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_verified_90runs.csv",
+      "bytes": 9097,
+      "sha256": "bb6cddfbf5de4d55c572e3b2512f44a798459f7094be8d9cc2fd11c04b175c81"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+      "bytes": 20923,
+      "sha256": "d7906c6231497ea529545857538aa2f6a2a9dff9d16049816d601c74ef671e94"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_wal_redo_and_chunked_dml_ablation.csv",
+      "bytes": 2667,
+      "sha256": "7d1a22fe350a71fd2ced9cc1ec11365cdbdbc9ba036b66574f650e148a84b7bf"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv",
+      "bytes": 23323,
+      "sha256": "9330008b7c3f4a6223b94f7dac33966623efb64faef55e6b2056b0b906c3acd8"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv",
+      "bytes": 106034,
+      "sha256": "183a49794fd2aeb41e90499f609adfecd35223e60447d9684226cafce26c5315"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_multiscale_5engines.csv",
+      "bytes": 45071,
+      "sha256": "c01a5ed03463b173b57aaabbacd2795323cea6981bc94216f310dc03ca03cac3"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+      "bytes": 21165,
+      "sha256": "674149784560d0127a66693da8a09e99d83577445dfd08713332a8801fd10892"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv",
+      "bytes": 23190,
+      "sha256": "13a29a38e9eaf8a7ed0eae6f4d4b65e369228b35e2a628791e21ba8adf4bc9de"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv",
+      "bytes": 105323,
+      "sha256": "83a119b793c1723e4f4b7cc9e6593b77f7650603b53d18e437b918d0ce9a4650"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_multiscale_5engines.csv",
+      "bytes": 44775,
+      "sha256": "328d6a80fb17a983e642c8d398acfc592cd1e63f1b4936635f1d9152d5634a3a"
+    },
+    {
+      "relative_path": "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+      "bytes": 21047,
+      "sha256": "507f735cdc16e9f4d54003619d7c18d4e324e58a360dfba9bfc591381523735c"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/main.tex",
+      "bytes": 39312,
+      "sha256": "4a4c9b75afe5c281c76701d5ca0997288b098152d35659bc07beb200a92d1f84"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/main.pdf",
+      "bytes": 696526,
+      "sha256": "b20b04d8d34412b5fbdd78eb53c89a79cc49e38c1a83061aa5e4a0801028bf98"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/finops_v2_verified_macros.tex",
+      "bytes": 2472,
+      "sha256": "c38e9599f608d5982a2d8da5a9ae192d4813879bcd93c152190037c28be012cf"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/references.bib",
+      "bytes": 7385,
+      "sha256": "f6b6293786afd8091d15cb0cf2d9b7cb3bb201f466620c5a32a7ea9a94b3ca56"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab1_related_work_comparison.tex",
+      "bytes": 2499,
+      "sha256": "ef3b257d89d70f93e65f2c273d0f3ca10f58a890279444d1d552c24326ff3f8d"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab2_hardware_taxonomy_parity.tex",
+      "bytes": 3471,
+      "sha256": "0621e27e20d0e5c781e29ac039a555f6c79c25da078e36c579f3cf314e3c0af1"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab3_core500k_complete_3envs_ci.tex",
+      "bytes": 8187,
+      "sha256": "bd76ca0c14b622f87a51b408d13315ed14f8236b705b29d1865b82bc85ea6ece"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab4_multiscale_all_tiers_onprem_cloud100m.tex",
+      "bytes": 4470,
+      "sha256": "52a1bfd65751cc8e027635e307b09cbfbfa7a475078ebcb961be74658c37fc91"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab5_kernel_diagnostics_and_memory_parity.tex",
+      "bytes": 5021,
+      "sha256": "84a18bf8a8c50b5bcff67ef3749757ed35b68dd36f954006d50bc636730d489a"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab6_disjoint_finops_100m.tex",
+      "bytes": 4096,
+      "sha256": "137cc05267ed23b9545d211e049ca582de16031c19f95e05e3a985b8701dd3a0"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab7_tpch_sf1_and_sf10.tex",
+      "bytes": 2828,
+      "sha256": "7775d30c7a17ac7152ebb25ed3e1bac37e51697d5b924963667ed903f9b9cc52"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab8_concurrency_3envs.tex",
+      "bytes": 1654,
+      "sha256": "ce1a97d4a7a3ce03ff07eda485f64aef7f97238e5636acc4baf605efc9990b07"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/tables/tab9_decision_matrix.tex",
+      "bytes": 3135,
+      "sha256": "f3e24e209174f570b91576189f9b0f7fd31a812b27470f8fb6c84ef860198132"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig1_unified_5engine_dualcloud_workflow.pdf",
+      "bytes": 37974,
+      "sha256": "b8355e3d9b9d23b2f0bd2d8816040848799fa91e0fe9f555614fbaef06159baa"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig2_core500k_3envs_speedup_ci.pdf",
+      "bytes": 36759,
+      "sha256": "34243d394d748c24f9078fcc9d7348aa4dadcb2215c671d9602e56c4ccd763fc"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig3_multiscale_onprem_and_cloud_100m.pdf",
+      "bytes": 31615,
+      "sha256": "f106206049e53401f7c8ac74a293223dbd2765114b8899ef830281af5a132573"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig4_rootcause_memsens_and_m7_100m.pdf",
+      "bytes": 28003,
+      "sha256": "0a54ac6281de950f1a00edb503b9f08842c05e16484e8d685fbb0a2e30c8e7da"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig5_disjoint_finops_pareto_sensitivity.pdf",
+      "bytes": 23320,
+      "sha256": "250524bba94347cf1d9ebba7711cad82255743b02770a005841b576a9b68770e"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig6_tpch_sf1_sf10_and_concurrency.pdf",
+      "bytes": 26460,
+      "sha256": "9794924fa6ded2ce1f26773d1e5386f9f1c2827c7012f399d2ff89dae2ec434d"
+    },
+    {
+      "relative_path": "08_analysis_and_manuscript_v2/ieee_tcc_submission/figures/fig7_cross_arch_spearman_236cells.pdf",
+      "bytes": 42137,
+      "sha256": "c53314e8f9544f07937c46cfcb56e3dc92b5e93696ee729f924eeaadba004f19"
+    }
+  ]
+}

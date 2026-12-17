@@ -67,6 +67,10 @@ R.~Schulze, T.~Schreiber, A.~Yatsishin, R.~Zaitsev, and A.~Milovidov,
   ``{ClickHouse}---lightning fast analytics for everyone,'' \emph{Proceedings
   of the VLDB Endowment}, vol.~17, no.~12, pp. 3731--3744, 2024.
 
+\bibitem{clickbench2024}
+A.~Milovidov and {ClickHouse, Inc.}, ``{ClickBench}: A benchmark for analytical
+  databases,'' \url{https://benchmark.clickhouse.com/}, 2024.
+
 \bibitem{raasveldt2018fair}
 M.~Raasveldt, P.~Holanda, T.~Gubner, and H.~M{\"u}hleisen, ``Fair benchmarking
   considered difficult: Common pitfalls in database performance testing,'' in
@@ -78,6 +82,11 @@ V.~Leis, A.~Gubichev, A.~Mirchev, P.~Boncz, A.~Kemper, and T.~Neumann, ``How
   good are query optimizers, really?'' \emph{Proceedings of the VLDB
   Endowment}, vol.~9, no.~3, pp. 204--215, 2015.
 
+\bibitem{zeng2023columnar}
+X.~Zeng, Y.~Hui, J.~Shen, A.~Pavlo, W.~McKinney, and H.~Zhang, ``An empirical
+  evaluation of columnar storage formats,'' \emph{Proc. VLDB Endow.}, vol.~17,
+  no.~2, pp. 148--161, 2023.
+
 \bibitem{hevner2004design}
 A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information
   systems research,'' \emph{MIS Quarterly}, vol.~28, no.~1, pp. 75--105, 2004.
@@ -86,6 +95,11 @@ A.~R. Hevner, S.~T. March, J.~Park, and S.~Ram, ``Design science in information
 R.~C. Nickerson, U.~Varshney, and J.~Muntermann, ``A method for taxonomy
   development and its application in information systems,'' \emph{European
   Journal of Information Systems}, vol.~22, no.~3, pp. 336--359, 2013.
+
+\bibitem{tpch2024spec}
+{Transaction Processing Performance Council}, ``{TPC} benchmark {H} ({TPC-H})
+  standard specification, revision 3.0.1,'' \url{https://www.tpc.org/tpch/},
+  2022.
 
 \bibitem{myalapalli2015high}
 V.~K. Myalapalli and P.~R.~S. Totakura, ``High performance {PL/SQL}

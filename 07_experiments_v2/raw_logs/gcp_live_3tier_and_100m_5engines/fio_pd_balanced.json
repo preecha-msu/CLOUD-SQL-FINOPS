@@ -1,0 +1,7 @@
+{
+  "tier": "PD_BALANCED",
+  "seq_write_fsync_mib_s": 233.6,
+  "seq_read_mib_s": 285.22,
+  "sync_16k_fsync_iops": 720.56,
+  "captured_utc": "2026-12-16T04:37:45Z"
+}

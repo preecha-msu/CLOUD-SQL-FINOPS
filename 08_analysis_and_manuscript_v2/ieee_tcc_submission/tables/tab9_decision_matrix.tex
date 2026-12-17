@@ -1,19 +1,19 @@
 \begin{table*}[!t]
 \centering
-\caption{Practitioner Workload-to-Engine Cloud FinOps Decision Matrix Derived From \FinOpsGrandTotalRuns{} Verified Open-Source Executions.}
+\caption{Practitioner Workload-to-Engine Cloud FinOps Decision Matrix Grounded in \FinOpsGrandTotalRuns{} Verified Executions Across On-Premise and Google Cloud.}
 \label{tab:decision}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{L{3.5cm}L{3.1cm}L{3.2cm}L{6.2cm}}
+\begin{tabular}{L{3.4cm}L{3.0cm}L{3.3cm}L{6.3cm}}
 \toprule
 \textbf{Enterprise Workload Archetype} & \textbf{Recommended Engine(s)} & \textbf{Anti-Pattern to Avoid} & \textbf{Empirical Justification \& Cloud FinOps Impact} \\
 \midrule
-Ephemeral single-node batch ELT, dirty-data PII cleansing, \& Parquet analytics ($10^6$--$10^8$ rows) & \textbf{DuckDB 2.0} or \textbf{ClickHouse 24.8} & Two-pass in-place InnoDB \texttt{DELETE}/\texttt{UPDATE} (\texttt{M4\_BASE}) & DuckDB completes $100\text{M}$ \texttt{M1\_OPT} in $10.43\text{ s}$ ($5.53\text{ s}$ on GCE N2) and \texttt{M4\_OPT} in $40.20\text{ s}$ ($\$0.0058$), avoiding $1.25\text{ GB}$+ InnoDB redo/undo write amplification. \\
-Multi-client cloud analytical \& mixed-RW serving ($C=8$) on networked \texttt{pd-ssd} & \textbf{ClickHouse 24.8} (Cloud) / \textbf{DuckDB 2.0} (Local NVMe) & Unindexed row-store scans or cold-cache file re-opens on \texttt{pd-ssd} & On GCE AMD N2D ($C=8$), ClickHouse sustains $146.4$--$161.3\text{ QPS}$ ($p_{95} \le 107\text{ ms}$), whereas DuckDB leads on local NVMe ($386$--$395\text{ QPS}$, $p_{95} \le 37\text{ ms}$). \\
-Selective indexed multi-table joins \& transactional ACID upserts (\texttt{TPC-H Q3/Q5/Q12}, \texttt{RF1}) & \textbf{PostgreSQL 17.12} & Unindexed full columnar scans on high-selectivity joins & At $\text{SF}=10$ ($60\text{M}$ \texttt{lineitem}), indexed PG17 executes \texttt{Q3}/\texttt{Q5}/\texttt{Q12} in $0.09\text{ s}$ warm ($66\times$ faster than ClickHouse $6.66\text{ s}$ on \texttt{Q5}). \\
-Long-horizon cloud SSD retention ($30\text{d}$--$1\text{yr}$ at $10^8$ rows) & \textbf{ClickHouse 24.8} (\texttt{ZSTD}) & Uncompressed PostgreSQL heap or synchronous InnoDB \texttt{LZ4} writes & ClickHouse \texttt{ZSTD} achieves $18.0\times$ compression ($5{,}343 \rightarrow 297\text{ MB}$), reducing 30-day disjoint \texttt{M7} TCO by $16.5\times$ ($\$0.9806 \rightarrow \$0.0596$). \\
-Legacy procedural \texttt{PL/SQL}-style package migration to zero-license OSS & \textbf{MariaDB 12.3} (PL-compat mode) or \textbf{PostgreSQL 17} & Row-by-row cursor loops \& two-pass \texttt{M4\_BASE} updates & MariaDB executes procedural package syntax natively; refactoring \texttt{M4} to single-pass CTAS cuts $100\text{M}$ runtime by $20.9\times$ ($7{,}508 \rightarrow 359\text{ s}$). \\
+Single-node cloud batch ELT, dirty-data PII cleansing, \& Parquet analytics ($10^6$--$10^8$ rows) & \textbf{DuckDB 2.0} or \textbf{ClickHouse 24.8} & Monolithic or chunked in-place RDBMS \texttt{DELETE}/\texttt{UPDATE} (\texttt{M4\_BASE}) & On live GCE \texttt{n2d-standard-8}, DuckDB completes the $100\text{M}$ 7-module pipeline in $85.11\text{ s}$ (ClickHouse $122.12\text{ s}$ vs.\ PG17 $751.35\text{ s}$, MySQL $4935.30\text{ s}$); refactoring \texttt{M4} to CTAS outperforms $50\text{K/tx}$ chunking even with $2\text{ GiB}$ WAL/redo. \\
+Multi-client cloud analytical \& mixed-RW serving ($C=8$) on networked \texttt{pd-ssd} & \textbf{ClickHouse 24.8} (Cloud) / \textbf{DuckDB 2.0} (Local NVMe) & Per-query cold container restarts or unindexed row scans on \texttt{pd-ssd} & On GCE AMD N2D ($C=8$), ClickHouse's persistent daemon sustains $146.4$--$161.3\text{ QPS}$ ($p_{95} \le 107\text{ ms}$), whereas DuckDB leads on local NVMe ($386.4$--$395.4\text{ QPS}$, $p_{95} \le 37\text{ ms}$). \\
+Selective indexed multi-table joins \& transactional ACID refreshes (\texttt{TPC-H Q3/Q12/RF1}) & \textbf{PostgreSQL 17.12} or \textbf{DuckDB 2.0} & Unindexed full MergeTree scans on selective predicates; static disk over-provisioning & At verified $\text{SF}=10$ ($60\text{M}$ \texttt{lineitem}), B+Tree-indexed PG17 executes selective \texttt{Q12} in $3.65\text{ s}$ warm (vs.\ ClickHouse $0.40\text{ s}$) and \texttt{Q3} in $2.81\text{ s}$ warm (vs.\ MySQL $13.26\text{ s}$). \\
+Long-horizon elastic cloud SSD retention ($30\text{d}$--$1\text{yr}$ at $10^8$ rows) & \textbf{ClickHouse 24.8} (\texttt{ZSTD(3)}) or \textbf{DuckDB Parquet} & Static un-resized volumes ($\Delta P=0$), PG \texttt{TOAST} on narrow rows, or InnoDB \texttt{LZ4} on frequent overwrites & Under right-sized elastic volumes ($\eta=1.15$), ClickHouse \texttt{ZSTD(3)} compresses $100\text{M}$ \texttt{M7} by $13.97\times$ ($5,343\rightarrow 383\text{ MiB}$, $H_{\mathrm{cal}}^{*}=0$) and $60\text{M}$ real \texttt{TPC-H} \texttt{lineitem} by $4.06\times$ (DuckDB Parquet $5.61\times$). \\
+Brownfield procedural \texttt{PL/SQL}-style migration \& cloud disk tier selection & \textbf{MariaDB 12.3} / \textbf{PG 17.12} + \texttt{Local NVMe} scratch & Paying $+70\%$ for \texttt{pd-ssd} over \texttt{pd-balanced} without SQL refactoring & Upgrading \texttt{pd-balanced} to \texttt{pd-ssd} trims $20\text{M}$ RDBMS \texttt{M4\_BASE} latency by only $6\%$--$11\%$, whereas refactoring to \texttt{M4\_OPT} yields $1.9\times$--$3.3\times$ speedups across all three cloud storage tiers. \\
 \bottomrule
 \end{tabular}%
 }

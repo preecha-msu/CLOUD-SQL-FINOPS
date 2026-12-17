@@ -1,0 +1,7 @@
+{
+  "tier": "PD_SSD",
+  "seq_write_fsync_mib_s": 359.89,
+  "seq_read_mib_s": 488.28,
+  "sync_16k_fsync_iops": 772.53,
+  "captured_utc": "2026-12-16T06:57:34Z"
+}

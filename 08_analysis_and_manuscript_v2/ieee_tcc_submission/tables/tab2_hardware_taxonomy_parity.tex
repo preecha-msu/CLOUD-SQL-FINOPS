@@ -1,25 +1,25 @@
 \begin{table*}[!t]
 \centering
-\caption{Hardware Platforms, Five-Engine Parity Controls (Including Non-Procedural Baseline Semantics), and Two-Dimensional Workload Taxonomy (\texttt{M1}--\texttt{M7}).}
+\caption{Hardware Platforms, Cloud Storage Virtualization Tiers, Five-Engine Parity Controls (\texttt{@sha256}-Locked, $16\text{ GiB}$ Cgroup, $65\%$ Buffer Rule, Tuned $4\text{ GiB}$ WAL/Redo), and Workload Taxonomy (\texttt{M1}--\texttt{M7}).}
 \label{tab:taxonomy}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llL{4.7cm}L{4.8cm}l}
+\begin{tabular}{llL{4.8cm}L{4.9cm}l}
 \toprule
-\textbf{Platform / Module} & \textbf{Specification / Axis} & \textbf{Configuration or Baseline Pattern (\texttt{\_BASE})} & \textbf{Durability or Refactored Pattern (\texttt{\_OPT})} & \textbf{Corpus / FinOps Driver} \\
+\textbf{Platform / Module} & \textbf{Specification / Axis} & \textbf{Architecture, Storage Baseline, or \texttt{\_BASE} Pattern} & \textbf{Tuned Durability, Cloud Tariff, or \texttt{\_OPT} Pattern} & \textbf{Empirical Role / FinOps Driver} \\
 \midrule
-On-Premise (\texttt{LOCAL}) & Intel Core i5-13420H (8C/12T) & $63.7\text{ GiB}$ Host RAM, PCIe Gen4x4 NVMe ($1\text{ TB}$) & WSL2 Linux \texttt{6.18.33.2}; Docker \texttt{--cpus=8} cap & $1{,}992$ verified runs \\
-GCE Intel (\texttt{N2}) & \texttt{n2-standard-8} (Cascade Lake) & $8$ vCPUs, $32\text{ GiB}$ RAM, $500\text{ GB pd-ssd}$ & \texttt{asia-southeast1-b}; $\$0.4426/\text{h}$ VM ($\$0.5737/\text{h}$ exec) & $1{,}548$ runs (up to $10^8$) \\
-GCE AMD (\texttt{N2D}) & \texttt{n2d-standard-8} (EPYC Milan) & $8$ vCPUs, $32\text{ GiB}$ RAM, $500\text{ GB pd-ssd}$ & \texttt{asia-southeast1-b}; $\$0.3854/\text{h}$ VM ($\$0.5165/\text{h}$ exec) & $1{,}332$ verified runs \\
+On-Premise (\texttt{LOCAL}) & Intel Core i5-13420H (4P+4E, 12T) & $63.7\text{ GiB}$ DDR5, $1\text{ TB}$ PCIe Gen4 NVMe (WSL2 \texttt{ext4}; $222.3$ sync $16\text{K}$ \texttt{fsync} IOPS) & Docker \texttt{--cpus=8}, hard cgroup $4/8/16\text{ GiB}$ ($65\%$ buffer), tuned $2\text{--}4\text{ GiB}$ WAL/Redo & Kernel root-cause, $\text{TPC-H SF}=1/10$, $10^5\text{--}10^8$ \\
+GCE Intel (\texttt{N2}) & \texttt{n2-standard-8} (Cascade Lake) & $8$ vCPUs, $32\text{ GiB}$ RAM, $500\text{ GB pd-ssd}$ (\texttt{asia-southeast1-b}) & $\$0.44264/\text{h}$ VM ($\$0.5737/\text{h}$ active w/ $500\text{G pd-ssd}$); CUD $-37\%$/$-55\%$ & Cross-arch Core $500\text{K}$, Multi-Scale, Concurrency \\
+GCE AMD (\texttt{N2D} 3-Tier) & \texttt{n2d-standard-8} (EPYC Milan) & $8$ vCPUs, $32\text{ GiB}$ RAM; \texttt{pd-balanced} ($720.6$ IOPS), \texttt{pd-ssd} ($772.5$ IOPS), \texttt{Local NVMe} ($3{,}628.0$ IOPS) & $\$0.38536/\text{h}$ VM; storage $\$0.110$ (\texttt{pd-bal}), $\$0.187$ (\texttt{pd-ssd}), $\$0.088/\text{GiB-mo}$ (\texttt{NVMe}) & Live $3$-Tier $20\text{M}$ + Complete $5$-Engine $10^8$ FinOps \\
 \midrule
-\texttt{M1} (Batch ELT) & Ingestion \& Upsert & Stored-proc cursor loop (PG17/MySQL/MariaDB PL-compat); single-row driver \texttt{INSERT} loop (ClickHouse/DuckDB, $20\text{K}$--$50\text{K}$ cap) & Single set-based bulk upsert / vectorized \texttt{INSERT..SELECT} & Compute hrs \& WAL/part-merge \\
-\texttt{M2} (Data Gravity) & Egress Control & Full-table wire streaming to client application process & In-database predicate filtering \& regional aggregation & WAN egress (\$/GB) vs.\ CPU \\
-\texttt{M3} (Semi-Struct.) & JSON \& Parquet & Raw JSON text table load \& unindexed string scan & Native \texttt{JSON\_TABLE} (\texttt{\_OPT}) \& \texttt{ZSTD} Parquet (\texttt{\_PARQUET}) & Parse CPU \& columnar scan I/O \\
-\texttt{M4} (Governance) & Dirty Data \& PII & Two-pass in-place \texttt{DELETE} + \texttt{UPDATE} SHA-256 & Single-pass CTAS projection + inline SHA-256 masking & WAL/Redo \& dirty-page I/O \\
-\texttt{M5} (Parallelism) & Multi-Core Rollup & Single-thread serial aggregation ($1$ worker) & Parallel / $8$-worker chunked rollup aggregation & Runtime vs.\ worker spawn \\
-\texttt{M6} (Skewed Join) & 80/20 Zipfian Join & Repeated uncached dimension lookup on 80/20 keys & Pre-aggregated hash / dictionary-encoded join & Hash probe memory locality \\
-\texttt{M7} (Compression) & Persistent SSD TCO & Uncompressed heap / InnoDB / MergeTree layout & \texttt{LZ4} page (MySQL/MariaDB) or \texttt{ZSTD} columnar codec & Post-job \texttt{pd-ssd} (\$/GB-mo) \\
+\texttt{M1} (Batch ELT) & Ingestion \& Upsert & Stored-proc cursor loop (RDBMSs); iterative driver single-row \texttt{INSERT} loop (ClickHouse/DuckDB) & Single set-based bulk upsert / vectorized \texttt{INSERT..SELECT} & Compute duration \& autocommit/part-merge I/O \\
+\texttt{M2} (Data Gravity) & Egress Pushdown & Full-table wire streaming to client process & In-database predicate pushdown \& regional rollup & WAN egress (\$/GiB) \& client serialization \\
+\texttt{M3} (Lakehouse) & JSON \& Parquet & Raw JSON text load \& unindexed scan & Native \texttt{JSON\_TABLE} (\texttt{\_OPT}) \& columnar Parquet (\texttt{\_PARQUET}) & Parse CPU vs.\ columnar projection I/O \\
+\texttt{M4} (Governance) & Dirty Data \& PII & 2-pass monolithic \texttt{DELETE}+\texttt{UPDATE} (plus $50\text{K/tx}$ chunked DBA baseline in Table~\ref{tab:memsens}) & Single-pass CTAS quarantine routing + inline SHA-256 PII masking & WAL/Redo \& doublewrite page-flush amplification \\
+\texttt{M5} (Parallelism) & Multi-Core Rollup & Single-thread serial aggregation ($1$ worker) & Parallel $4$-worker aggregation / range-partitioned CTAS & Multi-core scaling vs.\ worker coordination \\
+\texttt{M6} (Skewed Join) & Zipfian Fact Join & Uncached repeated dimension lookup on skewed keys & Hash / pre-materialized dimension fee join ($10^8$ rows) & Hash-probe locality \& CTAS materialization \\
+\texttt{M7} (Compression) & Elastic SSD TCO & Uncompressed heap (\texttt{pglz}), InnoDB \texttt{DYNAMIC}, \texttt{CODEC(NONE)} & PG \texttt{lz4}, InnoDB \texttt{COMPRESSED}, ClickHouse/DuckDB \texttt{ZSTD} & Right-sized provisioned GiB vs.\ write CPU penalty \\
 \bottomrule
 \end{tabular}%
 }

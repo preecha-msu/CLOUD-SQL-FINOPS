@@ -1,24 +1,23 @@
 \begin{table*}[!t]
 \centering
-\caption{Comparison of \textbf{PLSQL-FINOPS} With Representative Cloud Workflow Cost, Procedural Compilation, and Analytical Database Benchmarking Studies.}
+\caption{Comparison of \textbf{PLSQL-FINOPS} With Representative Cloud Workflow Cost, Procedural Compilation, and Analytical Storage/Database Benchmarking Studies.}
 \label{tab:related}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{L{3.2cm}L{2.3cm}ccccccL{3.5cm}}
+\begin{tabular}{L{3.2cm}L{2.5cm}ccccccL{3.5cm}}
 \toprule
-\textbf{Study / Framework} & \textbf{Engines Evaluated} & \textbf{Proc./Set} & \textbf{JSON/Parq.} & \textbf{WAL/Buf.} & \textbf{Cgroup} & \textbf{Disjoint} & \textbf{Dual-Arch} & \textbf{Max Empirical Scale \& Scope} \\
- & & \textbf{Refactor} & \textbf{\& Dirty PII} & \textbf{Telemetry} & \textbf{Sensitivity} & \textbf{FinOps} & \textbf{Cloud} & \\
+\textbf{Study / Benchmark} & \textbf{Systems / Formats} & \textbf{Proc./Set} & \textbf{OLAP /} & \textbf{WAL/Redo} & \textbf{Memory /} & \textbf{Storage-Tier} & \textbf{Cloud FinOps} & \textbf{Primary Empirical Focus} \\
+ & & \textbf{Refactor} & \textbf{Lakehouse} & \textbf{Counters} & \textbf{Cgroup} & \textbf{Virtualization} & \textbf{\& Retention} & \\
 \midrule
-Zhou \& He \cite{zhou2014transformation} & Cloud workflow tasks & -- & -- & -- & -- & Partial & -- & Workflow DAG monetary transformations \\
-Karagiannis et al.\ \cite{karagiannis2013scheduling} & ETL pipeline operators & -- & -- & -- & Partial & -- & -- & Multi-objective memory vs.\ latency ETL \\
-Duta et al.\ \cite{duta2020compiling} & PostgreSQL (PL/pgSQL) & \checkmark & -- & -- & -- & -- & -- & Procedural UDF-to-SQL compilation \\
-Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & Embedded/RDBMS OLAP & -- & Partial & -- & \checkmark & -- & -- & Fair benchmarking pitfalls \& DuckDB design \\
-Leis et al.\ \cite{leis2015good} & Relational join engines & -- & -- & Partial & -- & -- & -- & Join-order optimizer cardinality benchmark \\
-Schulze et al.\ \cite{schulze2024clickhouse} & ClickHouse MergeTree & -- & \checkmark & Partial & -- & -- & Partial & Columnar cloud OLAP \& codec architecture \\
-Wang et al.\ \cite{wang2023reproducible} & Containerized cloud jobs & -- & -- & -- & -- & -- & Partial & Portable cloud analytics reproducibility \\
+TPC-H \cite{tpch2024spec} \& Leis et al.\ \cite{leis2015good} & Relational SQL engines & -- & \checkmark & Partial & -- & -- & -- & Decision-support joins \& cardinality estimation \\
+ClickBench \cite{clickbench2024} \& Schulze et al.\ \cite{schulze2024clickhouse} & ClickHouse, DuckDB, PG, MySQL & -- & \checkmark & Partial & Partial & Partial & Partial & Wide-table analytical scans \& cloud OLAP codecs \\
+Zeng et al.\ (VLDB'23) \cite{zeng2023columnar} & Parquet, ORC,columnar encodings & -- & \checkmark & -- & \checkmark & -- & -- & Real-data columnar compression \& scan trade-offs \\
+Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & DuckDB \& RDBMS OLAP & -- & \checkmark & -- & \checkmark & -- & -- & Fair benchmarking controls \& vectorized engine \\
+Duta et al.\ \cite{duta2020compiling} & PostgreSQL (\texttt{PL/pgSQL}) & \checkmark & -- & -- & -- & -- & -- & Procedural UDF-to-relational SQL compilation \\
+Zhou \& He \cite{zhou2014transformation}; Karagiannis \cite{karagiannis2013scheduling} & Cloud workflow / ETL DAGs & -- & -- & -- & Partial & -- & \checkmark & Monetary cost--time workflow scheduling \\
 \midrule
-\textbf{PLSQL-FINOPS (This Work)} & \textbf{5 OSS Engines (PG17, MySQL~8.4, MariaDB~12.3, ClickHouse~24.8, DuckDB~2.0)} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7}) & \textbf{\checkmark} (\texttt{M3}, \texttt{M4}) & \textbf{\checkmark} (WAL, Redo, Hit\%) & \textbf{\checkmark} ($4/8/16\text{ GiB}$) & \textbf{\checkmark} (Zero Double-Count + CUD) & \textbf{\checkmark} (OnP + Intel N2 + AMD N2D) & \textbf{$10^5$--$10^8$ rows On-Prem \& Cloud, $\text{TPC-H SF}=1/10$ ($60\text{M}$), $C=1..8$ (\FinOpsGrandTotalRuns{} runs)} \\
+\textbf{PLSQL-FINOPS (This Work)} & \textbf{PG17, MySQL~8.4, MariaDB~12.3, ClickHouse~24.8, DuckDB~2.0} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7}) & \textbf{\checkmark} (JSON, Parq., \texttt{TPC-H}) & \textbf{\checkmark} ($128\text{M}$/$2\text{G}$ WAL + Chunk) & \textbf{\checkmark} ($20\text{M}$ Out-of-Core $4/8/16\text{G}$) & \textbf{\checkmark} (\texttt{pd-bal}, \texttt{pd-ssd}, \texttt{NVMe}) & \textbf{\checkmark} (Right-Sized Elastic + CUD) & \textbf{Bridging SQL refactoring, kernel I/O, \& 3-tier GCE FinOps up to $10^8$ rows (\FinOpsGrandTotalRuns{} runs)} \\
 \bottomrule
 \end{tabular}%
 }

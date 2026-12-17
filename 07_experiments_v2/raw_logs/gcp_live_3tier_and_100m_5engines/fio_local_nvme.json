@@ -1,0 +1,7 @@
+{
+  "tier": "LOCAL_NVME",
+  "seq_write_fsync_mib_s": 306.15,
+  "seq_read_mib_s": 704.52,
+  "sync_16k_fsync_iops": 3628.04,
+  "captured_utc": "2026-12-15T18:13:12Z"
+}

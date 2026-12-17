@@ -1,29 +1,40 @@
 \begin{table*}[!t]
 \centering
-\caption{Disjoint Zero-Double-Count $10^8$-Row ($100\text{M}$, $N=3$ Reps/Cell) Median Latency, \texttt{M7} Physical Compression, and Cloud TCO on \texttt{n2d-standard-8} (On-Demand Execution Plus Residual 30-Day \texttt{pd-ssd} Retention on \texttt{M7}, Plus 3-Year CUD $-55\%$ and 1-Year Retention Pipeline Totals; $*$ Marks 2D Pareto-Optimal Engines).}
+\caption{Part~A: Live GCE \texttt{n2d-standard-8} (\texttt{pd-ssd}, $16\text{ GiB}$ Cgroup) $10^8$-Row ($100\text{M}$) Latency and Right-Sized Elastic Cloud FinOps Across All Five Engines ($N=3$ Quiesced Reps/Cell; $N=2$ on MariaDB \texttt{M7\_OPT}; $\eta=1.15$ Headroom; $*$ Marks 2D Pareto-Optimal Engines). Part~B: Real-Data Codec Ablation on $60\text{M}$-Row $\text{TPC-H SF}=10$ \texttt{lineitem}.}
 \label{tab:finops100m}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l|rrrrr|rrrrr}
+\begin{tabular}{l|rrrrr}
 \toprule
-\textbf{Spec / FinOps Scenario} & \multicolumn{5}{c|}{\textbf{100M Latency (s) [Bottom: Raw MB / 3Yr-CUD TCO]}} & \multicolumn{5}{c}{\textbf{On-Demand Cost (USD) [Bottom: Opt MB / 1Yr-Ret.\ TCO]}} \\
- & PG17 & MySQL & MariaDB & ClickH. & DuckDB & PG17 & MySQL & MariaDB & ClickH. & DuckDB \\
+\multicolumn{6}{c}{\textbf{Part A: Live Google Cloud $10^8$-Row ($100\text{M}$) Measured Latency (s) \& Right-Sized Elastic Storage FinOps (\texttt{n2d-standard-8})}} \\
 \midrule
-\texttt{M1\_OPT} & 96.28s & 221.98s & 175.04s & 12.75s & 10.43s* & \$0.0138 & \$0.0319 & \$0.0251 & \$0.0018 & \$0.0015 \\
-\texttt{M2\_OPT} & 9.30s & 58.22s & 698.12s & 1.07s & 1.04s* & \$0.0013 & \$0.0083 & \$0.1002 & \$0.0001 & \$0.0001 \\
-\texttt{M3\_OPT} & 16.71s & 22.39s & 15.36s & 2.54s* & 2.99s & \$0.0024 & \$0.0032 & \$0.0022 & \$0.0004 & \$0.0004 \\
-\texttt{M3\_PARQUET} & -- & -- & -- & 0.24s* & 1.46s & -- & -- & -- & \$0.0000 & \$0.0002 \\
-\texttt{M4\_BASE} & 670.32s & 8742.71s & 7507.81s & 60.07s* & 88.64s & \$0.0962 & \$1.2542 & \$1.0771 & \$0.0086 & \$0.0127 \\
-\texttt{M4\_OPT} & 200.65s & 3661.46s & 358.98s & 56.18s & 40.20s* & \$0.0288 & \$0.5253 & \$0.0515 & \$0.0081 & \$0.0058 \\
-\texttt{M5\_BASE} & 32.41s & 369.44s & 517.02s & 1.37s* & 5.57s & \$0.0046 & \$0.0530 & \$0.0742 & \$0.0002 & \$0.0008 \\
-\texttt{M5\_OPT} & 16.03s & 509.28s & 409.69s & 0.67s* & 2.90s & \$0.0023 & \$0.0731 & \$0.0588 & \$0.0001 & \$0.0004 \\
-\texttt{M6\_OPT} & 130.63s & 535.82s & 3142.80s & 14.14s & 7.30s* & \$0.0187 & \$0.0769 & \$0.4509 & \$0.0020 & \$0.0010 \\
-\texttt{M7\_BASE} & 102.99s & 478.70s & 214.02s & 34.02s* & 11.35s* & \$1.4135 & \$1.5425 & \$1.5110 & \$0.9806 & \$1.0822 \\
-\texttt{M7\_OPT} & 80.22s & 1471.70s & 1879.37s & 37.65s* & 12.07s* & \$1.4102 & \$0.7711 & \$0.8389 & \$0.0596 & \$0.3084 \\
+\textbf{Live GCE $100\text{M}$ Spec / FinOps Metric} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
 \midrule
-\texttt{M7} Disk MB (Raw $\rightarrow$ Opt) & 7,660 & 8,072 & 8,107 & 5,343 & 5,917 & 7,660 (1.0$\times$) & 3,068 (2.6$\times$) & 3,120 (2.6$\times$) & 297 (18.0$\times$) & 1,680 (3.5$\times$) \\
-7-Mod.\ Pipeline TCO (3Yr CUD $|$ 1Yr Ret.) & \$1.4452 & \$1.1081 & \$1.1343 & \$0.0648 & \$0.3132 & \$16.8639 & \$7.6527 & \$7.7942 & \$0.6687 & \$3.6915 \\
+\texttt{M1\_OPT} (Live GCE Latency) & 107.34s & 371.90s & 233.76s & 11.76s* & 12.45s \\
+\texttt{M2\_OPT} (Live GCE Latency) & 18.19s & 396.68s & 219.61s & 1.37s* & 3.71s \\
+\texttt{M3\_OPT} (Live GCE Latency) & 17.32s & 29.26s & 20.61s & 0.71s* & 3.67s \\
+\texttt{M3\_PARQUET} (Live GCE Latency) & -- & -- & -- & 0.22s* & 3.18s \\
+\texttt{M4\_OPT} (Live GCE Latency) & 350.65s & 666.01s & 426.90s & 47.67s & 40.78s* \\
+\texttt{M5\_BASE} (Live GCE Latency) & 43.34s & 529.96s & 89.67s & 2.32s* & 5.75s \\
+\texttt{M5\_OPT} (Live GCE Latency) & 18.39s & 559.57s & 56.44s & 1.00s* & 3.49s \\
+\texttt{M6\_OPT} (Live GCE Latency) & 138.66s & 797.08s & 5695.36s & 12.57s & 6.50s* \\
+\texttt{M7\_BASE} (Live GCE Latency) & 100.30s & 358.77s & 261.70s & 47.75s & 18.24s* \\
+\texttt{M7\_OPT} (Live GCE Latency) & 100.80s & 2114.80s & 2396.85s & 47.05s & 14.52s* \\
+\midrule
+7-Mod.\ Opt.\ Pipeline Sum ($\sum\texttt{M1..M7\_OPT}$) & \textbf{751.35s} & \textbf{4935.30s} & \textbf{9049.52s} & \textbf{122.12s} & \textbf{85.11s} \\
+\texttt{M7} Measured Footprint (\texttt{BASE}$\rightarrow$\texttt{OPT} MiB) & 7,659.5$\rightarrow$7,659.5 (1.00$\times$) & 8,072.0$\rightarrow$3,024.0 (2.67$\times$) & 8,105.3$\rightarrow$3,072.1 (2.64$\times$) & 5,342.8$\rightarrow$382.6 (13.97$\times$) & 5,451.0$\rightarrow$1,469.5 (3.71$\times$) \\
+Right-Sized Elastic Allocation $P_{\mathrm{gib}}$ ($\eta=1.15$) & 8.60$\rightarrow$8.60 GiB & 9.07$\rightarrow$3.40 GiB & 9.10$\rightarrow$3.45 GiB & 6.00$\rightarrow$0.43 GiB & 6.12$\rightarrow$1.65 GiB \\
+Elastic Break-Even Horizon $H_{\mathrm{cal}}^{*}$ ($f_{\mathrm{batch}}=1$/mo) & $+\infty$ ($\Delta P=0$) & $0.24\text{ mo}$ ($7.2\text{ d}$) & $0.29\text{ mo}$ ($8.8\text{ d}$) & $0.0\text{ mo}$ (Immediate) & $0.0\text{ mo}$ (Immediate) \\
+Pipeline 30-Day TCO (On-Demand $|$ 3-Yr CUD) & \$1.7159 $|$ \$1.6717 & \$1.3419 $|$ \$1.0513 & \$1.9412 $|$ \$1.4084 & \$0.0979 $|$ \$0.0907 & \$0.3208 $|$ \$0.3158 \\
+Pipeline 1-Year Elastic Lifecycle TCO (On-Demand) & \textbf{\$19.4102} & \textbf{\$8.3277} & \textbf{\$9.0380} & \textbf{\$0.9816} & \textbf{\$3.7155} \\
+\midrule
+\multicolumn{6}{c}{\textbf{Part B: Real-Data Multi-Column Codec Ablation on $59{,}986{,}052$-Row $\text{TPC-H SF}=10$ \texttt{lineitem} (Higher Entropy Than Synthetic \texttt{M7})}} \\
+\midrule
+\textbf{Codec / Format Tier} & \textbf{PG17 / MySQL / MariaDB Raw} & \textbf{ClickHouse \texttt{NONE} $\rightarrow$ \texttt{LZ4}} & \textbf{ClickHouse \texttt{ZSTD(1/3/9)}} & \textbf{DuckDB Native (\texttt{RAW}$\rightarrow$\texttt{ZSTD})} & \textbf{DuckDB Parquet (\texttt{SNAPPY/Z3/Z9})} \\
+\midrule
+Footprint (MiB) & 9,462 / 11,105 / 10,482 & 6,153$\rightarrow$2,819 (2.18$\times$) & 1,561 / \textbf{1,517} (4.06$\times$) / 1,433 & 8,346$\rightarrow$2,929 (2.85$\times$) & 2,104 / \textbf{1,488} (5.61$\times$) / 1,400 \\
+Write Time (s) $|$ Bytes/Row & $165.4 / 194.1 / 183.2\text{ B/r}$ & 29.0s$\rightarrow$51.5s ($49.3\text{ B/r}$) & 64.3 / \textbf{71.2s} ($26.5\text{ B/r}$) / 262.2s & 61.3s$\rightarrow$22.9s ($51.2\text{ B/r}$) & 17.8 / \textbf{16.8s} ($26.0\text{ B/r}$) / 41.9s \\
 \bottomrule
 \end{tabular}%
 }

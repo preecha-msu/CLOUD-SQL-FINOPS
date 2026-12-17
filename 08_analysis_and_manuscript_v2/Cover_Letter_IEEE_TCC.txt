@@ -1,13 +1,17 @@
-Dear Editor-in-Chief,
+Dear Editor-in-Chief and Associate Editors,
+IEEE Transactions on Cloud Computing
 
-Please find enclosed our original regular paper manuscript entitled "PLSQL-FINOPS: Empirical Cost-Performance and Cross-Architecture Benchmarking of Five Open-Source Database Engines Up to 10^8 Rows Across On-Premise and Google Cloud" for consideration for publication.
+Please find enclosed our manuscript entitled "PLSQL-FINOPS: A Two-Dimensional Taxonomy and Empirical Cost-Performance Benchmark of Five Open-Source Database Engines Up to 10^8 Rows Across On-Premise and Google Cloud" for consideration as a regular paper in IEEE Transactions on Cloud Computing.
 
-All @sha256-pinned container manifests, Terraform configurations, 17 raw telemetry CSVs (4,872 verified real executions across PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3 ORACLE mode, ClickHouse 24.8, and DuckDB 2.0, including kernel WAL/redo diagnostics, 4/8/16 GiB hard-cgroup memory sensitivity, 60M-row TPC-H SF=10, and 100M-row on-premise and Google Cloud runs), statistical scripts, and SHA-256 checksums are publicly archived under the MIT License at:
-https://github.com/preecha-msu/PLSQL-FINOPS (commit 95ef65b).
+Key contributions and methodological highlights of this submission include:
+1. Cloud Storage-Virtualization & Live 10^8-Row Five-Engine Evaluation: We evaluate PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3 (procedural PL/SQL-compatibility mode), ClickHouse 24.8, and DuckDB 2.0 across 5,060 SHA-256-verified executions, including a 270-run 3-tier Google Compute Engine block-storage study (networked pd-balanced, networked pd-ssd, and hypervisor-attached Local NVMe) and a complete five-engine 10^8-row quiesced campaign on live GCE n2d-standard-8 under strict 16 GiB hard-cgroup parity (65% internal buffer rule).
+2. Controlled Kernel & Out-of-Core Ablations: We pair 5M-row WAL/redo capacity (128 MiB vs. 2 GiB) and 50K-row chunked-DML ablations with true out-of-core 20M-row hard-cgroup scaling (4/8/16 GiB), checksum-verified 60M-row TPC-H SF=10 multi-table joins, and real-data lineitem codec evaluations.
+3. Zero-Overlap Right-Sized Elastic Cloud FinOps Model: We formulate an execution-versus-retention cost and break-even model distinguishing static over-provisioned volumes from right-sized elastic block allocations across On-Demand and Committed Use Discounts (1-Yr and 3-Yr CUD).
 
-We confirm that this manuscript is original, has not been published previously, and is not under consideration elsewhere. This research was financially supported by Mahasarakham University, and the author declares no conflicts of interest.
+All container digests (@sha256), orchestration scripts, raw telemetry CSVs, and SHA-256 manifests are openly archived under the MIT License at https://github.com/preecha-msu/PLSQL-FINOPS. This manuscript is original, has not been published previously, and is not under consideration elsewhere.
 
 Sincerely,
 Preecha Noiumkar
-Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand
+Department of Information Technology, Faculty of Informatics
+Mahasarakham University, Thailand
 E-mail: preecha.n@msu.ac.th

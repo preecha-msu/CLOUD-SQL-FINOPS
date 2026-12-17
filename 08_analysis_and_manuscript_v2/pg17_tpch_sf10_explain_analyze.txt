@@ -1,0 +1,224 @@
+=== TPCH_Q3 (TPC-H SF=10 = 59,986,052 lineitem rows) ===
+                                                                                      QUERY PLAN                                                                                       
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2205885.42..2205885.43 rows=1 width=40) (actual time=3056.508..3073.890 rows=1 loops=1)
+   Buffers: shared hit=263933 read=1044278
+   ->  Limit  (cost=2205885.24..2205885.26 rows=10 width=48) (actual time=3056.461..3073.844 rows=10 loops=1)
+         Buffers: shared hit=263933 read=1044278
+         ->  Sort  (cost=2205885.24..2213842.48 rows=3182897 width=48) (actual time=2831.910..2849.291 rows=10 loops=1)
+               Sort Key: (sum((lineitem.l_extendedprice * (1.00 - lineitem.l_discount)))) DESC, orders.o_orderdate, lineitem.l_orderkey
+               Sort Method: top-N heapsort  Memory: 26kB
+               Buffers: shared hit=263933 read=1044278
+               ->  GroupAggregate  (cost=1668471.28..2137103.98 rows=3182897 width=48) (actual time=2695.337..2831.101 rows=114003 loops=1)
+                     Group Key: lineitem.l_orderkey, orders.o_orderdate, orders.o_shippriority
+                     Buffers: shared hit=263930 read=1044278
+                     ->  Gather Merge  (cost=1668471.28..2049574.31 rows=3182897 width=28) (actual time=2695.293..2746.417 rows=302114 loops=1)
+                           Workers Planned: 4
+                           Workers Launched: 4
+                           Buffers: shared hit=263930 read=1044278
+                           ->  Sort  (cost=1667471.23..1669460.54 rows=795724 width=28) (actual time=2681.635..2683.783 rows=60423 loops=5)
+                                 Sort Key: lineitem.l_orderkey, orders.o_orderdate, orders.o_shippriority
+                                 Sort Method: quicksort  Memory: 4371kB
+                                 Buffers: shared hit=263930 read=1044278
+                                 Worker 0:  Sort Method: quicksort  Memory: 4328kB
+                                 Worker 1:  Sort Method: quicksort  Memory: 4395kB
+                                 Worker 2:  Sort Method: quicksort  Memory: 4361kB
+                                 Worker 3:  Sort Method: quicksort  Memory: 4388kB
+                                 ->  Parallel Hash Join  (cost=356700.50..1589482.68 rows=795724 width=28) (actual time=820.531..2660.132 rows=60423 loops=5)
+                                       Hash Cond: (lineitem.l_orderkey = orders.o_orderkey)
+                                       Buffers: shared hit=263642 read=1044278
+                                       ->  Parallel Seq Scan on lineitem  (cost=0.00..1200393.62 rows=8106466 width=20) (actual time=0.083..1079.086 rows=6466850 loops=5)
+                                             Filter: (l_shipdate > '1995-03-15'::date)
+                                             Rows Removed by Filter: 5530360
+                                             Buffers: shared hit=2338 read=1010598
+                                       ->  Parallel Hash  (cost=352099.12..352099.12 rows=368110 width=16) (actual time=818.534..818.538 rows=292385 loops=5)
+                                             Buckets: 2097152  Batches: 1  Memory Usage: 85024kB
+                                             Buffers: shared hit=261180 read=33680
+                                             ->  Parallel Hash Join  (cost=41365.02..352099.12 rows=368110 width=16) (actual time=238.840..721.382 rows=292385 loops=5)
+                                                   Hash Cond: (orders.o_custkey = customer.c_custkey)
+                                                   Buffers: shared hit=261180 read=33680
+                                                   ->  Parallel Seq Scan on orders  (cost=0.00..305964.66 rows=1816928 width=20) (actual time=0.055..202.492 rows=1457888 loops=5)
+                                                         Filter: (o_orderdate < '1995-03-15'::date)
+                                                         Rows Removed by Filter: 1542112
+                                                         Buffers: shared hit=259088
+                                                   ->  Parallel Hash  (cost=40415.36..40415.36 rows=75973 width=4) (actual time=238.228..238.229 rows=60055 loops=5)
+                                                         Buckets: 524288  Batches: 1  Memory Usage: 15936kB
+                                                         Buffers: shared hit=2048 read=33680
+                                                         ->  Parallel Seq Scan on customer  (cost=0.00..40415.36 rows=75973 width=4) (actual time=162.983..222.870 rows=60055 loops=5)
+                                                               Filter: ((c_mktsegment)::text = 'BUILDING'::text)
+                                                               Rows Removed by Filter: 239945
+                                                               Buffers: shared hit=2048 read=33680
+ Planning:
+   Buffers: shared hit=303 read=20 dirtied=5
+ Planning Time: 1.520 ms
+ JIT:
+   Functions: 132
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 3.690 ms (Deform 1.953 ms), Inlining 245.907 ms, Optimization 453.026 ms, Emission 340.669 ms, Total 1043.292 ms
+ Execution Time: 3159.241 ms
+(55 rows)
+
+
+
+=== TPCH_Q5 (TPC-H SF=10 = 59,986,052 lineitem rows) ===
+                                                                                          QUERY PLAN                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1568901.79..1568901.81 rows=1 width=40) (actual time=3872.313..3907.793 rows=1 loops=1)
+   Buffers: shared hit=299472 read=1012459
+   ->  Finalize GroupAggregate  (cost=1568660.52..1568901.42 rows=25 width=40) (actual time=3870.222..3907.779 rows=5 loops=1)
+         Group Key: nation.n_name
+         Buffers: shared hit=299472 read=1012459
+         ->  Gather Merge  (cost=1568660.52..1568900.35 rows=100 width=40) (actual time=3869.462..3907.741 rows=25 loops=1)
+               Workers Planned: 4
+               Workers Launched: 4
+               Buffers: shared hit=299472 read=1012459
+               ->  Partial GroupAggregate  (cost=1567660.46..1567888.38 rows=25 width=40) (actual time=3848.113..3851.680 rows=5 loops=5)
+                     Group Key: nation.n_name
+                     Buffers: shared hit=299472 read=1012459
+                     ->  Sort  (cost=1567660.46..1567705.98 rows=18209 width=20) (actual time=3847.217..3847.826 rows=14597 loops=5)
+                           Sort Key: nation.n_name
+                           Sort Method: quicksort  Memory: 961kB
+                           Buffers: shared hit=299472 read=1012459
+                           Worker 0:  Sort Method: quicksort  Memory: 947kB
+                           Worker 1:  Sort Method: quicksort  Memory: 969kB
+                           Worker 2:  Sort Method: quicksort  Memory: 941kB
+                           Worker 3:  Sort Method: quicksort  Memory: 949kB
+                           ->  Parallel Hash Join  (cost=352040.67..1566371.96 rows=18209 width=20) (actual time=1089.054..3840.081 rows=14597 loops=5)
+                                 Hash Cond: ((lineitem.l_suppkey = supplier.s_suppkey) AND (customer.c_nationkey = supplier.s_nationkey))
+                                 Buffers: shared hit=299440 read=1012459
+                                 ->  Parallel Hash Join  (cost=348438.07..1560379.51 rows=455210 width=32) (actual time=735.494..3385.724 rows=365171 loops=5)
+                                       Hash Cond: (orders.o_custkey = customer.c_custkey)
+                                       Buffers: shared hit=297348 read=1012375
+                                       ->  Parallel Hash Join  (cost=305864.02..1508132.23 rows=2276052 width=20) (actual time=676.115..3074.922 rows=1820673 loops=5)
+                                             Hash Cond: (lineitem.l_orderkey = orders.o_orderkey)
+                                             Buffers: shared hit=261610 read=1012375
+                                             ->  Parallel Seq Scan on lineitem  (cost=0.00..1162902.10 rows=14996610 width=24) (actual time=0.034..891.229 rows=11997210 loops=5)
+                                                   Buffers: shared hit=2500 read=1010436
+                                             ->  Parallel Hash  (cost=298749.49..298749.49 rows=569162 width=12) (actual time=673.212..673.213 rows=455184 loops=5)
+                                                   Buckets: 4194304  Batches: 1  Memory Usage: 139616kB
+                                                   Buffers: shared hit=259062 read=1939
+                                                   ->  Parallel Bitmap Heap Scan on orders  (cost=31124.07..298749.49 rows=569162 width=12) (actual time=196.023..537.951 rows=455184 loops=5)
+                                                         Recheck Cond: ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))
+                                                         Heap Blocks: exact=51900
+                                                         Buffers: shared hit=259062 read=1939
+                                                         ->  Bitmap Index Scan on idx_ord_date  (cost=0.00..30554.91 rows=2276647 width=0) (actual time=145.752..145.752 rows=2275919 loops=1)
+                                                               Index Cond: ((o_orderdate >= '1994-01-01'::date) AND (o_orderdate < '1995-01-01'::date))
+                                                               Buffers: shared hit=1 read=1939
+                                       ->  Parallel Hash  (cost=41636.58..41636.58 rows=74998 width=20) (actual time=58.794..58.797 rows=60054 loops=5)
+                                             Buckets: 524288  Batches: 1  Memory Usage: 20608kB
+                                             Buffers: shared hit=35738
+                                             ->  Hash Join  (cost=2.51..41636.58 rows=74998 width=20) (actual time=0.098..42.117 rows=60054 loops=5)
+                                                   Hash Cond: (customer.c_nationkey = nation.n_nationkey)
+                                                   Buffers: shared hit=35738
+                                                   ->  Parallel Seq Scan on customer  (cost=0.00..39477.89 rows=374988 width=8) (actual time=0.017..17.336 rows=300000 loops=5)
+                                                         Buffers: shared hit=35728
+                                                   ->  Hash  (cost=2.45..2.45 rows=5 width=12) (actual time=0.068..0.070 rows=5 loops=5)
+                                                         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                         Buffers: shared hit=10
+                                                         ->  Hash Join  (cost=1.07..2.45 rows=5 width=12) (actual time=0.063..0.066 rows=5 loops=5)
+                                                               Hash Cond: (nation.n_regionkey = region.r_regionkey)
+                                                               Buffers: shared hit=10
+                                                               ->  Seq Scan on nation  (cost=0.00..1.25 rows=25 width=16) (actual time=0.017..0.019 rows=25 loops=5)
+                                                                     Buffers: shared hit=5
+                                                               ->  Hash  (cost=1.06..1.06 rows=1 width=4) (actual time=0.034..0.034 rows=1 loops=5)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                                     Buffers: shared hit=5
+                                                                     ->  Seq Scan on region  (cost=0.00..1.06 rows=1 width=4) (actual time=0.030..0.030 rows=1 loops=5)
+                                                                           Filter: ((r_name)::text = 'ASIA'::text)
+                                                                           Rows Removed by Filter: 4
+                                                                           Buffers: shared hit=5
+                                 ->  Parallel Hash  (cost=2720.24..2720.24 rows=58824 width=8) (actual time=352.835..352.835 rows=20000 loops=5)
+                                       Buckets: 131072  Batches: 1  Memory Usage: 5024kB
+                                       Buffers: shared hit=2048 read=84
+                                       ->  Parallel Seq Scan on supplier  (cost=0.00..2720.24 rows=58824 width=8) (actual time=327.119..329.231 rows=20000 loops=5)
+                                             Buffers: shared hit=2048 read=84
+ Planning:
+   Buffers: shared hit=532 read=9 dirtied=1
+ Planning Time: 1.930 ms
+ JIT:
+   Functions: 275
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 7.528 ms (Deform 3.557 ms), Inlining 306.446 ms, Optimization 762.839 ms, Emission 566.695 ms, Total 1643.508 ms
+ Execution Time: 3918.551 ms
+(77 rows)
+
+
+
+=== TPCH_Q6 (TPC-H SF=10 = 59,986,052 lineitem rows) ===
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=1188388.09..1188388.10 rows=1 width=40) (actual time=3544.124..3598.459 rows=1 loops=1)
+   Buffers: shared hit=2533 read=966021
+   ->  Gather  (cost=1188387.64..1188388.05 rows=4 width=40) (actual time=3538.769..3598.386 rows=5 loops=1)
+         Workers Planned: 4
+         Workers Launched: 4
+         Buffers: shared hit=2533 read=966021
+         ->  Partial Aggregate  (cost=1187387.64..1187387.65 rows=1 width=40) (actual time=3525.582..3525.584 rows=1 loops=5)
+               Buffers: shared hit=2533 read=966021
+               ->  Parallel Bitmap Heap Scan on lineitem  (cost=121438.56..1185257.15 rows=284066 width=12) (actual time=1046.995..3469.545 rows=227853 loops=5)
+                     Recheck Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1995-01-01'::date))
+                     Filter: ((l_discount >= 0.05) AND (l_discount <= 0.07) AND (l_quantity < '24'::numeric))
+                     Rows Removed by Filter: 1591980
+                     Heap Blocks: exact=192985
+                     Buffers: shared hit=2533 read=966021
+                     ->  Bitmap Index Scan on idx_li_shipdate  (cost=0.00..121154.50 rows=9045793 width=0) (actual time=706.188..706.189 rows=9099165 loops=1)
+                           Index Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1995-01-01'::date))
+                           Buffers: shared read=7684
+ Planning:
+   Buffers: shared hit=132
+ Planning Time: 0.362 ms
+ JIT:
+   Functions: 37
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 2.571 ms (Deform 0.898 ms), Inlining 260.433 ms, Optimization 250.428 ms, Emission 181.987 ms, Total 695.420 ms
+ Execution Time: 3608.420 ms
+(25 rows)
+
+
+
+=== TPCH_Q12 (TPC-H SF=10 = 59,986,052 lineitem rows) ===
+                                                                                                                        QUERY PLAN                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1746143.48..1746143.49 rows=1 width=40) (actual time=4294.302..4432.118 rows=1 loops=1)
+   Buffers: shared hit=1220373 read=51939, temp read=66823 written=66928
+   ->  Finalize GroupAggregate  (cost=1745424.92..1746143.38 rows=7 width=13) (actual time=4294.286..4432.103 rows=2 loops=1)
+         Group Key: lineitem.l_shipmode
+         Buffers: shared hit=1220373 read=51939, temp read=66823 written=66928
+         ->  Gather Merge  (cost=1745424.92..1746143.17 rows=28 width=13) (actual time=4290.291..4432.017 rows=10 loops=1)
+               Workers Planned: 4
+               Workers Launched: 4
+               Buffers: shared hit=1220373 read=51939, temp read=66823 written=66928
+               ->  Partial GroupAggregate  (cost=1744424.86..1745139.77 rows=7 width=13) (actual time=4256.479..4268.185 rows=2 loops=5)
+                     Group Key: lineitem.l_shipmode
+                     Buffers: shared hit=1220373 read=51939, temp read=66823 written=66928
+                     ->  Sort  (cost=1744424.86..1744603.57 rows=71484 width=14) (actual time=4251.453..4260.359 rows=62161 loops=5)
+                           Sort Key: lineitem.l_shipmode
+                           Sort Method: quicksort  Memory: 3302kB
+                           Buffers: shared hit=1220373 read=51939, temp read=66823 written=66928
+                           Worker 0:  Sort Method: quicksort  Memory: 3442kB
+                           Worker 1:  Sort Method: quicksort  Memory: 6236kB
+                           Worker 2:  Sort Method: quicksort  Memory: 3382kB
+                           Worker 3:  Sort Method: quicksort  Memory: 3054kB
+                           ->  Parallel Hash Join  (cost=365439.98..1738661.35 rows=71484 width=14) (actual time=4008.348..4248.349 rows=62161 loops=5)
+                                 Hash Cond: (lineitem.l_orderkey = orders.o_orderkey)
+                                 Buffers: shared hit=1220145 read=51939, temp read=66823 written=66928
+                                 ->  Parallel Seq Scan on lineitem  (cost=0.00..1350359.73 rows=71484 width=13) (actual time=2.075..2604.211 rows=62161 loops=5)
+                                       Filter: (((l_shipmode)::text = ANY ('{MAIL,SHIP}'::text[])) AND (l_commitdate < l_receiptdate) AND (l_shipdate < l_commitdate) AND (l_receiptdate >= '1994-01-01'::date) AND (l_receiptdate < '1995-01-01'::date))
+                                       Rows Removed by Filter: 11935050
+                                       Buffers: shared hit=961009 read=51939
+                                 ->  Parallel Hash  (cost=296589.33..296589.33 rows=3750132 width=17) (actual time=1045.858..1045.859 rows=3000000 loops=5)
+                                       Buckets: 2097152  Batches: 8  Memory Usage: 113312kB
+                                       Buffers: shared hit=259088, temp written=65488
+                                       ->  Parallel Seq Scan on orders  (cost=0.00..296589.33 rows=3750132 width=17) (actual time=208.000..476.232 rows=3000000 loops=5)
+                                             Buffers: shared hit=259088
+ Planning:
+   Buffers: shared hit=358
+ Planning Time: 0.747 ms
+ JIT:
+   Functions: 90
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 4.099 ms (Deform 1.950 ms), Inlining 279.038 ms, Optimization 467.983 ms, Emission 293.447 ms, Total 1044.567 ms
+ Execution Time: 4454.810 ms
+(40 rows)
+
+
