@@ -10,7 +10,7 @@ from scipy.stats import mannwhitneyu, wilcoxon
 
 D = chr(36)
 P = chr(124)
-ROOT = "E:/TeachPree/Research_Academic_Services/PLSQL-FINOPS"
+ROOT = "E:/TeachPree/Research_Academic_Services/PLSQL-FINOPS-V2"
 
 ONP_V2_SUM = os.path.join(ROOT, "06_experiments_results/processed_csv/summary_260runs_stats.csv")
 ONP_V3_CSV = os.path.join(ROOT, "06_experiments_results/raw_logs/telemetry_1040runs_multiscale_v3.csv")

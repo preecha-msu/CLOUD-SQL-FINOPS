@@ -11,7 +11,7 @@ import csv, os, time
 import oracledb
 
 BAR = chr(124)
-ROOT = "E:/TeachPree/Research_Academic_Services/PLSQL-FINOPS"
+ROOT = "E:/TeachPree/Research_Academic_Services/PLSQL-FINOPS-V2"
 LOG_FILE = os.path.join(ROOT, "06_experiments_results/raw_logs/campaign_ultrascale_100m.log")
 CSV_FILE = os.path.join(ROOT, "06_experiments_results/raw_logs/telemetry_ultrascale_100m.csv")
 os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)

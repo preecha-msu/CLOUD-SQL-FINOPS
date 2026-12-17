@@ -1,23 +1,23 @@
 \begin{table*}[!t]
 \centering
-\caption{Comparison of \textbf{PLSQL-FINOPS} With Representative Cloud Workflow Cost, Procedural Compilation, and Analytical Storage/Database Benchmarking Studies.}
+\caption{Comparison of \textbf{CLOUD-SQL-FINOPS} With Representative Cloud Query Cost Modeling, Public IaaS Variance, Imperative-to-SQL Compilation, and Analytical Storage Studies.}
 \label{tab:related}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{L{3.2cm}L{2.5cm}ccccccL{3.5cm}}
+\begin{tabular}{L{3.3cm}L{2.5cm}ccccccL{3.5cm}}
 \toprule
-\textbf{Study / Benchmark} & \textbf{Systems / Formats} & \textbf{Proc./Set} & \textbf{OLAP /} & \textbf{WAL/Redo} & \textbf{Memory /} & \textbf{Storage-Tier} & \textbf{Cloud FinOps} & \textbf{Primary Empirical Focus} \\
- & & \textbf{Refactor} & \textbf{Lakehouse} & \textbf{Counters} & \textbf{Cgroup} & \textbf{Virtualization} & \textbf{\& Retention} & \\
+\textbf{Study / Benchmark} & \textbf{Systems / Cloud Scope} & \textbf{Proc./Set} & \textbf{Multi-VM /} & \textbf{Cold vs.} & \textbf{WAL / Fair} & \textbf{Quantized Cloud} & \textbf{Local$\rightarrow$Cloud} & \textbf{Primary Empirical Focus} \\
+ & & \textbf{Refactor} & \textbf{Multi-Family} & \textbf{Warm Sep.} & \textbf{DDL Ablation} & \textbf{Billing Rules} & \textbf{Calibration} & \\
 \midrule
-TPC-H \cite{tpch2024spec} \& Leis et al.\ \cite{leis2015good} & Relational SQL engines & -- & \checkmark & Partial & -- & -- & -- & Decision-support joins \& cardinality estimation \\
-ClickBench \cite{clickbench2024} \& Schulze et al.\ \cite{schulze2024clickhouse} & ClickHouse, DuckDB, PG, MySQL & -- & \checkmark & Partial & Partial & Partial & Partial & Wide-table analytical scans \& cloud OLAP codecs \\
-Zeng et al.\ (VLDB'23) \cite{zeng2023columnar} & Parquet, ORC,columnar encodings & -- & \checkmark & -- & \checkmark & -- & -- & Real-data columnar compression \& scan trade-offs \\
-Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & DuckDB \& RDBMS OLAP & -- & \checkmark & -- & \checkmark & -- & -- & Fair benchmarking controls \& vectorized engine \\
-Duta et al.\ \cite{duta2020compiling} & PostgreSQL (\texttt{PL/pgSQL}) & \checkmark & -- & -- & -- & -- & -- & Procedural UDF-to-relational SQL compilation \\
-Zhou \& He \cite{zhou2014transformation}; Karagiannis \cite{karagiannis2013scheduling} & Cloud workflow / ETL DAGs & -- & -- & -- & Partial & -- & \checkmark & Monetary cost--time workflow scheduling \\
+Leis \& Kuschewski \cite{leis2021costoptimal}; CAB \cite{vanrenen2023cloud} & Cloud analytical DBMSs \& VM families & -- & \checkmark & Partial & -- & Partial & -- & Cost-optimal cloud instance selection \& multi-tenant OLAP \\
+Leitner \& Cito \cite{leitner2016patterns}; Maricq et al.\ \cite{maricq2018taming} & Public IaaS VMs \& storage hardware & -- & \checkmark & \checkmark & -- & -- & Partial & IaaS noisy-neighbor variability \& non-parametric CI design \\
+Froid \cite{ramachandra2017froid}; Duta et al.\ \cite{duta2020compiling} & SQL Server / PostgreSQL UDFs & \checkmark & -- & -- & -- & -- & -- & Imperative UDF/PL-to-relational algebraic compilation \\
+TPC-H \cite{tpch2024spec}; Leis et al.\ \cite{leis2015good}; ClickBench \cite{clickbench2024} & RDBMS \& columnar OLAP engines & -- & Partial & \checkmark & -- & -- & -- & Join cardinality estimation \& wide-table analytical scans \\
+Zeng et al.\ \cite{zeng2023columnar}; Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & Parquet, ORC, DuckDB, RDBMS & -- & -- & \checkmark & -- & -- & -- & Real-data columnar compression \& fair DB benchmarking \\
+Zhou \& He \cite{zhou2014transformation}; Tan et al.\ \cite{tan2019choosing} & Cloud workflow DAGs \& cloud DBMSs & -- & Partial & -- & -- & Partial & -- & Workflow monetary cost--makespan \& cloud storage trade-offs \\
 \midrule
-\textbf{PLSQL-FINOPS (This Work)} & \textbf{PG17, MySQL~8.4, MariaDB~12.3, ClickHouse~24.8, DuckDB~2.0} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7}) & \textbf{\checkmark} (JSON, Parq., \texttt{TPC-H}) & \textbf{\checkmark} ($128\text{M}$/$2\text{G}$ WAL + Chunk) & \textbf{\checkmark} ($20\text{M}$ Out-of-Core $4/8/16\text{G}$) & \textbf{\checkmark} (\texttt{pd-bal}, \texttt{pd-ssd}, \texttt{NVMe}) & \textbf{\checkmark} (Right-Sized Elastic + CUD) & \textbf{Bridging SQL refactoring, kernel I/O, \& 3-tier GCE FinOps up to $10^8$ rows (\FinOpsGrandTotalRuns{} runs)} \\
+\textbf{CLOUD-SQL-FINOPS (This Work)} & \textbf{PG~17.12, MySQL~8.4.9, MariaDB~12.3.4, CH~24.8.14, DuckDB~2.0.0} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7} + \texttt{E2E}) & \textbf{\checkmark} (\texttt{E2}, \texttt{N2}, \texttt{N2D} 2-Zone) & \textbf{\checkmark} (Container vs.\ In-Proc) & \textbf{\checkmark} (Stock WAL + Full-DDL) & \textbf{\checkmark} ($10\text{ GiB}$ min, $60\text{s}$ floor, $C_{\mathrm{mig}}$) & \textbf{\checkmark} (Within-scale $\rho_s$ \& $\mathcal{E}_{\mathrm{cal}}$) & \textbf{Calibrating local-to-cloud cost prediction, multi-VM variance, \& quantized GCE FinOps up to $10^8$ rows} \\
 \bottomrule
 \end{tabular}%
 }

@@ -1,0 +1,4 @@
+vm_tag,machine_type,zone,scale_tag,rows_in,engine,rep,s1_load_s,s2_cleanse_idx_s,s3_join_agg_s,s4_persist_ckpt_s,e2e_total_s,final_disk_mib,rows_clean,checksum,utc
+N2_ZB,n2-standard-8,asia-southeast1-b,20M,20000000,DUCKDB,1,5.0749,14.9865,0.1098,5.9837,26.1549,0.0,19000072,48307398747.13,2026-12-17T03:20:26Z
+N2_ZB,n2-standard-8,asia-southeast1-b,20M,20000000,DUCKDB,2,4.9847,15.9092,0.1448,5.9475,26.9862,0.0,19000072,48307398747.13,2026-12-17T03:20:58Z
+N2_ZB,n2-standard-8,asia-southeast1-b,20M,20000000,DUCKDB,3,4.8934,15.3287,0.098,6.1537,26.4737,0.0,19000072,48307398747.13,2026-12-17T03:21:31Z

@@ -1,0 +1,234 @@
+{
+  "manuscript": "CLOUD-SQL-FINOPS (IEEE Transactions on Cloud Computing)",
+  "grand_total_verified_runs": 5384,
+  "active_verified_csv_count": 36,
+  "cross_engine_100m_e2e_checksum": {
+    "clean_rows": 94999376,
+    "checksum": "241513588276.48"
+  },
+  "within_scale_calibration": {
+    "500K": {
+      "n_cells": 72,
+      "rho_loc_n2": 0.6265,
+      "rho_loc_n2d": 0.6505,
+      "ecal_n2_pct": 23.56,
+      "ecal_n2d_pct": 14.91
+    },
+    "1M": {
+      "n_cells": 52,
+      "rho_loc_n2": 0.8919,
+      "rho_loc_n2d": 0.5215,
+      "ecal_n2_pct": 8.24,
+      "ecal_n2d_pct": 6.59
+    },
+    "10M": {
+      "n_cells": 52,
+      "rho_loc_n2": 0.9737,
+      "rho_loc_n2d": 0.9705,
+      "ecal_n2_pct": 7.58,
+      "ecal_n2d_pct": 5.86
+    }
+  },
+  "pdf_pages": 11,
+  "pdf_bytes": 795123,
+  "pdf_sha256": "2a04b147ac9bcbcc2d467f1d36249540b058ccb13c288084c85eb0d8a7199923",
+  "phaseC_reconciled_cloud_spend_usd": 8.9093,
+  "bibtex_total_keys": 32,
+  "bibtex_cited_keys": 32,
+  "figures": {
+    "fig1_unified_5engine_dualcloud_workflow.pdf": "84abb4150d9aa033",
+    "fig2_core500k_3envs_speedup_ci.pdf": "c9a2e222d976164c",
+    "fig3_multiscale_onprem_and_cloud_100m.pdf": "dfa3da574f5c4fea",
+    "fig4_rootcause_memsens_and_m7_100m.pdf": "afeefde6cc7bfcb2",
+    "fig5_disjoint_finops_pareto_sensitivity.pdf": "4f4be2277e48ebb7",
+    "fig6_tpch_sf1_sf10_and_concurrency.pdf": "9a5cb98bbe6056f7",
+    "fig7_cross_arch_spearman_236cells.pdf": "656de02343887e5d"
+  },
+  "tables": {
+    "tab1_related_work_comparison.tex": "7182412d14510ff0",
+    "tab2_hardware_taxonomy_parity.tex": "ab42481b4622729b",
+    "tab3_core500k_complete_3envs_ci.tex": "f95e0e7cab6c72fd",
+    "tab4_multiscale_all_tiers_onprem_cloud100m.tex": "cc8bcc17a24aacc6",
+    "tab5_kernel_diagnostics_and_memory_parity.tex": "3862a1e50c14921e",
+    "tab6_disjoint_finops_100m.tex": "562dec551a21db48",
+    "tab7_tpch_sf1_and_sf10.tex": "79e00be156c55a59",
+    "tab8_concurrency_3envs.tex": "9ef55925f3253037",
+    "tab9_decision_matrix.tex": "78bc93c9c771e5f2"
+  },
+  "active_telemetry_csvs": {
+    "raw_logs_5engines_oss/telemetry_onprem_concurrency_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "7737a86c654fc551"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_core500k_5engines_720runs.csv": {
+      "rows": 720,
+      "sha256": "c5a4559f3c3e7407"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_memory_sensitivity_180runs.csv": {
+      "rows": 180,
+      "sha256": "74761bc5ae96f678"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_multiscale_5engines.csv": {
+      "rows": 624,
+      "sha256": "f36b77964c48a9b6"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_outofcore_20m_cgroup_4_8_16gib.csv": {
+      "rows": 30,
+      "sha256": "29381aaeb6e9d4d2"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_quiesce_mariadb_100m_m2_5reps.csv": {
+      "rows": 5,
+      "sha256": "7d828938329624b1"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_rootcause_diagnostics.csv": {
+      "rows": 6,
+      "sha256": "3ad74949324ddb42"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_realdata_compression.csv": {
+      "rows": 13,
+      "sha256": "9691754ee986ba21"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_verified_90runs.csv": {
+      "rows": 90,
+      "sha256": "bb6cddfbf5de4d55"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_tpch_sf1_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "d7906c6231497ea5"
+    },
+    "raw_logs_5engines_oss/telemetry_onprem_wal_redo_and_chunked_dml_ablation.csv": {
+      "rows": 18,
+      "sha256": "7d1a22fe350a71fd"
+    },
+    "raw_logs_5engines_oss/telemetry_phaseB_duckdb_inprocess_concurrency_and_coldstart.csv": {
+      "rows": 7,
+      "sha256": "a0321e181298ff01"
+    },
+    "raw_logs_5engines_oss/telemetry_phaseB_fair_m1_batch_ablation.csv": {
+      "rows": 10,
+      "sha256": "f352e10097d1217c"
+    },
+    "raw_logs_5engines_oss/telemetry_phaseB_stock_wal_and_fair_m4_full_ddl.csv": {
+      "rows": 24,
+      "sha256": "696de4962a92cfc9"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "9330008b7c3f4a62"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv": {
+      "rows": 720,
+      "sha256": "183a49794fd2aeb4"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_multiscale_5engines.csv": {
+      "rows": 312,
+      "sha256": "c01a5ed03463b173"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "674149784560d012"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "13a29a38e9eaf8a7"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv": {
+      "rows": 720,
+      "sha256": "83a119b793c1723e"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_multiscale_5engines.csv": {
+      "rows": 312,
+      "sha256": "328d6a80fb17a983"
+    },
+    "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv": {
+      "rows": 150,
+      "sha256": "507f735cdc16e9f4"
+    },
+    "raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_100m_5engines_quiesced.csv": {
+      "rows": 140,
+      "sha256": "41db47f24e889938"
+    },
+    "raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_3tier_storage_20m.csv": {
+      "rows": 270,
+      "sha256": "7a60b7ae0fbfc5c6"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_E2_ZB.csv": {
+      "rows": 45,
+      "sha256": "a1b3dd4516a748e4"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2_ZB.csv": {
+      "rows": 45,
+      "sha256": "389cd175494a769b"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2D_ZB.csv": {
+      "rows": 45,
+      "sha256": "f430354c85761928"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2D_ZC.csv": {
+      "rows": 45,
+      "sha256": "e0e5fa0e8ff8833b"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_E2_ZB.csv": {
+      "rows": 15,
+      "sha256": "cd835a2c5e22cc00"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2_ZB.csv": {
+      "rows": 15,
+      "sha256": "5da2295fc0885c84"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2D_ZB.csv": {
+      "rows": 15,
+      "sha256": "fa85cd67d86a9724"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2D_ZC.csv": {
+      "rows": 15,
+      "sha256": "69be82165ad02939"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_100m_n10_N2D_100M_ZB.csv": {
+      "rows": 19,
+      "sha256": "095fc37708f13e01"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_100m_n10_N2D_100M_ZC.csv": {
+      "rows": 19,
+      "sha256": "0314014885f0b9f6"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_pipeline_E2_ZB.csv": {
+      "rows": 2,
+      "sha256": "03cff3074b47c4cc"
+    },
+    "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_pipeline_N2_ZB.csv": {
+      "rows": 3,
+      "sha256": "fcde59f800d56bea"
+    }
+  },
+  "superseded_or_legacy_archives": {
+    "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_90runs.csv": {
+      "rows": 90,
+      "sha256": "8d3b42ac97076621"
+    },
+    "raw_logs/telemetry_gcp_930runs_verified.csv": {
+      "rows": 930,
+      "sha256": "d92ad52504c8d811"
+    },
+    "raw_logs/telemetry_gcp_ultrascale_100m.csv": {
+      "rows": 75,
+      "sha256": "ab292fe3962cd686"
+    },
+    "raw_logs/telemetry_v2_gcp_core_3engines.csv": {
+      "rows": 420,
+      "sha256": "120d024617c03072"
+    },
+    "raw_logs/telemetry_v2_gcp_ultrascale_3engines.csv": {
+      "rows": 216,
+      "sha256": "15c8d1ac5f5da3c7"
+    },
+    "raw_logs/telemetry_v2_onprem_4engines_1120runs.csv": {
+      "rows": 1120,
+      "sha256": "29a375c30ddf5dab"
+    },
+    "raw_logs/telemetry_v2_ultrascale_4engines.csv": {
+      "rows": 300,
+      "sha256": "4c437b5b2db606fd"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-12-11T11:23:25.023015+00:00",
+  "hardware_box": {
+    "cpus": 8.0,
+    "container_mem_limit": "26g",
+    "engine_cache_budget": "16GB",
+    "durability": "ACID_FSYNC_ON"
+  },
+  "locked_images": {
+    "pg17": {
+      "requested_tag": "postgres:17.12-bookworm",
+      "locked_digest_ref": "postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "image_id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "mysql84": {
+      "requested_tag": "mysql:8.4.9",
+      "locked_digest_ref": "mysql@sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084",
+      "image_id": "sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084",
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "mariadb": {
+      "requested_tag": "mariadb:12.3",
+      "locked_digest_ref": "mariadb@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba",
+      "image_id": "sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba",
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "clickhouse": {
+      "requested_tag": "clickhouse/clickhouse-server:24.8",
+      "locked_digest_ref": "clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+      "image_id": "sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b",
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "py_base": {
+      "requested_tag": "python:3.12-slim-bookworm",
+      "locked_digest_ref": "python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "image_id": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "arch": "amd64",
+      "os": "linux"
+    },
+    "duckdb": {
+      "base_digest_ref": "python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+      "local_tag": "finops/duckdb-locked:v2",
+      "pip_freeze": [
+        "duckdb==2.0.0",
+        "numpy==2.2.1",
+        "psutil==6.1.1",
+        "pyarrow==18.1.0"
+      ]
+    }
+  },
+  "compose_sha256": "a78a4a9315f4ae3c1e0271540cb837e2eae6dbc9ac5dc653adae10ff80dce9f1"
+}

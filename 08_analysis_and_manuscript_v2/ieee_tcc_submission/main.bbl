@@ -21,6 +21,11 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{armbrust2010view}
+M.~Armbrust, A.~Fox, R.~Griffith, A.~D. Joseph, R.~Katz, A.~Konwinski, G.~Lee,
+  D.~Patterson, A.~Rabkin, I.~Stoica, and M.~Zaharia, ``A view of cloud
+  computing,'' \emph{Commun. ACM}, vol.~53, no.~4, pp. 50--58, 2010.
+
 \bibitem{zhou2014transformation}
 A.~C. Zhou and B.~He, ``Transformation-based monetary cost optimizations for
   workflows in the cloud,'' \emph{IEEE Transactions on Cloud Computing},
@@ -32,30 +37,38 @@ L.~Ferretti, F.~Pierazzi, M.~Colajanni, and M.~Marchetti, ``Scalable
   services,'' \emph{IEEE Transactions on Cloud Computing}, vol.~2, no.~4, pp.
   448--458, 2014.
 
-\bibitem{wang2023reproducible}
-X.~Wang, P.~Guo, X.~Li, A.~Gangopadhyay, C.~E. Busart, J.~Freeman, and J.~Wang,
-  ``Reproducible and portable big data analytics in the cloud,'' \emph{IEEE
-  Transactions on Cloud Computing}, vol.~11, no.~3, pp. 2966--2982, 2023.
-
-\bibitem{harby2025datalakehouse}
+\bibitem{harby2022datalakehouse}
 A.~A. Harby and F.~Zulkernine, ``From data warehouse to lakehouse: A
-  comparative review,'' \emph{ACM Computing Surveys}, vol.~57, no.~3, 2025.
+  comparative review,'' in \emph{Proc. IEEE Int. Conf. Big Data (Big Data)},
+  2022, pp. 389--395.
+
+\bibitem{tan2019choosing}
+J.~Tan, T.~Zhang, F.~Li, J.~Chen, Q.~Zheng, P.~Zhang, H.~Qiao, Y.~Shi, W.~Cao,
+  and R.~Zhang, ``Choosing a cloud {DBMS}: Architectures and tradeoffs,''
+  \emph{Proc. VLDB Endow.}, vol.~12, no.~12, pp. 2170--2181, 2019.
+
+\bibitem{leis2021costoptimal}
+V.~Leis and M.~Kuschewski, ``Towards cost-optimal query processing in the
+  cloud,'' \emph{Proc. VLDB Endow.}, vol.~14, no.~9, pp. 1606--1612, 2021.
+
+\bibitem{vanrenen2023cloud}
+A.~van Renen and V.~Leis, ``Cloud analytics benchmark,'' \emph{Proc. VLDB
+  Endow.}, vol.~16, no.~6, pp. 1413--1425, 2023.
 
 \bibitem{karagiannis2013scheduling}
 A.~Karagiannis, P.~Vassiliadis, and A.~Simitsis, ``Scheduling {ETL} workflows
   beyond minimum execution time,'' in \emph{Proc. ACM SIGMOD Int. Conf. Manage.
   Data}, 2013, pp. 147--158.
 
+\bibitem{ramachandra2017froid}
+K.~Ramachandra, K.~Park, K.~V. Emani, A.~Halverson, C.~Galindo-Legaria, and
+  C.~Cunningham, ``Froid: Optimization of imperative programs in a relational
+  database,'' \emph{Proc. VLDB Endow.}, vol.~11, no.~4, pp. 432--444, 2017.
+
 \bibitem{duta2020compiling}
 C.~Duta, D.~Hirn, and T.~Grust, ``Compiling {PL/SQL} away: Lift-off for
   procedural queries,'' in \emph{Proc. Conf. Innovative Data Syst. Res.
   (CIDR)}, 2020.
-
-\bibitem{abadi2013design}
-D.~Abadi, P.~Boncz, S.~Harizopoulos, S.~Idreos, and S.~Madden, ``The design and
-  implementation of modern column-oriented database systems,''
-  \emph{Foundations and Trends in Databases}, vol.~5, no.~3, pp. 197--280,
-  2013.
 
 \bibitem{raasveldt2019duckdb}
 M.~Raasveldt and H.~M{\"u}hleisen, ``{DuckDB}: An embeddable analytical
@@ -70,6 +83,28 @@ R.~Schulze, T.~Schreiber, A.~Yatsishin, R.~Zaitsev, and A.~Milovidov,
 \bibitem{clickbench2024}
 A.~Milovidov and {ClickHouse, Inc.}, ``{ClickBench}: A benchmark for analytical
   databases,'' \url{https://benchmark.clickhouse.com/}, 2024.
+
+\bibitem{abadi2013design}
+D.~Abadi, P.~Boncz, S.~Harizopoulos, S.~Idreos, and S.~Madden, ``The design and
+  implementation of modern column-oriented database systems,''
+  \emph{Foundations and Trends in Databases}, vol.~5, no.~3, pp. 197--280,
+  2013.
+
+\bibitem{kersten2018everything}
+T.~Kersten, V.~Leis, A.~Kemper, T.~Neumann, A.~Pavlo, and P.~Boncz,
+  ``Everything you always wanted to know about compiled and vectorized queries
+  but were afraid to ask,'' \emph{Proc. VLDB Endow.}, vol.~11, no.~13, pp.
+  2209--2222, 2018.
+
+\bibitem{leitner2016patterns}
+P.~Leitner and J.~Cito, ``Patterns in the chaos---a study of performance
+  variation and predictability in public {IaaS} clouds,'' \emph{ACM Trans.
+  Internet Technol.}, vol.~16, no.~3, pp. 1--23, 2016.
+
+\bibitem{maricq2018taming}
+A.~Maricq, D.~Duplyakin, I.~Jimenez, C.~Maltzahn, R.~Stutsman, and R.~Ricci,
+  ``Taming performance variability,'' in \emph{Proc. 13th USENIX Symp.
+  Operating Systems Design and Implementation (OSDI)}, 2018, pp. 409--425.
 
 \bibitem{raasveldt2018fair}
 M.~Raasveldt, P.~Holanda, T.~Gubner, and H.~M{\"u}hleisen, ``Fair benchmarking
@@ -101,21 +136,34 @@ R.~C. Nickerson, U.~Varshney, and J.~Muntermann, ``A method for taxonomy
   standard specification, revision 3.0.1,'' \url{https://www.tpc.org/tpch/},
   2022.
 
-\bibitem{myalapalli2015high}
-V.~K. Myalapalli and P.~R.~S. Totakura, ``High performance {PL/SQL}
-  programming,'' in \emph{Proc. IEEE Int. Conf. Pervasive Comput. (ICPC)},
-  2015, pp. 1--6.
+\bibitem{wang2023reproducible}
+X.~Wang, P.~Guo, X.~Li, A.~Gangopadhyay, C.~E. Busart, J.~Freeman, and J.~Wang,
+  ``Reproducible and portable big data analytics in the cloud,'' \emph{IEEE
+  Transactions on Cloud Computing}, vol.~11, no.~3, pp. 2966--2982, 2023.
+
+\bibitem{pavlo2009comparison}
+A.~Pavlo, E.~Paulson, A.~Rasin, D.~J. Abadi, D.~J. DeWitt, S.~Madden, and
+  M.~Stonebraker, ``A comparison of approaches to large-scale data analysis,''
+  in \emph{Proc. ACM SIGMOD Int. Conf. Management of Data}, 2009, pp. 165--178.
 
 \bibitem{boncz2005monetdb}
 P.~A. Boncz, M.~Zukowski, and N.~Nes, ``{MonetDB/X100}: Hyper-pipelining query
   execution,'' in \emph{Proc. Conf. Innovative Data Syst. Res. (CIDR)}, 2005,
   pp. 225--237.
 
+\bibitem{neumann2011efficiently}
+T.~Neumann, ``Efficiently compiling efficient query plans for modern
+  hardware,'' \emph{Proc. VLDB Endow.}, vol.~4, no.~9, pp. 539--550, 2011.
+
 \bibitem{gallinucci2019approximate}
 E.~Gallinucci, M.~Golfarelli, and S.~Rizzi, ``Approximate {OLAP} of
-  document-oriented databases: A variety-aware approach,'' \emph{IEEE
-  Transactions on Knowledge and Data Engineering}, vol.~31, no.~12, pp.
-  2249--2261, 2019.
+  document-oriented databases: A variety-aware approach,'' \emph{Information
+  Systems}, vol.~85, pp. 114--130, 2019.
+
+\bibitem{myalapalli2015high}
+V.~K. Myalapalli and P.~R.~S. Totakura, ``High performance {PL/SQL}
+  programming,'' in \emph{Proc. IEEE Int. Conf. Pervasive Comput. (ICPC)},
+  2015, pp. 1--6.
 
 \bibitem{wilcoxon1945individual}
 F.~Wilcoxon, ``Individual comparisons by ranking methods,'' \emph{Biometrics

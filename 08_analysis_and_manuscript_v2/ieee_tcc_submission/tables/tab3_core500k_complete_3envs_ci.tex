@@ -1,11 +1,11 @@
 \begin{table*}[!t]
 \centering
-\caption{Core $500\text{K}$-Row Geometric-Mean Latency ($\mathrm{GM}_{\mathrm{BASE}}\rightarrow\mathrm{GM}_{\mathrm{OPT}}$), Exact Geometric-Mean Speedup Ratio ($\mathrm{GM}(t_{\mathrm{BASE}}/t_{\mathrm{OPT}}) \equiv \mathrm{GM}_{\mathrm{BASE}}/\mathrm{GM}_{\mathrm{OPT}}$), and $95\%$ Bootstrap CIs Across All Three Platforms ($N=10$ Randomized Paired Blocks/Cell, $2{,}160$ Runs). Holm--Bonferroni ($m=7$, $p_{\mathrm{Holm}} < 0.05$): $^{+}$ Speedup ($>1\times$); $^{-}$ Slowdown ($<1\times$).}
+\caption{Core $500\text{K}$-Row Geometric-Mean Latency ($\mathrm{GM}_{\mathrm{BASE}}\rightarrow\mathrm{GM}_{\mathrm{OPT}}$), Exact Geometric-Mean Speedup Ratio ($\mathrm{GM}(t_{\mathrm{BASE}}/t_{\mathrm{OPT}}) \equiv \mathrm{GM}_{\mathrm{BASE}}/\mathrm{GM}_{\mathrm{OPT}}$), and $95\%$ Bootstrap CIs Across All Three Platforms ($N=10$ Randomized Paired Blocks/Cell, $2{,}160$ Runs; ratios computed from unrounded geometric means before $2$-decimal display rounding). Holm--Bonferroni ($m=7$, $p_{\mathrm{Holm}} < 0.05$): $^{+}$ Speedup ($>1\times$); $^{-}$ Slowdown ($<1\times$).}
 \label{tab:core500k}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
-\textbf{Mod.\ (Platform)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3 (PL-Compat)} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
+\textbf{Mod.\ (Platform)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14.14.14.14} & \textbf{DuckDB 2.0.0.0.0.0} \\
 \midrule
 \texttt{M1} (OnP) & 0.27$\rightarrow$0.17s (\textbf{1.55$\times$}$^{+}$ [1.51,1.60]) & 0.40$\rightarrow$0.28s (\textbf{1.44$\times$}$^{+}$ [1.39,1.49]) & 0.39$\rightarrow$0.24s (\textbf{1.60$\times$}$^{+}$ [1.53,1.67]) & 1.55$\rightarrow$0.13s (\textbf{11.74$\times$}$^{+}$ [11.32,12.13]) & 31.88$\rightarrow$0.31s (\textbf{102.40$\times$}$^{+}$ [98.47,105.61]) \\
 \texttt{M1} (Intel N2) & 1.45$\rightarrow$1.34s (\textbf{1.08$\times$} [0.93,1.22]) & 1.07$\rightarrow$0.78s (\textbf{1.37$\times$} [1.06,1.82]) & 0.93$\rightarrow$0.63s (\textbf{1.48$\times$}$^{+}$ [1.30,1.66]) & 2.17$\rightarrow$0.34s (\textbf{6.46$\times$}$^{+}$ [4.85,8.44]) & 40.68$\rightarrow$4.49s (\textbf{9.07$\times$}$^{+}$ [6.11,13.17]) \\

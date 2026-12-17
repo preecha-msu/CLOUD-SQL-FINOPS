@@ -1,17 +1,18 @@
 Dear Editor-in-Chief and Associate Editors,
 IEEE Transactions on Cloud Computing
 
-Please find enclosed our manuscript entitled "PLSQL-FINOPS: A Two-Dimensional Taxonomy and Empirical Cost-Performance Benchmark of Five Open-Source Database Engines Up to 10^8 Rows Across On-Premise and Google Cloud" for consideration as a regular paper in IEEE Transactions on Cloud Computing.
+Please consider our manuscript titled "CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost-Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to 10^8 Rows" for publication as a Regular Paper in the IEEE Transactions on Cloud Computing.
 
-Key contributions and methodological highlights of this submission include:
-1. Cloud Storage-Virtualization & Live 10^8-Row Five-Engine Evaluation: We evaluate PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3 (procedural PL/SQL-compatibility mode), ClickHouse 24.8, and DuckDB 2.0 across 5,060 SHA-256-verified executions, including a 270-run 3-tier Google Compute Engine block-storage study (networked pd-balanced, networked pd-ssd, and hypervisor-attached Local NVMe) and a complete five-engine 10^8-row quiesced campaign on live GCE n2d-standard-8 under strict 16 GiB hard-cgroup parity (65% internal buffer rule).
-2. Controlled Kernel & Out-of-Core Ablations: We pair 5M-row WAL/redo capacity (128 MiB vs. 2 GiB) and 50K-row chunked-DML ablations with true out-of-core 20M-row hard-cgroup scaling (4/8/16 GiB), checksum-verified 60M-row TPC-H SF=10 multi-table joins, and real-data lineitem codec evaluations.
-3. Zero-Overlap Right-Sized Elastic Cloud FinOps Model: We formulate an execution-versus-retention cost and break-even model distinguishing static over-provisioned volumes from right-sized elastic block allocations across On-Demand and Committed Use Discounts (1-Yr and 3-Yr CUD).
+Grounded in 5,384 SHA-256-verified executions across 36 telemetry datasets reconciled against server-side Google Compute Engine (GCE) Cloud Audit Logs, this manuscript contributes:
+1. A two-dimensional refactoring-to-FinOps taxonomy coupled with a dimensionally consistent, quantized GCE billing model (60s VM floor, 10-GiB standalone Persistent Disk floor vs. M-table shared pools, resize migration cost C_mig, archival break-even horizon H_arch*, and critical monthly overwrite frequency f_crit*).
+2. Empirical local-to-cloud calibration thresholds demonstrating that separating cold-container startup overhead from warm in-process execution reduces median speedup-calibration error from 14.9%-23.6% at 500K rows to 5.9%-7.6% (within-scale Spearman rho_s > 0.97) at 10M rows.
+3. Multi-VM (e2-standard-8, n2-standard-8, n2d-standard-8), two-zone (asia-southeast1-b and asia-southeast1-c), and three-tier cloud block-storage (pd-balanced, pd-ssd, Local NVMe) evaluations across PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3.4, ClickHouse 24.8.14.39, and DuckDB 2.0.0 up to 10^8 continuous end-to-end rows, alongside checksum-verified 60M-row TPC-H SF=10 and 10M-row ClickBench-derived workloads.
+4. Fair 1,000-row batched (M1) and full-DDL (M4) baselines, EXPLAIN optimizer forensics, and a single-command reproducibility suite (reproduce_all.py) released under the MIT License at https://github.com/preecha-msu/CLOUD-SQL-FINOPS.
 
-All container digests (@sha256), orchestration scripts, raw telemetry CSVs, and SHA-256 manifests are openly archived under the MIT License at https://github.com/preecha-msu/PLSQL-FINOPS. This manuscript is original, has not been published previously, and is not under consideration elsewhere.
+This manuscript is original, unpublished, and not under consideration elsewhere. The author declares no competing interests.
 
 Sincerely,
 Preecha Noiumkar
 Department of Information Technology, Faculty of Informatics
-Mahasarakham University, Thailand
+Mahasarakham University, Maha Sarakham 44150, Thailand
 E-mail: preecha.n@msu.ac.th

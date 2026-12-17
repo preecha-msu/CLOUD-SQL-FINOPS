@@ -1,0 +1,24 @@
+[
+  {
+    "vm_tag": "N2D_100M_ZB",
+    "vm": "finops-100m-n10-zb",
+    "disk": "finops-100m-ssd-zb",
+    "zone": "asia-southeast1-b",
+    "created_utc": "2026-12-17T03:33:00.062738+00:00",
+    "deleted_utc": "2026-12-17T11:52:17.034766+00:00",
+    "wall_s": 29956.97,
+    "billed_s_min60": 29956.97,
+    "est_cost_usd": 4.0769
+  },
+  {
+    "vm_tag": "N2D_100M_ZC",
+    "vm": "finops-100m-n10-zc",
+    "disk": "finops-100m-ssd-zc",
+    "zone": "asia-southeast1-c",
+    "created_utc": "2026-12-17T03:33:00.063930+00:00",
+    "deleted_utc": "2026-12-17T11:54:58.243215+00:00",
+    "wall_s": 30118.18,
+    "billed_s_min60": 30118.18,
+    "est_cost_usd": 4.0989
+  }
+]

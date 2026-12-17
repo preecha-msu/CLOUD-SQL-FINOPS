@@ -1,40 +1,35 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: Live GCE \texttt{n2d-standard-8} (\texttt{pd-ssd}, $16\text{ GiB}$ Cgroup) $10^8$-Row ($100\text{M}$) Latency and Right-Sized Elastic Cloud FinOps Across All Five Engines ($N=3$ Quiesced Reps/Cell; $N=2$ on MariaDB \texttt{M7\_OPT}; $\eta=1.15$ Headroom; $*$ Marks 2D Pareto-Optimal Engines). Part~B: Real-Data Codec Ablation on $60\text{M}$-Row $\text{TPC-H SF}=10$ \texttt{lineitem}.}
+\caption{Part~A: Live GCE \texttt{n2d-standard-8} $10^8$-Row ($100\text{M}$) Continuous 4-Stage End-to-End Pipeline Across Two Availability Zones (\texttt{asia-southeast1-b} \& \texttt{-c}; $95\%$ Bootstrap CI $[\cdot]_{\mathrm{CI}}$ for $N=10$ Runs on DuckDB/ClickHouse/PG17; Exact Observed Span $[\text{min},\text{max}]_{\mathrm{rng}}$ for $N=4$ Runs on MySQL/MariaDB) and Quantized GCE FinOps ($10\text{ GiB}$ Standalone PD Floor vs.\ $M=20$-Table Shared Pool, $60\text{s}$ Billing Floor, Archival Horizon $H_{\mathrm{arch}}^{*}$ vs.\ Critical Batch Frequency $f_{\mathrm{crit}}^{*}$). Part~B: Real-Data Codec Economics on $60\text{M}$-Row $\text{TPC-H SF}=10$ \texttt{lineitem}.}
 \label{tab:finops100m}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
-\multicolumn{6}{c}{\textbf{Part A: Live Google Cloud $10^8$-Row ($100\text{M}$) Measured Latency (s) \& Right-Sized Elastic Storage FinOps (\texttt{n2d-standard-8})}} \\
+\multicolumn{6}{c}{\textbf{Part A: Live GCE $10^8$-Row Continuous End-to-End Pipeline \& Quantized Cloud FinOps (\texttt{n2d-standard-8}, \$0.4899/h Active Tariff)}} \\
 \midrule
-\textbf{Live GCE $100\text{M}$ Spec / FinOps Metric} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
+\textbf{Metric / FinOps Regime ($100\text{M}$ Rows)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
-\texttt{M1\_OPT} (Live GCE Latency) & 107.34s & 371.90s & 233.76s & 11.76s* & 12.45s \\
-\texttt{M2\_OPT} (Live GCE Latency) & 18.19s & 396.68s & 219.61s & 1.37s* & 3.71s \\
-\texttt{M3\_OPT} (Live GCE Latency) & 17.32s & 29.26s & 20.61s & 0.71s* & 3.67s \\
-\texttt{M3\_PARQUET} (Live GCE Latency) & -- & -- & -- & 0.22s* & 3.18s \\
-\texttt{M4\_OPT} (Live GCE Latency) & 350.65s & 666.01s & 426.90s & 47.67s & 40.78s* \\
-\texttt{M5\_BASE} (Live GCE Latency) & 43.34s & 529.96s & 89.67s & 2.32s* & 5.75s \\
-\texttt{M5\_OPT} (Live GCE Latency) & 18.39s & 559.57s & 56.44s & 1.00s* & 3.49s \\
-\texttt{M6\_OPT} (Live GCE Latency) & 138.66s & 797.08s & 5695.36s & 12.57s & 6.50s* \\
-\texttt{M7\_BASE} (Live GCE Latency) & 100.30s & 358.77s & 261.70s & 47.75s & 18.24s* \\
-\texttt{M7\_OPT} (Live GCE Latency) & 100.80s & 2114.80s & 2396.85s & 47.05s & 14.52s* \\
+Continuous E2E Median [Interval] (2-Zone) & \textbf{430.71s} [425.5, 433.8]$_{\mathrm{CI}}$ & \textbf{1,792.69s} [1,736.8, 1,831.0]$_{\mathrm{rng}}$ & \textbf{11,076.56s} [9,639.9, 12,387.9]$_{\mathrm{rng}}$ & \textbf{262.80s} [260.6, 263.9]$_{\mathrm{CI}}$ & \textbf{60.13s}* [59.1, 60.4]$_{\mathrm{CI}}$ \\
+Stage Breakdown ($S_1$ Load / $S_2$ Clean+Idx / $S_3$ Join / $S_4$ Ckpt) & 95.0 / 324.5 / 8.9 / 0.3s & 272.6 / 705.4 / 810.3 / 0.2s & 240.8 / 9788.7 / 1038.1 / 0.2s & 18.8 / 50.2 / 0.8 / 192.7s & 14.6 / 27.2 / 0.6 / 17.5s \\
+Inter-Zone Delta ($|\text{Zone-B} - \text{Zone-C}| / \text{Median}$) & 1.82\% ($N=10$) & 3.93\% ($N=4$) & 0.57\% ($N=4$) & 1.23\% ($N=10$) & 1.95\% ($N=10$) \\
+Isolated 7-Module Sum ($\sum\texttt{M1..M7\_OPT}$) & 751.35s & 4,935.30s & 9,049.52s & 122.12s & 85.11s \\
 \midrule
-7-Mod.\ Opt.\ Pipeline Sum ($\sum\texttt{M1..M7\_OPT}$) & \textbf{751.35s} & \textbf{4935.30s} & \textbf{9049.52s} & \textbf{122.12s} & \textbf{85.11s} \\
-\texttt{M7} Measured Footprint (\texttt{BASE}$\rightarrow$\texttt{OPT} MiB) & 7,659.5$\rightarrow$7,659.5 (1.00$\times$) & 8,072.0$\rightarrow$3,024.0 (2.67$\times$) & 8,105.3$\rightarrow$3,072.1 (2.64$\times$) & 5,342.8$\rightarrow$382.6 (13.97$\times$) & 5,451.0$\rightarrow$1,469.5 (3.71$\times$) \\
-Right-Sized Elastic Allocation $P_{\mathrm{gib}}$ ($\eta=1.15$) & 8.60$\rightarrow$8.60 GiB & 9.07$\rightarrow$3.40 GiB & 9.10$\rightarrow$3.45 GiB & 6.00$\rightarrow$0.43 GiB & 6.12$\rightarrow$1.65 GiB \\
-Elastic Break-Even Horizon $H_{\mathrm{cal}}^{*}$ ($f_{\mathrm{batch}}=1$/mo) & $+\infty$ ($\Delta P=0$) & $0.24\text{ mo}$ ($7.2\text{ d}$) & $0.29\text{ mo}$ ($8.8\text{ d}$) & $0.0\text{ mo}$ (Immediate) & $0.0\text{ mo}$ (Immediate) \\
-Pipeline 30-Day TCO (On-Demand $|$ 3-Yr CUD) & \$1.7159 $|$ \$1.6717 & \$1.3419 $|$ \$1.0513 & \$1.9412 $|$ \$1.4084 & \$0.0979 $|$ \$0.0907 & \$0.3208 $|$ \$0.3158 \\
-Pipeline 1-Year Elastic Lifecycle TCO (On-Demand) & \textbf{\$19.4102} & \textbf{\$8.3277} & \textbf{\$9.0380} & \textbf{\$0.9816} & \textbf{\$3.7155} \\
+Measured \texttt{M7} Footprint (\texttt{BASE}$\rightarrow$\texttt{OPT} MiB) & 7,659.5$\rightarrow$7,659.5 (1.00$\times$) & 8,072.0$\rightarrow$3,024.0 (2.67$\times$) & 8,105.3$\rightarrow$3,072.1 (2.64$\times$) & 5,342.8$\rightarrow$382.6 (13.97$\times$) & 5,451.0$\rightarrow$1,469.5 (3.71$\times$) \\
+Standalone PD $P_{\mathrm{std}} = \max(10, \lceil 1.15 D/1024 \rceil)$ & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB (Floor) & 10$\rightarrow$10 GiB (Floor) \\
+Shared Pool $P_{\mathrm{pool}}$ ($M=20$ Tables, $1\text{ GiB}$ Step) & 8.65$\rightarrow$8.65 GiB & 9.10$\rightarrow$3.40 GiB & 9.15$\rightarrow$3.50 GiB & 6.05$\rightarrow$0.45 GiB & 6.15$\rightarrow$1.70 GiB \\
+Pool Break-Even ($H_{\mathrm{arch}}^{*}$ Single $|$ $f_{\mathrm{crit}}^{*}$ Max Batch) & $+\infty$ $|$ $0.0$/mo ($\Delta P=0$) & 0.24 mo (7.2d) $|$ 4.23/mo & 0.29 mo (8.8d) $|$ 3.45/mo & $0.0$ mo $|$ $\infty$/mo (Immediate) & $0.0$ mo $|$ $\infty$/mo (Immediate) \\
+E2E Compute Cost / Run ($\tau_{\mathrm{bill}}=\max(60,t)$, OD) & \$0.0586 & \$0.2440 & \$1.5074 & \$0.0358 & \$0.0082* \\
+30-Day TCO ($H_{\mathrm{cal}}=1$: Standalone $|$ Pool, OD) & \$1.928 $|$ \$1.676 & \$2.113 $|$ \$0.879 & \$3.370 $|$ \$2.159 & \$1.906 $|$ \textbf{\$0.120}* & \textbf{\$1.878}* $|$ \$0.326 \\
+1-Year Shared-Pool TCO ($H_{\mathrm{cal}}=12, f_{\mathrm{batch}}=1$/mo, OD) & \$20.11 & \$10.55 & \$25.91 & \textbf{\$1.44}* & \textbf{\$3.91} \\
 \midrule
-\multicolumn{6}{c}{\textbf{Part B: Real-Data Multi-Column Codec Ablation on $59{,}986{,}052$-Row $\text{TPC-H SF}=10$ \texttt{lineitem} (Higher Entropy Than Synthetic \texttt{M7})}} \\
+\multicolumn{6}{c}{\textbf{Part B: Real-Data Multi-Column Codec Ablation on $59{,}986{,}052$-Row $\text{TPC-H SF}=10$ \texttt{lineitem} (16 Columns, High Entropy)}} \\
 \midrule
-\textbf{Codec / Format Tier} & \textbf{PG17 / MySQL / MariaDB Raw} & \textbf{ClickHouse \texttt{NONE} $\rightarrow$ \texttt{LZ4}} & \textbf{ClickHouse \texttt{ZSTD(1/3/9)}} & \textbf{DuckDB Native (\texttt{RAW}$\rightarrow$\texttt{ZSTD})} & \textbf{DuckDB Parquet (\texttt{SNAPPY/Z3/Z9})} \\
+\textbf{Codec / Format Tier} & \textbf{PG17 / MySQL / MariaDB Raw} & \textbf{ClickHouse \texttt{NONE}$\rightarrow$\texttt{LZ4}} & \textbf{ClickHouse \texttt{ZSTD(1/3/9)}} & \textbf{DuckDB Native (\texttt{RAW}$\rightarrow$\texttt{ZSTD})} & \textbf{DuckDB Parquet (\texttt{SNAP/Z3/Z9})} \\
 \midrule
 Footprint (MiB) & 9,462 / 11,105 / 10,482 & 6,153$\rightarrow$2,819 (2.18$\times$) & 1,561 / \textbf{1,517} (4.06$\times$) / 1,433 & 8,346$\rightarrow$2,929 (2.85$\times$) & 2,104 / \textbf{1,488} (5.61$\times$) / 1,400 \\
-Write Time (s) $|$ Bytes/Row & $165.4 / 194.1 / 183.2\text{ B/r}$ & 29.0s$\rightarrow$51.5s ($49.3\text{ B/r}$) & 64.3 / \textbf{71.2s} ($26.5\text{ B/r}$) / 262.2s & 61.3s$\rightarrow$22.9s ($51.2\text{ B/r}$) & 17.8 / \textbf{16.8s} ($26.0\text{ B/r}$) / 41.9s \\
+Write Time (s) $|$ Bytes/Row & 165.4 / 194.1 / 183.2 B/r & 29.0s$\rightarrow$51.5s (49.3 B/r) & 64.3 / \textbf{71.2s} (26.5 B/r) / 262.2s & 61.3s$\rightarrow$22.9s (51.2 B/r) & 17.8 / \textbf{16.8s} (26.0 B/r) / 41.9s \\
 \bottomrule
 \end{tabular}%
 }

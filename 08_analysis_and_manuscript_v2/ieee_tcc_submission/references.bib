@@ -110,14 +110,13 @@
   year    = {2013},
   doi     = {10.1057/ejis.2012.26}
 }
-@article{harby2025datalakehouse,
-  author  = {Harby, Ahmed A. and Zulkernine, Farhana},
-  title   = {From Data Warehouse to Lakehouse: A Comparative Review},
-  journal = {ACM Computing Surveys},
-  volume  = {57},
-  number  = {3},
-  year    = {2025},
-  doi     = {10.1145/3699714}
+@inproceedings{harby2022datalakehouse,
+  author    = {Ahmed A. Harby and Farhana Zulkernine},
+  title     = {From Data Warehouse to Lakehouse: A Comparative Review},
+  booktitle = {Proc. IEEE Int. Conf. Big Data (Big Data)},
+  pages     = {389--395},
+  year      = {2022},
+  doi       = {10.1109/BigData55660.2022.10020719}
 }
 @inproceedings{karagiannis2013scheduling,
   author    = {Karagiannis, Alkis and Vassiliadis, Panos and Simitsis, Alkis},
@@ -128,14 +127,13 @@
   doi       = {10.1145/2463676.2465322}
 }
 @article{gallinucci2019approximate,
-  author  = {Gallinucci, Enrico and Golfarelli, Matteo and Rizzi, Stefano},
+  author  = {Enrico Gallinucci and Matteo Golfarelli and Stefano Rizzi},
   title   = {Approximate {OLAP} of Document-Oriented Databases: A Variety-Aware Approach},
-  journal = {IEEE Transactions on Knowledge and Data Engineering},
-  volume  = {31},
-  number  = {12},
-  pages   = {2249--2261},
+  journal = {Information Systems},
+  volume  = {85},
+  pages   = {114--130},
   year    = {2019},
-  doi     = {10.1109/TKDE.2018.2875672}
+  doi     = {10.1016/j.is.2019.02.004}
 }
 @inproceedings{duta2020compiling,
   author    = {Duta, Christian and Hirn, Denis and Grust, Torsten},
@@ -192,5 +190,110 @@
   volume  = {17},
   number  = {2},
   pages   = {148--161},
-  year    = {2023}
+  year    = {2023},
+  doi     = {10.14778/3626292.3626298}
+}
+
+@article{ramachandra2017froid,
+  author  = {Karthik Ramachandra and Kwanghyun Park and K. Venkatesh Emani and Alan Halverson and C{\'e}sar Galindo-Legaria and Conor Cunningham},
+  title   = {Froid: Optimization of Imperative Programs in a Relational Database},
+  journal = {Proc. VLDB Endow.},
+  volume  = {11},
+  number  = {4},
+  pages   = {432--444},
+  year    = {2017},
+  doi     = {10.14778/3164135.3164140}
+}
+
+@article{leis2021costoptimal,
+  author  = {Viktor Leis and Maximilian Kuschewski},
+  title   = {Towards Cost-Optimal Query Processing in the Cloud},
+  journal = {Proc. VLDB Endow.},
+  volume  = {14},
+  number  = {9},
+  pages   = {1606--1612},
+  year    = {2021}
+}
+
+@article{vanrenen2023cloud,
+  author  = {Alexander van Renen and Viktor Leis},
+  title   = {Cloud Analytics Benchmark},
+  journal = {Proc. VLDB Endow.},
+  volume  = {16},
+  number  = {6},
+  pages   = {1413--1425},
+  year    = {2023},
+  doi     = {10.14778/3583140.3583156}
+}
+
+@article{tan2019choosing,
+  author  = {Jian Tan and Tieying Zhang and Feifei Li and Jie Chen and Qixing Zheng and Ping Zhang and Honglin Qiao and Yue Shi and Wei Cao and Rui Zhang},
+  title   = {Choosing A Cloud {DBMS}: Architectures and Tradeoffs},
+  journal = {Proc. VLDB Endow.},
+  volume  = {12},
+  number  = {12},
+  pages   = {2170--2181},
+  year    = {2019},
+  doi     = {10.14778/3352063.3352133}
+}
+
+@article{leitner2016patterns,
+  author  = {Philipp Leitner and J{\"u}rgen Cito},
+  title   = {Patterns in the Chaos---A Study of Performance Variation and Predictability in Public {IaaS} Clouds},
+  journal = {ACM Trans. Internet Technol.},
+  volume  = {16},
+  number  = {3},
+  pages   = {1--23},
+  year    = {2016},
+  doi     = {10.1145/2885497}
+}
+
+@inproceedings{maricq2018taming,
+  author    = {Aleksander Maricq and Dmitry Duplyakin and Ivo Jimenez and Carlos Maltzahn and Ryan Stutsman and Robert Ricci},
+  title     = {Taming Performance Variability},
+  booktitle = {Proc. 13th USENIX Symp. Operating Systems Design and Implementation (OSDI)},
+  pages     = {409--425},
+  year      = {2018}
+}
+
+@article{armbrust2010view,
+  author  = {Michael Armbrust and Armando Fox and Rean Griffith and Anthony D. Joseph and Randy Katz and Andy Konwinski and Gunho Lee and David Patterson and Ariel Rabkin and Ion Stoica and Matei Zaharia},
+  title   = {A View of Cloud Computing},
+  journal = {Commun. ACM},
+  volume  = {53},
+  number  = {4},
+  pages   = {50--58},
+  year    = {2010},
+  doi     = {10.1145/1721654.1721672}
+}
+
+@article{neumann2011efficiently,
+  author  = {Thomas Neumann},
+  title   = {Efficiently Compiling Efficient Query Plans for Modern Hardware},
+  journal = {Proc. VLDB Endow.},
+  volume  = {4},
+  number  = {9},
+  pages   = {539--550},
+  year    = {2011},
+  doi     = {10.14778/2002938.2002940}
+}
+
+@article{kersten2018everything,
+  author  = {Timo Kersten and Viktor Leis and Alfons Kemper and Thomas Neumann and Andrew Pavlo and Peter Boncz},
+  title   = {Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask},
+  journal = {Proc. VLDB Endow.},
+  volume  = {11},
+  number  = {13},
+  pages   = {2209--2222},
+  year    = {2018},
+  doi     = {10.14778/3275366.3275370}
+}
+
+@inproceedings{pavlo2009comparison,
+  author    = {Andrew Pavlo and Erik Paulson and Alexander Rasin and Daniel J. Abadi and David J. DeWitt and Samuel Madden and Michael Stonebraker},
+  title     = {A Comparison of Approaches to Large-Scale Data Analysis},
+  booktitle = {Proc. ACM SIGMOD Int. Conf. Management of Data},
+  pages     = {165--178},
+  year      = {2009},
+  doi       = {10.1145/1559845.1559865}
 }

@@ -1,31 +1,30 @@
-# PLSQL-FINOPS: Multi-Scale Cost–Performance & Cross-Architecture Database Benchmark
+# CLOUD-SQL-FINOPS: Multi-VM Cloud Cost Calibration & Five-Engine Empirical Benchmark
 
-[![Verified Runs](https://img.shields.io/badge/Verified%20Executions-4%2C872%20Real%20Runs-2ea44f)](SHA256-Manifest.txt)
-[![Scale](https://img.shields.io/badge/Scale%20Tiers-100K%20to%20100M%20Rows%20%28On--Prem%20%26%20Cloud%29-orange)](08_analysis_and_manuscript_v2/summary_disjoint_finops_100m_sensitivity.csv)
-[![TPC-H](https://img.shields.io/badge/TPC--H-SF%3D1%20%286M%29%20%26%20SF%3D10%20%2860M%29-2563EB)](07_experiments_v2/raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_90runs.csv)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+Replication package and SHA-256-verified telemetry corpus (**5,384 verified executions across 36 active CSV files**) for the manuscript:
 
-Reproducible empirical benchmark and disjoint Cloud FinOps evaluation of **five open-source database engines** (**PostgreSQL 17.12**, **MySQL 8.4.9**, **MariaDB 12.3 `ORACLE` mode**, **ClickHouse 24.8**, and **DuckDB 2.0**) across **On-Premise PCIe Gen4 NVMe** (`Intel Core i5-13420H`, `64 GB RAM`, `WSL2 6.18.33.2`) and **Google Compute Engine** (`n2-standard-8` Intel Cascade Lake & `n2d-standard-8` AMD EPYC Milan with `500 GB pd-ssd` in `asia-southeast1-b`).
+> **CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost-Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to $10^8$ Rows**
 
-## Verified 4,872-Run Empirical Corpus (17 Raw Telemetry CSVs + SHA-256)
+## Digest-Pinned Open-Source Database Engines
+- **PostgreSQL 17.12** (`postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7`)
+- **MySQL 8.4.9** (`mysql@sha256:c36050afdca850f23cef85703f84c7531a5ae155a11b5ee1c60acb09937c4084`)
+- **MariaDB 12.3.4** (`mariadb@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba`)
+- **ClickHouse 24.8.14.39** (`clickhouse/clickhouse-server@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b`)
+- **DuckDB 2.0.0** (`Cyanoptera`, commit `d54cbbe3df`, container `finops/duckdb-locked:v2`)
 
-| Campaign Suite | Platforms Covered | Scale / Configuration | Verified Runs |
-| :--- | :--- | :--- | :---: |
-| **Core 500K Randomized Blocks** | On-Premise, GCE Intel N2, GCE AMD N2D | `500K` rows, `N=10` paired blocks/cell | **2,160** |
-| **Multi-Scale & Live Cloud 100M** | On-Prem (`1M–100M`), Dual-Cloud (`1M–10M`), Live GCE N2 (`10M–100M`) | Up to **`100,000,000` rows** On-Prem & Cloud | **1,464** |
-| **Out-of-Sample TPC-H (`SF=1` & `SF=10`)** | 3 Platforms (`SF=1`, `6M` rows) + On-Prem (`SF=10`, `60M` rows Cold/Warm) | `Q1`, `Q3`, `Q5`, `Q6`, `Q12`, `RF1` | **540** |
-| **Multi-Client Concurrency** | On-Premise, GCE Intel N2, GCE AMD N2D | `C in {1, 4, 8}`, Analytic & Mixed RW | **450** |
-| **Hard-Cgroup Memory Sensitivity** | On-Premise (`--memory=4g / 8g / 16g`, `65%` proportional buffer rule) | `2M` rows, all 5 engines | **180** |
-| **Smoke Parity & Kernel Diagnostics** | On-Premise (`100K` smoke + `2M` WAL/Redo/Buffer counter audit) | Checksum & write-amplification proof | **78** |
-| **Total Verified Corpus** | **Zero Estimation / 100% Real Execution** | [`MASTER_4872_SHA256_MANIFEST.json`](08_analysis_and_manuscript_v2/MASTER_4872_SHA256_MANIFEST.json) | **4,872** |
-
-## Reproduce All Statistical Tests, Disjoint FinOps Tables & Figures
+## Single-Command Verification & Manuscript Reproduction
+To recompute all LaTeX macros, rebuild all 9 tables and 7 vector PDF figures directly from the 36 raw CSV telemetry logs, run cross-engine decimal checksum assertions, and compile `main.pdf`:
 
 ```bash
-python 07_experiments_v2/scripts/reviewer_task3_rigorous_stats_and_finops.py
-python 07_experiments_v2/scripts/reviewer_task4_rebuild_figures_tables_and_manuscript.py
+python reproduce_all.py --verify-only
 ```
 
-## Declarations & Funding
+## Repository Layout
+- `reproduce_all.py` - Single-command verification, statistical synthesis, and PDF build entry point.
+- `07_experiments_v2/raw_logs_5engines_oss/` - Local workstation 5-engine telemetry, fair 1K-batched (`M1`) & full-DDL (`M4`) ablations, out-of-core 20M hard-cgroup scaling, and verified 60M-row `TPC-H SF=10` logs.
+- `07_experiments_v2/raw_logs/gcp_dual_arch/` - GCE `n2-standard-8` (Intel Cascade Lake) and `n2d-standard-8` (AMD EPYC Milan) telemetry.
+- `07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/` - Live GCE 3-tier block storage (`PD_BALANCED`, `PD_SSD`, `LOCAL_NVME`) and quiesced 100M-row module telemetry.
+- `07_experiments_v2/raw_logs/gcp_phaseC_multivm_calibration/` - Multi-VM (`E2`, `N2`, `N2D` across `asia-southeast1-b` & `asia-southeast1-c`) ClickBench-10M, cold-container vs. warm in-process concurrency, two-zone 100M continuous E2E pipelines, and server-side GCE Cloud Audit billing reconciliation JSON.
+- `08_analysis_and_manuscript_v2/ieee_tcc_submission/` - LaTeX source (`main.tex`), auto-generated macros, 32-entry `references.bib`, 9 tables, 7 vector figures, and `artifact_verification_manifest.json`.
 
-Supported by Mahasarakham University. All code, raw CSV logs, and manuscript sources are released under the MIT License.
+## License & Funding
+Released under the MIT License. Financially supported by Mahasarakham University.

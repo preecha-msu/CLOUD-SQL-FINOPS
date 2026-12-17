@@ -1,37 +1,52 @@
-# Local database engines, large data/staging directories & temp artifacts
+# Local database data volumes, binlogs, and legacy scratch directories
 _local_engines/
-07_experiments_v2/gcp_cloud_payload/
-07_experiments_v2/gcp_terraform_v2/
+01_workloads/pilot_generated/
+07_experiments_v2/data_lake/
+07_experiments_v2/task3_outofcore_ablation_data/
+07_experiments_v2/tpch_sf10_verified_data/
+
+# Terraform provider binaries and state files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Raw synthetic generator source tables & binary DB files
+dirty_src.csv
+fact_tx.csv
+master_accounts.csv
+*.duckdb
+*.duckdb.wal
+*.ibd
+*.DBF
+*.jsonl
+
+# Python & OS temporaries
 __pycache__/
 *.pyc
-*.pyo
-*.bak
-*.tmp
+.venv/
+.DS_Store
+Thumbs.db
 
-# LaTeX build intermediates (keep final PDF, Overleaf ZIP, main.tex, references.bib, figures & tables)
-08_manuscript_ieee_tcc/*.aux
-08_manuscript_ieee_tcc/*.log
-08_manuscript_ieee_tcc/*.bbl
-08_manuscript_ieee_tcc/*.blg
-08_manuscript_ieee_tcc/*.out
-08_manuscript_ieee_tcc/*.fdb_latexmk
-08_manuscript_ieee_tcc/*.fls
-08_manuscript_ieee_tcc/main.pdf
-
-# LaTeX build artifacts & temporary logs
+# LaTeX build temporaries
 *.aux
-*.blg
+*.log
 *.out
-*.fls
+*.toc
+*.blg
+*.synctex.gz
 *.fdb_latexmk
-texput.log
-main.log
-Gemini_Generated_Image*
-07_experiments_v2/tpch_sf10_verified_data/
-07_experiments_v2/task3_outofcore_ablation_data/
+*.fls
+
+# Local compiler binaries and local archive folder
+_local_archive/
+*.exe
+*.dll
+
+# Private grant proposals, unrelated archives, and temporary scratch folders
+07_grant_proposal/
 07_experiments_v2/tpch_parity_gate_tmp/
-07_experiments_v2/data_lake/canonical_fact_1m.csv
-07_experiments_v2/raw_logs/gcp_dual_arch/*/fact_tx.csv
-07_experiments_v2/raw_logs/gcp_dual_arch/*/dirty_src.csv
-01_workloads/pilot_generated/
-*.tar.gz
+07_experiments_v2/figures_pdf/fig1_plsql_finops_v2_workflow.png
+CAPQ-Pareto-Overleaf-IEEE-TCC.zip
+Gemini_Generated_Image_*.jpeg
+*.jpeg

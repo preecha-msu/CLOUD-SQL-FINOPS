@@ -1,44 +1,44 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: $5\text{M}$-Row WAL/Redo Sizing ($128\text{ MiB}$ vs.\ $2\text{ GiB}$) and Chunked-DML ($50\text{K rows/tx}$) Ablation on \texttt{M4}. Part~B: True Out-of-Core $20\text{M}$-Row Hard-Cgroup Memory Scaling ($4/8/16\text{ GiB}$, $65\%$ Buffer Rule). Part~C: Live GCE \texttt{n2d-standard-8} 3-Tier Cloud Block-Storage Virtualization (\texttt{pd-balanced}, \texttt{pd-ssd}, \texttt{Local NVMe}, $20\text{M}$ Rows, $270$ Runs).}
+\caption{Part~A: Fair Full-DDL \texttt{M4} Parity ($2\text{M}$ Rows: $50\text{K/tx}$ Chunked DML on Indexed Table vs.\ CTAS + \texttt{PK} + Secondary Index + \texttt{ANALYZE} + Atomic Swap Across True Stock vs.\ Tuned $4\text{ GiB}$ WAL/Redo and $1\%/5\%/20\%$ Dirty Rates). Part~B: True Out-of-Core $20\text{M}$-Row Hard-Cgroup Memory Scaling ($4/8/16\text{ GiB}$, $65\%$ Buffer Rule). Part~C: Live GCE \texttt{n2d-standard-8} 3-Tier Cloud Block-Storage Virtualization ($20\text{M}$ Rows, $270$ Runs).}
 \label{tab:memsens}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+\multicolumn{5}{c}{\textbf{Part A: Fair Full-DDL Parity ($2\text{M}$ Rows: Indexed $50\text{K/tx}$ Chunked DML vs.\ CTAS + \texttt{PK} + Index + \texttt{ANALYZE} + Swap)}} \\
+\midrule
+\textbf{Engine} & \textbf{WAL / Redo \& Dirty-Row Regime} & \textbf{Indexed $50\text{K/tx}$ Chunked DML} & \textbf{CTAS + Full DDL + Swap} & \textbf{Full-DDL Speedup Ratio} \\
+\midrule
+PG 17.12 & Stock 1 GB WAL (5\% dirty) & 13.77s (1,006M) & \textbf{2.96s} (378M) & \textbf{4.65$\times$} (2.66$\times$ less log) \\
+PG 17.12 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 14.06 / 13.56 / 12.28s & 3.32 / 3.21 / 2.78s & 4.23$\times$ / 4.22$\times$ / \textbf{4.42$\times$} \\
+MySQL 8.4.9 & Stock 100 MB Redo (5\% dirty) & 11.86s (555M) & \textbf{14.49s} (388M) & \textbf{0.82$\times$} (1.43$\times$ less log) \\
+MySQL 8.4.9 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 10.55 / 11.23 / 11.52s & 11.38 / 11.07 / 10.53s & 0.93$\times$ / 1.01$\times$ / \textbf{1.09$\times$} \\
+MariaDB 12.3.4 & Stock 96 MB Redo (5\% dirty) & 17.98s (1,738M) & \textbf{9.16s} (329M) & \textbf{1.96$\times$} (5.28$\times$ less log) \\
+MariaDB 12.3.4 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 8.41 / 10.53 / 9.14s & 7.50 / 8.54 / 6.20s & 1.12$\times$ / 1.23$\times$ / \textbf{1.47$\times$} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrr}
 \toprule
-\multicolumn{7}{c}{\textbf{Part A: $5\text{M}$-Row Relational WAL/Redo Capacity ($128\text{M}\rightarrow 2\text{G}$) \& Chunked-DML ($50\text{K/tx}$) vs.\ Single-Pass CTAS Ablation}} \\
+\multicolumn{7}{c}{\textbf{Part B: Out-of-Core $20\text{M}$-Row Hard-Cgroup Scaling ($4/8/16\text{ GiB}$ Cap, $65\%$ Buffer; Latency [Physical Block Read MiB])}} \\
 \midrule
-\textbf{Engine} & \textbf{WAL / Redo Config} & \textbf{2-Pass Monolithic (\texttt{M4\_BASE})} & \textbf{DBA Chunked ($50\text{K/tx}$)} & \textbf{1-Pass CTAS (\texttt{M4\_OPT})} & \textbf{WAL/Redo (\texttt{BASE}$\rightarrow$\texttt{OPT})} & \textbf{CTAS Speedup vs.\ Chunked} \\
+\textbf{Cgroup Cap (65\% Buf.)} & \textbf{Workload ($20\text{M}$)} & \textbf{PG 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
-PG 17.12 & Default ($128\text{ MiB}$) & 21.92s & 18.68s & \textbf{7.58s} & 2,790$\rightarrow$872 MiB & \textbf{2.46$\times$} \\
-PG 17.12 & Tuned ($2{,}048\text{ MiB}$) & 18.94s & 18.98s & \textbf{6.07s} & 2,625$\rightarrow$872 MiB & \textbf{3.12$\times$} \\
-MySQL 8.4 & Default ($128\text{ MiB}$) & 43.33s & 42.19s & \textbf{19.60s} & 1,512$\rightarrow$933 MiB & \textbf{2.15$\times$} \\
-MySQL 8.4 & Tuned ($2{,}048\text{ MiB}$) & 37.64s & 39.65s & \textbf{16.62s} & 1,512$\rightarrow$933 MiB & \textbf{2.39$\times$} \\
-MariaDB 12.3 & Default ($128\text{ MiB}$) & 41.01s & 32.22s & \textbf{17.37s} & 5,926$\rightarrow$776 MiB & \textbf{1.86$\times$} \\
-MariaDB 12.3 & Tuned ($2{,}048\text{ MiB}$) & 26.53s & 23.28s & \textbf{15.25s} & 5,927$\rightarrow$776 MiB & \textbf{1.53$\times$} \\
-\midrule
-\multicolumn{7}{c}{\textbf{Part B: True Out-of-Core $20\text{M}$-Row Hard-Cgroup Memory Scaling ($4/8/16\text{ GiB}$ Cap, $65\%$ Buffer Rule; Latency [Block Read MiB])}} \\
-\midrule
-\textbf{Cgroup Cap (65\% Buf.)} & \textbf{Workload ($20\text{M}$)} & \textbf{PG 17.12} & \textbf{MySQL 8.4} & \textbf{MariaDB 12.3} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
-\midrule
-4 GiB (2662 MiB) & \texttt{M4\_OPT} (CTAS) & 40.60s [6,012M] & 86.92s [5,983M] & 109.29s [27,930M] & 5.82s [838M] & 11.09s [82M] \\
-4 GiB (2662 MiB) & \texttt{M2\_OPT} (Scan) & 4.16s [2,512M] & 10.55s [2,243M] & 9.13s [2,275M] & 0.35s [237M] & 0.64s [83M] \\
-8 GiB (5325 MiB) & \texttt{M4\_OPT} (CTAS) & 37.59s [2,753M] & 76.62s [2,445M] & 90.82s [2,001M] & 5.59s [722M] & 11.58s [82M] \\
-8 GiB (5325 MiB) & \texttt{M2\_OPT} (Scan) & 4.03s [2,514M] & 11.05s [2,259M] & 6.91s [9M] & 0.36s [237M] & 0.58s [83M] \\
-16 GiB (10650 MiB) & \texttt{M4\_OPT} (CTAS) & 34.72s [2,544M] & 81.92s [25M] & 88.01s [13M] & 5.54s [712M] & 11.55s [82M] \\
-16 GiB (10650 MiB) & \texttt{M2\_OPT} (Scan) & 4.03s [147M] & 7.59s [19M] & 6.96s [10M] & 0.36s [240M] & 0.79s [83M] \\
+4 GiB (2662 MiB) & \texttt{M4\_OPT} / \texttt{M2\_OPT} & 40.60s [6,012M] / 4.16s & 86.92s [5,983M] / 10.55s & 109.29s [27,930M] / 9.13s & 5.82s [838M] / 0.35s & 11.09s [82M] / 0.64s \\
+8 GiB (5325 MiB) & \texttt{M4\_OPT} / \texttt{M2\_OPT} & 37.59s [2,753M] / 4.03s & 76.62s [2,445M] / 11.05s & 90.82s [2,001M] / 6.91s & 5.59s [722M] / 0.36s & 11.58s [82M] / 0.58s \\
+16 GiB (10650 MiB) & \texttt{M4\_OPT} / \texttt{M2\_OPT} & 34.72s [2,544M] / 4.03s & 81.92s [25M] / 7.59s & 88.01s [13M] / 6.96s & 5.54s [712M] / 0.36s & 11.55s [82M] / 0.79s \\
 \midrule
 \multicolumn{7}{c}{\textbf{Part C: Live GCE \texttt{n2d-standard-8} 3-Tier Cloud Block-Storage Virtualization ($20\text{M}$ Rows, Quiesced $N=3$/Cell + Direct-I/O Kernel Probes)}} \\
 \midrule
-\textbf{Cloud Storage Tier (Probe IOPS | R/W)} & \textbf{Workload ($20\text{M}$)} & \textbf{PG 17.12} & \textbf{MySQL 8.4} & \textbf{MariaDB 12.3} & \textbf{ClickHouse 24.8} & \textbf{DuckDB 2.0} \\
+\textbf{Cloud Storage Tier (Sync 16K IOPS)} & \textbf{Workload ($20\text{M}$)} & \textbf{PG 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
-\texttt{pd-balanced} (721 IOPS | 285/234 MiB/s) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 124.2$\rightarrow$\textbf{64.9s} & 299.2$\rightarrow$\textbf{110.5s} & 264.9$\rightarrow$\textbf{81.6s} & 13.0$\rightarrow$\textbf{10.1s} & 23.2$\rightarrow$\textbf{13.0s} \\
-\texttt{pd-balanced} (721 IOPS | 285/234 MiB/s) & \texttt{M7} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 20.0$\rightarrow$20.1s & 70.7$\rightarrow$450.6s & 49.7$\rightarrow$495.9s & 8.6$\rightarrow$11.3s & 7.9$\rightarrow$5.3s \\
-\texttt{pd-ssd} (773 IOPS | 488/360 MiB/s) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 115.7$\rightarrow$\textbf{62.3s} & 281.5$\rightarrow$\textbf{104.8s} & 235.0$\rightarrow$\textbf{78.4s} & 12.8$\rightarrow$\textbf{9.5s} & 21.3$\rightarrow$\textbf{12.1s} \\
-\texttt{pd-ssd} (773 IOPS | 488/360 MiB/s) & \texttt{M7} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 19.7$\rightarrow$19.1s & 68.4$\rightarrow$437.7s & 48.0$\rightarrow$486.9s & 8.4$\rightarrow$10.8s & 6.4$\rightarrow$4.9s \\
-\texttt{Local NVMe} (3628 IOPS | 705/306 MiB/s) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 122.4$\rightarrow$\textbf{60.9s} & 269.7$\rightarrow$\textbf{101.3s} & 232.4$\rightarrow$\textbf{70.9s} & 12.0$\rightarrow$\textbf{9.2s} & 20.1$\rightarrow$\textbf{12.6s} \\
-\texttt{Local NVMe} (3628 IOPS | 705/306 MiB/s) & \texttt{M7} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 19.7$\rightarrow$19.4s & 67.7$\rightarrow$408.7s & 45.4$\rightarrow$476.1s & 7.9$\rightarrow$10.2s & 6.7$\rightarrow$4.8s \\
+\texttt{pd-balanced} (720.6 IOPS, \$0.110/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 124.2$\rightarrow$\textbf{64.9s} & 299.2$\rightarrow$\textbf{110.5s} & 264.9$\rightarrow$\textbf{81.6s} & 13.0$\rightarrow$\textbf{10.1s} & 23.2$\rightarrow$\textbf{13.0s} \\
+\texttt{pd-ssd} (772.5 IOPS, \$0.187/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 115.7$\rightarrow$\textbf{62.3s} & 281.5$\rightarrow$\textbf{104.8s} & 235.0$\rightarrow$\textbf{78.4s} & 12.8$\rightarrow$\textbf{9.5s} & 21.3$\rightarrow$\textbf{12.1s} \\
+\texttt{Local NVMe} (3,628.0 IOPS, \$0.088/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 122.4$\rightarrow$\textbf{60.9s} & 269.7$\rightarrow$\textbf{101.3s} & 232.4$\rightarrow$\textbf{70.9s} & 12.0$\rightarrow$\textbf{9.2s} & 20.1$\rightarrow$\textbf{12.6s} \\
 \bottomrule
 \end{tabular}%
 }
