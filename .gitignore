@@ -57,4 +57,6 @@ Gemini_Generated_Image_*.jpeg
 IEEE_TCC_JOURNAL_SUBMISSION/
 
 07_experiments_v2/_archived_rev2_staging/
-
+07_experiments_v2/local_warm_lake/
+07_experiments_v2/raw_logs/_archived_partial_runs/
+07_experiments_v2/scripts/_*.py

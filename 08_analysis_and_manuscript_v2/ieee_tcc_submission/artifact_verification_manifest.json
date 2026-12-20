@@ -49,16 +49,16 @@
   ],
   "manuscript_pdf": {
     "file": "CLOUD-SQL-FINOPS_Manuscript.pdf",
-    "pages": 13,
-    "bytes": 850196,
-    "sha256": "9f1bd0fc084a85a427fdbadc9109650c8389dac1dac165bbef6f0f62a2ba7023",
+    "pages": 12,
+    "bytes": 849070,
+    "sha256": "40f65c3e85ac6f1c7f919e5f8a66780d91f32aef3efa478ec101c7cfc45b41bb",
     "overfull_boxes": 0,
     "undefined_or_multiply_defined": 0,
     "visible_legacy_term_hits": 0
   },
   "latex_source_zip": {
     "file": "IEEE_TCC_LaTeX_Source_Package.zip",
-    "bytes": 981862,
-    "sha256": "22cc636326712bcd1fa69b551fef9534f01db204b037b7e1909fe351f8373105"
+    "bytes": 979424,
+    "sha256": "ce9a127e3ec0ccc77b1e2bfc0d63d7cff39874d3a4532bdb3bb189b58d5d1ad4"
   }
 }

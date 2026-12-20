@@ -1,0 +1,46 @@
+================================================================================
+IEEE TRANSACTIONS ON CLOUD COMPUTING (SCHOLARONE MANUSCRIPTS) SUBMISSION SHEET
+================================================================================
+
+[1. MANUSCRIPT TITLE]
+CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost-Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to 10^8 Rows
+
+[2. AUTHORS & AFFILIATIONS (IN ORDER)]
+Author 1 (First Author):
+  - Prefix / Title : Asst. Prof. (or Dr.)
+  - First Name     : Siriporn
+  - Last Name      : Noiumkar
+  - E-mail         : siriporn.p@msu.ac.th
+  - ORCID          : 0009-0006-8444-7177
+  - Department     : Department of New Media, Faculty of Informatics
+  - Institution    : Mahasarakham University
+  - City / Postcode: Kham Riang, Kantharawichai, Maha Sarakham 44150
+  - Country        : Thailand
+
+Author 2 (Corresponding Author):
+  - First Name     : Preecha
+  - Last Name      : Noiumkar
+  - E-mail         : preecha.n@msu.ac.th
+  - Corresponding  : YES
+  - Department     : Department of Information Technology, Faculty of Informatics
+  - Institution    : Mahasarakham University
+  - City / Postcode: Kham Riang, Kantharawichai, Maha Sarakham 44150
+  - Country        : Thailand
+
+[3. PLAIN-TEXT ABSTRACT (Ready to paste into ScholarOne Abstract box — LaTeX macros stripped)]
+Migrating enterprise relational and analytical data pipelines (10^5 to 10^8 rows) onto public Infrastructure-as-a-Service (IaaS) clouds requires calibrating how procedural-to-set SQL refactorings interact with virtualized block-storage IOPS, multi-family virtual machine (VM) pricing, availability-zone variance, and quantized cloud billing floors. Although open-source database engines eliminate per-core software licensing fees, local workstation benchmarks often mispredict cloud operational expenditure (FinOps) because container cold starts, hypervisor I/O translation, per-volume 10 GiB persistent-disk minimums, and 60 s VM billing floors distort small-scale extrapolations. Following Design Science Research and Nickerson et al.'s iterative taxonomy methodology, we present CLOUD-SQL-FINOPS, a two-dimensional empirical framework evaluating 5 digest-pinned open-source engines—PostgreSQL 17.12, MySQL 8.4.9, MariaDB 12.3.4, ClickHouse 24.8.14.39, and DuckDB 2.0.0—across seven refactoring modules (M1-M7), continuous four-stage end-to-end pipelines up to 10^8 rows, checksum-verified TPC-H-derived (SF=1 and SF=10, 60M rows), ClickBench-derived 10M-row web analytics, and multi-client concurrency (C in {1, 4, 8}) across a local workstation and four Google Compute Engine (GCE) VM configurations (e2-standard-8, n2-standard-8, and n2d-standard-8 across two availability zones and three storage tiers: pd-balanced, pd-ssd, Local NVMe). Across 11,172 SHA-256-verified executions reconciled against server-side GCE Cloud Audit Logs, within-scale rank correlation between local and cloud testbeds rises from rho_s = 0.6265-0.6505 at 500K rows (median speedup calibration error E_cal = 14.9%-23.6%) to rho_s = 0.9705-0.9737 at 10M rows (E_cal = 5.9%-7.6%). Fair full-DDL ablations (including primary/secondary index rebuilds and ANALYZE against 50K/tx chunked DML under stock and 4 GiB logs) reveal that CTAS accelerates PostgreSQL 17.12 by 4.22x-4.65x across 1%-20% dirty rates, whereas MySQL 8.4.9 clustered B+Tree rebuilds cross over only above 5% dirty rows. Across two-zone 10^8-row continuous end-to-end runs, DuckDB (60.13 s) and ClickHouse (262.66 s) substantially reduce cloud compute duration relative to PostgreSQL (427.67 s), MySQL (1,787.48 s), and MariaDB (10,275.33 s), while quantized FinOps modeling shows that standalone 10 GiB disk floors mask single-table compression until M >= 20 tables share an elastic warehouse pool (4.06x-5.61x compression on 60M-row TPC-H-derived lineitem).
+
+[4. KEYWORDS]
+Cloud FinOps, cloud database benchmarking, local-to-cloud cost calibration, IaaS performance variability, block-storage virtualization, write amplification, vectorized columnar vs. row-store execution
+
+[5. FUNDING & OPEN ARTIFACT STATEMENT]
+Funding Agency : Mahasarakham University
+Repository URL : https://github.com/preecha-msu/CLOUD-SQL-FINOPS
+Artifact Note  : Publicly archived under the MIT License containing all @sha256-pinned container manifests, 36 verified raw telemetry CSV files (5,384 executions), server-side GCE Cloud Audit billing logs, and a single-command reproduction entry point (python reproduce_all.py --verify-only).
+
+[6. FILES INCLUDED IN THIS SUBMISSION FOLDER]
+1. CLOUD-SQL-FINOPS_Manuscript.pdf      -> Compiled main manuscript PDF (with both authors & biographies)
+2. IEEE_TCC_LaTeX_Source_Package.zip    -> Complete LaTeX source archive (preserving tables/ & figures/ folders)
+3. latex_source/                        -> Unpacked clean LaTeX source files (main.tex, .bib, .bbl, tables/, figures/)
+4. Cover_Letter_IEEE_TCC.txt            -> Editorial cover letter signed by both authors
+5. artifact_verification_manifest.json  -> SHA-256 dataset & artifact verification manifest

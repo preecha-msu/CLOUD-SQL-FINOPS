@@ -27,13 +27,19 @@
 \renewcommand{\topfraction}{0.96}
 \renewcommand{\dblfloatpagefraction}{0.88}
 \renewcommand{\textfraction}{0.03}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
 \setlength{\intextsep}{5pt plus 2pt minus 2pt}
 
 \markboth{CLOUD-SQL-FINOPS: MULTI-VM CLOUD COST CALIBRATION AND FIVE-ENGINE EMPIRICAL BENCHMARK}%
 {Noiumkar and Noiumkar: CLOUD-SQL-FINOPS Multi-VM Cloud Cost Calibration and Five-Engine Empirical Benchmark}
 
+% [REV2-LAYOUT-START]
+\setlength{\dbltextfloatsep}{3.5pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{2.5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1.5pt}
+\setlength{\belowcaptionskip}{1pt}
+\renewcommand{\baselinestretch}{0.974}
+% [REV2-LAYOUT-END]
 \begin{document}
 
 \title{CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost--Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to $10^8$ Rows}
@@ -72,7 +78,7 @@ Following Design Science Research \cite{hevner2004design} and Nickerson et al.'s
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig1_unified_5engine_dualcloud_workflow.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig1_unified_5engine_dualcloud_workflow.pdf}
 \caption{End-to-end \textbf{CLOUD-SQL-FINOPS} calibration workflow across four phases (\FinOpsGrandTotalRuns{} SHA-256-verified executions across five digest-pinned open-source engines up to $10^8$ rows on a local workstation and four Google Compute Engine VM configurations).}
 \label{fig:workflow}
 \end{figure*}
@@ -147,7 +153,7 @@ where $t_{\mathrm{wait,loc}} = \max(0,\,t_{\mathrm{loc}} - (c_{\mathrm{usr}}+c_{
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig2_core500k_3envs_speedup_ci.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig2_core500k_3envs_speedup_ci.pdf}
 \caption{Core $500\text{K}$-row geometric-mean speedup ratios (\texttt{BASE}/\texttt{OPT}, log scale with $95\%$ paired bootstrap CI error bars; $N=10$ randomized blocks/cell, $2{,}160$ runs) across Local Workstation, GCE Intel N2, and GCE AMD N2D.}
 \label{fig:core_speedup}
 \end{figure*}
@@ -163,7 +169,7 @@ Table~\ref{tab:core500k} and Fig.~\ref{fig:core_speedup} report algebraically ex
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig3_multiscale_onprem_and_cloud_100m.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig3_multiscale_onprem_and_cloud_100m.pdf}
 \caption{(a)~Multi-scale quiesced \texttt{M4\_OPT} scaling from $10^6$ to $10^8$ rows on Local Workstation (solid) vs.\ GCE \texttt{n2d-standard-8} (dashed), and (b)~live GCE $10^8$-row continuous 4-stage E2E pipeline across two availability zones (\texttt{zone-b} \& \texttt{zone-c}, with min--max range bars) vs.\ isolated 7-module sum.}
 \label{fig:multiscale}
 \end{figure*}
@@ -180,7 +186,7 @@ Tables~\ref{tab:multiscale} and~\ref{tab:finops100m}A and Fig.~\ref{fig:multisca
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig4_rootcause_memsens_and_m7_100m.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig4_rootcause_memsens_and_m7_100m.pdf}
 \caption{Systems and storage diagnostics: (a)~fair full-DDL \texttt{M4} speedup crossover across $1\%/5\%/20\%$ dirty rates ($4\text{ GiB}$ WAL/redo), (b)~out-of-core $20\text{M}$-row hard-cgroup scaling ($4/8/16\text{ GiB}$), and (c)~live GCE \texttt{n2d-standard-8} 3-tier block-storage virtualization.}
 \label{fig:100m_deep}
 \end{figure*}
@@ -192,7 +198,7 @@ Table~\ref{tab:memsens}B--C and Fig.~\ref{fig:100m_deep}b--c evaluate memory and
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig5_disjoint_finops_pareto_sensitivity.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig5_disjoint_finops_pareto_sensitivity.pdf}
 \caption{Quantized GCE $10^8$-row Cloud FinOps and real-data codec economics: (a)~continuous $100\text{M}$ E2E latency vs.\ 30-day TCO comparing shared warehouse pools against standalone $10\text{ GiB}$ PD floors ($+$), and (b)~physical footprint on $60\text{M}$-row $\text{TPC-H-derived SF}=10$ \texttt{lineitem}.}
 \label{fig:pareto}
 \end{figure*}
@@ -211,7 +217,7 @@ Applying Eqs.~\eqref{eq:qbill}--\eqref{eq:payback} to live GCE $10^8$-row teleme
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig6_tpch_sf1_sf10_and_concurrency.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig6_tpch_sf1_sf10_and_concurrency.pdf}
 \caption{Generalization and cloud harness calibration: (a)~verified TPC-H-derived $\text{SF}=10$ ($60\text{M}$ rows, warm), (b)~ClickBench-derived $10\text{M}$-row latency across seven GCE VMs (\texttt{2$\times$E2}, \texttt{2$\times$N2}, \texttt{3$\times$N2D}), and (c)~cloud DuckDB shared in-process cursor pool vs.\ container-spawn throughput.}
 \label{fig:tpch_conc}
 \end{figure*}
@@ -227,7 +233,7 @@ Tables~\ref{tab:tpch}--\ref{tab:concurrency} and Figs.~\ref{fig:tpch_conc}--\ref
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig7_cross_arch_spearman_236cells.pdf}
+\includegraphics[width=0.79\textwidth]{figures/fig7_cross_arch_spearman_236cells.pdf}
 \caption{Out-of-sample local-to-cloud resource-vector calibration (\FinOpsRvMatchedWarmCells{} warm-daemon cells) and DuckDB harness ablation: (a)~$50\text{M}$-row GCE \texttt{N2D} measured latency vs.\ uncalibrated local ($\times$) and physics-guided LOSO predictions ($\circ$, $n=47$), (b)~scale-stratified MAPE collapse comparing raw uncalibrated, naive scalar-LOSO, physics RV-LOSO, and unseen-engine RV-LOEO across $500\text{K}$--$50\text{M}$ rows, and (c)~DuckDB 3-mode harness ablation ($N=117$: native Python API vs.\ persistent RPC daemon vs.\ cold CLI).}
 \label{fig:spearman}
 \end{figure*}
