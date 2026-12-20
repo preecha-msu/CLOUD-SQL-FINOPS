@@ -1,0 +1,6 @@
+spawn_idx,vm_tag,zone,machine_type,cpu_model,vcpus,cpu_mhz,l3_cache,cpu1_sha256_kops_s,create_to_ssh_s,total_lifecycle_s,utc
+1,E2_CPU_P1,asia-southeast1-b,e2-standard-8,AMD EPYC 7B12,8,2249.998,512 KB,1486.47,53.22,114.03,2026-12-19T05:38:44Z
+2,E2_CPU_P2,asia-southeast1-c,e2-standard-8,AMD EPYC 7B12,8,2249.998,512 KB,1465.45,52.37,125.13,2026-12-19T05:40:49Z
+3,E2_CPU_P3,asia-southeast1-b,e2-standard-8,AMD EPYC 7B12,8,2249.998,512 KB,1348.83,45.79,104.24,2026-12-19T05:42:33Z
+4,E2_CPU_P4,asia-southeast1-c,e2-standard-8,AMD EPYC 7B12,8,2249.998,512 KB,1473.52,49.67,110.34,2026-12-19T05:44:24Z
+5,E2_CPU_P5,asia-southeast1-b,e2-standard-8,AMD EPYC 7B12,8,2249.998,512 KB,1098.71,48.94,108.4,2026-12-19T05:46:12Z

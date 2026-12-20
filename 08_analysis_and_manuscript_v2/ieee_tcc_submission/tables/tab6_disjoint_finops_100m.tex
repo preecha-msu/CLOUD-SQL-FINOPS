@@ -1,13 +1,13 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: Live GCE \texttt{n2d-standard-8} $10^8$-Row ($100\text{M}$) Continuous 4-Stage End-to-End Pipeline Across Two Availability Zones (\texttt{asia-southeast1-b} \& \texttt{-c}; $95\%$ Bootstrap CI $[\cdot]_{\mathrm{CI}}$ for $N=10$ Runs on DuckDB/ClickHouse/PG17; Exact Observed Span $[\text{min},\text{max}]_{\mathrm{rng}}$ for $N=4$ Runs on MySQL/MariaDB) and Quantized GCE FinOps ($10\text{ GiB}$ Standalone PD Floor vs.\ $M=20$-Table Shared Pool, $60\text{s}$ Billing Floor, Archival Horizon $H_{\mathrm{arch}}^{*}$ vs.\ Critical Batch Frequency $f_{\mathrm{crit}}^{*}$). Part~B: Real-Data Codec Economics on $60\text{M}$-Row $\text{TPC-H SF}=10$ \texttt{lineitem}.}
+\caption{Part~A: Live GCE \texttt{n2d-standard-8} $10^8$-Row ($100\text{M}$) Two-Zone Continuous 4-Stage End-to-End Pipeline ($95\%$ Bootstrap CI $[\cdot]_{\mathrm{CI}}$ for $N=10$; Exact Observed Span $[\text{min},\text{max}]_{\mathrm{rng}}$ for $N=4$) and Quantized FinOps Under Eq.~\eqref{eq:qbill}'s $10\text{ GiB}$ Shared-Pool Floor ($M=20$), Regional \texttt{GCS} Object Retention (\$0.020/GiB-mo), and Enterprise Annual Multi-Pipeline TCO ($K=50$ Daily Pipelines). Part~B: Real-Data Codec Economics on $60\text{M}$-Row TPC-H-Derived $\text{SF}=10$ \texttt{lineitem}.}
 \label{tab:finops100m}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{2.5pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
-\multicolumn{6}{c}{\textbf{Part A: Live GCE $10^8$-Row Continuous End-to-End Pipeline \& Quantized Cloud FinOps (\texttt{n2d-standard-8}, \$0.4899/h Active Tariff)}} \\
+\multicolumn{6}{c}{\textbf{Part A: Live GCE $10^8$-Row Continuous End-to-End Pipeline \& Quantized Cloud FinOps (\texttt{n2d-standard-8}, Unified \$0.4899/h Active Tariff)}} \\
 \midrule
 \textbf{Metric / FinOps Regime ($100\text{M}$ Rows)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
@@ -18,13 +18,14 @@ Isolated 7-Module Sum ($\sum\texttt{M1..M7\_OPT}$) & 751.35s & 4,935.30s & 9,049
 \midrule
 Measured \texttt{M7} Footprint (\texttt{BASE}$\rightarrow$\texttt{OPT} MiB) & 7,659.5$\rightarrow$7,659.5 (1.00$\times$) & 8,072.0$\rightarrow$3,024.0 (2.67$\times$) & 8,105.3$\rightarrow$3,072.1 (2.64$\times$) & 5,342.8$\rightarrow$382.6 (13.97$\times$) & 5,451.0$\rightarrow$1,469.5 (3.71$\times$) \\
 Standalone PD $P_{\mathrm{std}} = \max(10, \lceil 1.15 D/1024 \rceil)$ & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB ($\Delta P=0$) & 10$\rightarrow$10 GiB (Floor) & 10$\rightarrow$10 GiB (Floor) \\
-Shared Pool $P_{\mathrm{pool}}$ ($M=20$ Tables, $1\text{ GiB}$ Step) & 8.65$\rightarrow$8.65 GiB & 9.10$\rightarrow$3.40 GiB & 9.15$\rightarrow$3.50 GiB & 6.05$\rightarrow$0.45 GiB & 6.15$\rightarrow$1.70 GiB \\
-Pool Break-Even ($H_{\mathrm{arch}}^{*}$ Single $|$ $f_{\mathrm{crit}}^{*}$ Max Batch) & $+\infty$ $|$ $0.0$/mo ($\Delta P=0$) & 0.24 mo (7.2d) $|$ 4.23/mo & 0.29 mo (8.8d) $|$ 3.45/mo & $0.0$ mo $|$ $\infty$/mo (Immediate) & $0.0$ mo $|$ $\infty$/mo (Immediate) \\
-E2E Compute Cost / Run ($\tau_{\mathrm{bill}}=\max(60,t)$, OD) & \$0.0586 & \$0.2440 & \$1.5074 & \$0.0358 & \$0.0082* \\
-30-Day TCO ($H_{\mathrm{cal}}=1$: Standalone $|$ Pool, OD) & \$1.928 $|$ \$1.676 & \$2.113 $|$ \$0.879 & \$3.370 $|$ \$2.159 & \$1.906 $|$ \textbf{\$0.120}* & \textbf{\$1.878}* $|$ \$0.326 \\
-1-Year Shared-Pool TCO ($H_{\mathrm{cal}}=12, f_{\mathrm{batch}}=1$/mo, OD) & \$20.11 & \$10.55 & \$25.91 & \textbf{\$1.44}* & \textbf{\$3.91} \\
+Shared Pool $P_{\mathrm{pool}} = \tfrac{1}{20}\max(10,\lceil\sum 1.15 D/1024\rceil)$ & 8.65$\rightarrow$8.65 GiB & 9.10$\rightarrow$3.40 GiB & 9.15$\rightarrow$3.50 GiB & 6.05$\rightarrow$\textbf{0.50 GiB}$^{\dagger}$ & 6.15$\rightarrow$1.70 GiB \\
+Pool Break-Even ($H_{\mathrm{arch}}^{*}$ Single $|$ $f_{\mathrm{crit}}^{*}$ Max Batch) & $+\infty$ $|$ $0.0$/mo ($\Delta P=0$) & 0.22 mo (6.8d) $|$ 4.46/mo & 0.27 mo (8.4d) $|$ 3.64/mo & $0.0$ mo $|$ $\infty$/mo (Immediate) & $0.0$ mo $|$ $\infty$/mo (Immediate) \\
+E2E Compute Cost / Run ($\tau_{\mathrm{bill}}=\max(60,t)$, OD) & \$0.0586 & \$0.2440 & \$1.5073 & \$0.0358 & \textbf{\$0.0082}* \\
+30-Day TCO ($H_{\mathrm{cal}}=1$: Standalone $|$ $M{=}20$ Pool) & \$1.928 $|$ \$1.676 & \$2.113 $|$ \$0.879 & \$3.369 $|$ \$2.159 & \$1.906 $|$ \textbf{\$0.129}$^{\dagger}$ & \textbf{\$1.878}* $|$ \$0.326 \\
+1-Yr TCO ($f_{\mathrm{batch}}{=}1$/mo: \texttt{pd-ssd} Pool $|$ \texttt{GCS} Object) & \$20.11 $|$ \$2.50 & \$10.55 $|$ \$3.64 & \$25.91 $|$ \$18.81 & \textbf{\$1.55} $|$ \$0.52 & \$3.91 $|$ \textbf{\$0.44} \\
+Enterprise Annual TCO ($K{=}50$ Daily: \texttt{pd-ssd} $|$ \texttt{GCS}) & \$2,037 $|$ \$1,159 & \$4,834 $|$ \$4,488 & \$27,897 $|$ \$27,544 & \$702 $|$ \$657 & \textbf{\$336} $|$ \textbf{\$167} \\
 \midrule
-\multicolumn{6}{c}{\textbf{Part B: Real-Data Multi-Column Codec Ablation on $59{,}986{,}052$-Row $\text{TPC-H SF}=10$ \texttt{lineitem} (16 Columns, High Entropy)}} \\
+\multicolumn{6}{c}{\textbf{Part B: Real-Data Multi-Column Codec Ablation on $59{,}986{,}052$-Row TPC-H-Derived $\text{SF}=10$ \texttt{lineitem} (16 Columns; $^{\dagger}$Pool $9\rightarrow 10\text{ GiB}$ PD Floor)}} \\
 \midrule
 \textbf{Codec / Format Tier} & \textbf{PG17 / MySQL / MariaDB Raw} & \textbf{ClickHouse \texttt{NONE}$\rightarrow$\texttt{LZ4}} & \textbf{ClickHouse \texttt{ZSTD(1/3/9)}} & \textbf{DuckDB Native (\texttt{RAW}$\rightarrow$\texttt{ZSTD})} & \textbf{DuckDB Parquet (\texttt{SNAP/Z3/Z9})} \\
 \midrule

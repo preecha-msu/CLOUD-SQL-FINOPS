@@ -1,27 +1,27 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: 5-Engine Multi-Client Concurrency ($500\text{K}$ Rows, $C \in \{1,4,8\}$, $450$ Runs: \texttt{LOC/N2/N2D} QPS [$p_{95}$ ms]). Part~B: Cloud DuckDB Harness Calibration ($10\text{M}$ Rows Across 4 GCE VMs: Shared In-Process Cursor Pool vs.\ Cold Container Startup Overhead).}
+\caption{Part~A: Apples-to-Apples $10\text{M}$-Row Five-Engine Persistent-Daemon / In-Process Concurrency ($C \in \{1,4,8\}$, $270$ New Same-Scale Runs: \texttt{LOC / Intel-N2 / AMD-N2D} QPS [\texttt{N2D} $p_{95}$]). Part~B: Multi-VM DuckDB Cursor-Pool Scaling ($10\text{M}$ Rows Across 4 GCE VMs), $500\text{K}$ Serving Baseline ($450$ Runs), and Cold-Container vs.\ Warm Separation.}
 \label{tab:concurrency}
 \scriptsize
-\setlength{\tabcolsep}{2.9pt}
+\setlength{\tabcolsep}{2.7pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l|rrrrr}
 \toprule
-\multicolumn{6}{c}{\textbf{Part A: Five-Engine Multi-Client Throughput (\texttt{LOC / Intel-N2 / AMD-N2D} QPS) and Tail Latency ($p_{95}$ \texttt{LOC/N2D} ms)}} \\
+\multicolumn{6}{c}{\textbf{Part A: Same-Scale $10\text{M}$-Row Five-Engine Persistent-Daemon Concurrency (\texttt{LOC / Intel-N2 / AMD-N2D} QPS [\texttt{N2D} $p_{95}$ Latency])}} \\
 \midrule
-\textbf{Workload Mode ($C$)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0 (Proc-Spawn$^*$)} \\
+\textbf{Workload Mode ($10\text{M}$ Scale, $C$)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0 (In-Proc Pool)} \\
 \midrule
-\texttt{CONC\_ANALYTIC} ($C=1$) & 14.7/4.4/1.9 (136/1042ms) & 3.2/1.5/1.8 (619/1122ms) & 3.5/4.6/4.7 (566/423ms) & 76.6/57.4/58.5 (26/34ms) & 98.5/11.2/3.3 (16/547ms) \\
-\texttt{CONC\_ANALYTIC} ($C=4$) & 43.1/15.5/9.4 (184/853ms) & 8.0/3.8/4.9 (1001/1630ms) & 8.9/16.5/15.8 (901/505ms) & 176.9/130.9/137.2 (44/56ms) & 294.2/43.1/13.0 (23/556ms) \\
-\texttt{CONC\_ANALYTIC} ($C=8$) & 56.4/23.2/13.2 (282/1211ms) & 10.4/5.4/7.0 (1539/2276ms) & 11.8/18.8/19.8 (1350/807ms) & 210.8/191.9/146.4 (74/107ms) & 395.4/79.0/25.5 (34/567ms) \\
-\texttt{CONC\_MIXED\_RW} ($C=8$) & 105.4/40.3/14.3 (150/1112ms) & 48.1/30.1/32.5 (330/489ms) & 13.5/37.1/36.4 (1180/437ms) & 200.3/152.0/161.3 (77/96ms) & 386.4/100.2/26.2 (37/565ms) \\
+\texttt{CONC\_ANALYTIC} ($10\text{M}, C=1$) & 1.0/0.8/\textbf{0.8} (2.6s) & 0.1/0.1/\textbf{0.1} (27.8s) & 0.4/0.3/\textbf{0.2} (9.0s) & 17.9/15.0/\textbf{12.5} (160ms) & 16.8/17.5/\textbf{16.9} (117ms) \\
+\texttt{CONC\_ANALYTIC} ($10\text{M}, C=4$) & 1.6/1.4/\textbf{1.4} (5.8s) & 0.3/0.2/\textbf{0.2} (35.2s) & 0.9/1.0/\textbf{0.8} (9.5s) & 28.2/23.3/\textbf{22.8} (350ms) & 18.0/27.9/\textbf{20.1} (393ms) \\
+\texttt{CONC\_ANALYTIC} ($10\text{M}, C=8$) & 2.2/1.7/\textbf{1.7} (9.6s) & 0.3/0.3/\textbf{0.3} (52.0s) & 1.1/1.1/\textbf{1.1} (15.0s) & 30.3/26.2/\textbf{27.2} (585ms) & 20.7/31.2/\textbf{24.1} (651ms) \\
+\texttt{CONC\_MIXED\_RW} ($10\text{M}, C=8$) & 7.1/5.2/\textbf{5.4} (3.0s) & 2.6/2.3/\textbf{2.3} (6.9s) & 2.8/2.5/\textbf{2.7} (6.0s) & 27.0/26.1/\textbf{27.6} (576ms) & 79.1/87.7/\textbf{77.6} (200ms) \\
 \midrule
-\multicolumn{6}{c}{\textbf{Part B: DuckDB 2.0.0 Cloud In-Process Cursor-Pool Calibration ($10\text{M}$ Rows on \texttt{pd-ssd}) \& Cold-Container vs.\ Warm Steady-State Separation}} \\
+\multicolumn{6}{c}{\textbf{Part B: Multi-VM DuckDB $10\text{M}$ Cursor-Pool Replication, $500\text{K}$ Baseline ($C=8$), \& Cold-Spawn vs.\ Warm Steady-State Breakdown}} \\
 \midrule
-\textbf{GCE VM / Calibration Mode} & \textbf{\texttt{e2-standard-8} (ZB)} & \textbf{\texttt{n2-standard-8} (ZB)} & \textbf{\texttt{n2d-standard-8} (ZB)} & \textbf{\texttt{n2d-standard-8} (ZC)} & \textbf{Local $5\text{M}$ In-Proc vs.\ Spawn} \\
+\textbf{GCE VM / Calibration Regime} & \textbf{\texttt{e2-standard-8} (ZB)} & \textbf{\texttt{n2-standard-8} (ZB)} & \textbf{\texttt{n2d-standard-8} (ZB)} & \textbf{\texttt{n2d-standard-8} (ZC)} & \textbf{$500\text{K}$ ($C{=}8$) \& Spawn Ablation} \\
 \midrule
-In-Process Pool ($C=1 / C=4 / C=8$) & 34.0 (25ms) / 37.2 (122ms) / \textbf{46.4 (177ms)} & 32.9 (30ms) / 33.9 (162ms) / \textbf{36.3 (224ms)} & 40.8 (24ms) / 37.9 (112ms) / \textbf{47.7 (172ms)} & 34.5 (24ms) / 40.2 (118ms) / \textbf{47.8 (171ms)} & 122.4 vs.\ 10.0 QPS ($C=8$, 12.3$\times$) \\
-Cold Container $\rightarrow$ 1st Cold $\rightarrow$ Warm ($10\text{M}$) & 4.64s $\rightarrow$ 0.19s $\rightarrow$ \textbf{0.024s} & 4.46s $\rightarrow$ 0.44s $\rightarrow$ \textbf{0.031s} & 4.45s $\rightarrow$ 0.21s $\rightarrow$ \textbf{0.024s} & 4.45s $\rightarrow$ 0.39s $\rightarrow$ \textbf{0.024s} & Cold container $\approx 186\times$ warm query \\
+DuckDB $10\text{M}$ Point-Rollup Pool ($C=1/4/8$) & 34.0 / 37.2 / \textbf{46.4 QPS} & 32.9 / 33.9 / \textbf{36.3 QPS} & 40.8 / 37.9 / \textbf{47.7 QPS} & 34.5 / 40.2 / \textbf{47.8 QPS} & CH $500\text{K}$: 146.4--191.9 QPS \\
+Cold Container $\rightarrow$ 1st Cold $\rightarrow$ Warm ($10\text{M}$) & 4.64s $\rightarrow$ 0.19s $\rightarrow$ \textbf{0.024s} & 4.46s $\rightarrow$ 0.44s $\rightarrow$ \textbf{0.031s} & 4.45s $\rightarrow$ 0.21s $\rightarrow$ \textbf{0.024s} & 4.45s $\rightarrow$ 0.39s $\rightarrow$ \textbf{0.024s} & $5\text{M}$ In-Proc vs.\ Spawn: 12.3$\times$ \\
 \bottomrule
 \end{tabular}%
 }

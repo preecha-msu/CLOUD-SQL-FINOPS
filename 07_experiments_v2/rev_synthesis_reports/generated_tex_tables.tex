@@ -1,0 +1,80 @@
+% Auto-generated from clickbench10m_by_vm_engine_query.csv (zero-hardcode)
+\begin{table*}[t]
+\centering
+\caption{CLOUD-SQL-FINOPS ClickBench-10M Query Execution Times (Median and 95\% Bootstrap CI in Seconds) Across GCE VM Families.}
+\label{tab:cloud_sql_finops_cb10m_vm_query}
+\begin{tabular}{llrlrrr}
+\hline
+VM Family & Engine & Query ID & $N$ & Median (s) & 95\% CI Lo (s) & 95\% CI Hi (s) \\
+\hline
+e2-standard-8 & DUCKDB & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.0226 & 0.0220 & 0.0257 \\
+e2-standard-8 & CLICKHOUSE & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.0550 & 0.0528 & 0.0610 \\
+e2-standard-8 & PG17 & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.5125 & 0.5082 & 0.5244 \\
+e2-standard-8 & MYSQL84 & CB\_Q1\_FILTER\_ROLLUP & 10 & 5.3184 & 5.2856 & 5.5042 \\
+e2-standard-8 & MARIADB123 & CB\_Q1\_FILTER\_ROLLUP & 10 & 6.0714 & 6.0599 & 6.0861 \\
+e2-standard-8 & DUCKDB & CB\_Q2\_URL\_TOPK & 10 & 0.0246 & 0.0238 & 0.0275 \\
+e2-standard-8 & CLICKHOUSE & CB\_Q2\_URL\_TOPK & 10 & 0.1101 & 0.0998 & 0.1221 \\
+e2-standard-8 & PG17 & CB\_Q2\_URL\_TOPK & 10 & 0.5850 & 0.5743 & 0.6054 \\
+e2-standard-8 & MYSQL84 & CB\_Q2\_URL\_TOPK & 10 & 5.2416 & 5.2156 & 5.3407 \\
+e2-standard-8 & MARIADB123 & CB\_Q2\_URL\_TOPK & 10 & 8.3996 & 8.3913 & 8.4258 \\
+e2-standard-8 & CLICKHOUSE & CB\_Q3\_USER\_FUNNEL & 10 & 0.1647 & 0.1552 & 0.1749 \\
+e2-standard-8 & DUCKDB & CB\_Q3\_USER\_FUNNEL & 10 & 0.1749 & 0.1701 & 0.1871 \\
+e2-standard-8 & PG17 & CB\_Q3\_USER\_FUNNEL & 10 & 6.4218 & 6.3474 & 6.7521 \\
+e2-standard-8 & MARIADB123 & CB\_Q3\_USER\_FUNNEL & 10 & 8.7645 & 8.6618 & 8.8344 \\
+e2-standard-8 & MYSQL84 & CB\_Q3\_USER\_FUNNEL & 10 & 42.0606 & 41.7741 & 42.4633 \\
+n2-standard-8 & DUCKDB & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.0212 & 0.0208 & 0.0233 \\
+n2-standard-8 & CLICKHOUSE & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.0517 & 0.0513 & 0.0532 \\
+n2-standard-8 & PG17 & CB\_Q1\_FILTER\_ROLLUP & 10 & 0.4914 & 0.4905 & 0.4918 \\
+n2-standard-8 & MYSQL84 & CB\_Q1\_FILTER\_ROLLUP & 10 & 5.1452 & 5.1375 & 5.2124 \\
+n2-standard-8 & MARIADB123 & CB\_Q1\_FILTER\_ROLLUP & 10 & 5.9707 & 5.9668 & 5.9730 \\
+n2-standard-8 & DUCKDB & CB\_Q2\_URL\_TOPK & 10 & 0.0197 & 0.0187 & 0.0200 \\
+n2-standard-8 & CLICKHOUSE & CB\_Q2\_URL\_TOPK & 10 & 0.0979 & 0.0964 & 0.1012 \\
+n2-standard-8 & PG17 & CB\_Q2\_URL\_TOPK & 10 & 0.5651 & 0.5634 & 0.5671 \\
+n2-standard-8 & MYSQL84 & CB\_Q2\_URL\_TOPK & 10 & 4.6514 & 4.6409 & 4.6544 \\
+n2-standard-8 & MARIADB123 & CB\_Q2\_URL\_TOPK & 10 & 7.3897 & 7.3836 & 7.3937 \\
+n2-standard-8 & CLICKHOUSE & CB\_Q3\_USER\_FUNNEL & 10 & 0.1487 & 0.1477 & 0.1513 \\
+n2-standard-8 & DUCKDB & CB\_Q3\_USER\_FUNNEL & 10 & 0.1595 & 0.1577 & 0.1606 \\
+n2-standard-8 & PG17 & CB\_Q3\_USER\_FUNNEL & 10 & 6.1691 & 6.1530 & 6.1898 \\
+n2-standard-8 & MARIADB123 & CB\_Q3\_USER\_FUNNEL & 10 & 6.6459 & 6.6360 & 6.6771 \\
+n2-standard-8 & MYSQL84 & CB\_Q3\_USER\_FUNNEL & 10 & 36.4741 & 36.3844 & 36.5460 \\
+n2d-standard-8 & DUCKDB & CB\_Q1\_FILTER\_ROLLUP & 20 & 0.0192 & 0.0186 & 0.0202 \\
+n2d-standard-8 & CLICKHOUSE & CB\_Q1\_FILTER\_ROLLUP & 20 & 0.0462 & 0.0456 & 0.0473 \\
+n2d-standard-8 & PG17 & CB\_Q1\_FILTER\_ROLLUP & 30 & 0.4775 & 0.4767 & 0.4790 \\
+n2d-standard-8 & MYSQL84 & CB\_Q1\_FILTER\_ROLLUP & 20 & 5.0493 & 5.0427 & 5.0602 \\
+n2d-standard-8 & MARIADB123 & CB\_Q1\_FILTER\_ROLLUP & 20 & 5.9184 & 5.8957 & 5.9377 \\
+n2d-standard-8 & DUCKDB & CB\_Q2\_URL\_TOPK & 20 & 0.0208 & 0.0206 & 0.0214 \\
+n2d-standard-8 & CLICKHOUSE & CB\_Q2\_URL\_TOPK & 20 & 0.0868 & 0.0848 & 0.0898 \\
+n2d-standard-8 & PG17 & CB\_Q2\_URL\_TOPK & 30 & 0.4988 & 0.4963 & 0.5014 \\
+n2d-standard-8 & MYSQL84 & CB\_Q2\_URL\_TOPK & 20 & 4.8394 & 4.7703 & 4.8658 \\
+n2d-standard-8 & MARIADB123 & CB\_Q2\_URL\_TOPK & 20 & 8.0497 & 8.0426 & 8.0587 \\
+n2d-standard-8 & CLICKHOUSE & CB\_Q3\_USER\_FUNNEL & 20 & 0.1336 & 0.1317 & 0.1358 \\
+n2d-standard-8 & DUCKDB & CB\_Q3\_USER\_FUNNEL & 20 & 0.1562 & 0.1486 & 0.1590 \\
+n2d-standard-8 & PG17 & CB\_Q3\_USER\_FUNNEL & 23 & 5.0456 & 4.8783 & 5.0881 \\
+n2d-standard-8 & MARIADB123 & CB\_Q3\_USER\_FUNNEL & 20 & 6.4567 & 6.0153 & 6.8801 \\
+n2d-standard-8 & MYSQL84 & CB\_Q3\_USER\_FUNNEL & 20 & 35.1154 & 32.3905 & 35.2561 \\
+\hline
+\end{tabular}
+\end{table*}
+
+% Auto-generated from warm_daemon_by_tier_mode_engine_spec.csv (zero-hardcode)
+\begin{table}[t]
+\centering
+\caption{CLOUD-SQL-FINOPS Persistent Warm-Daemon vs. Cold-Cache Median Latencies Across Synced Cloud Tiers.}
+\label{tab:cloud_sql_finops_warm_daemon}
+\begin{tabular}{llrrr}
+\hline
+Cache Mode & Engine & Cells & Total Runs & Median (s) \\
+\hline
+COLD\_CACHE\_WARM\_DAEMON & CLICKHOUSE & 15 & 30 & 0.1017 \\
+COLD\_CACHE\_WARM\_DAEMON & PG17 & 14 & 28 & 0.7493 \\
+COLD\_CACHE\_WARM\_DAEMON & DUCKDB & 4 & 8 & 0.9812 \\
+COLD\_CACHE\_WARM\_DAEMON & MARIADB123 & 14 & 28 & 1.4589 \\
+COLD\_CACHE\_WARM\_DAEMON & MYSQL84 & 14 & 28 & 1.5542 \\
+WARM\_INPROC & CLICKHOUSE & 15 & 90 & 0.0708 \\
+WARM\_INPROC & PG17 & 14 & 84 & 0.5475 \\
+WARM\_INPROC & DUCKDB & 4 & 24 & 0.8425 \\
+WARM\_INPROC & MARIADB123 & 14 & 84 & 1.1800 \\
+WARM\_INPROC & MYSQL84 & 14 & 84 & 1.4540 \\
+\hline
+\end{tabular}
+\end{table}

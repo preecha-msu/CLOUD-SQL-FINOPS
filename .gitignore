@@ -50,3 +50,11 @@ _local_archive/
 CAPQ-Pareto-Overleaf-IEEE-TCC.zip
 Gemini_Generated_Image_*.jpeg
 *.jpeg
+
+08_analysis_and_manuscript_v2/Cover_Letter_IEEE_TCC.txt
+
+# Dedicated local journal submission folder
+IEEE_TCC_JOURNAL_SUBMISSION/
+
+07_experiments_v2/_archived_rev2_staging/
+

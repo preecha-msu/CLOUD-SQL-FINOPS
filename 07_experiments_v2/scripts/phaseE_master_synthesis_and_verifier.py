@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Rectangle
 import numpy as np
 from scipy.stats import spearmanr
 
@@ -26,6 +26,7 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "serif",
+    "mathtext.fontset": "stix",
     "font.size": 8.5,
     "axes.titlesize": 9.1,
     "axes.labelsize": 8.4,
@@ -124,8 +125,8 @@ for root_d in (RAW_OSS, RAW_DIR):
             active_corpus_manifest[rel_key] = {"rows": nrows, "sha256": fsha[:16]}
             grand_total_runs += nrows
 
-if len(active_corpus_manifest) != 36:
-    raise RuntimeError(f"Expected 36 active verified CSV files, found {len(active_corpus_manifest)}")
+if len(active_corpus_manifest) != 44:
+    raise RuntimeError(f"Expected 44 active verified CSV files, found {len(active_corpus_manifest)}")
 
 # Load all active datasets directly from CSV
 b_m1_fair   = read_csv(RAW_OSS / "telemetry_phaseB_fair_m1_batch_ablation.csv")
@@ -668,35 +669,18 @@ print("[TABLES 3..9 REBUILT] 100% CSV-derived with exact dimensional FinOps & tr
 # ==============================================================================
 # 6. REBUILD ALL 7 VECTOR PDF FIGURES (ERROR BARS + B/W HATCHING + ZERO HARDCODE)
 # ==============================================================================
-# Fig 1: Workflow Architecture
-fig, ax = plt.subplots(figsize=(11.2, 3.25))
-ax.set_xlim(0, 100); ax.set_ylim(0, 30); ax.axis("off")
-boxes = [
-    (1.5,  3.5, 22.0, 23.0, "#eef5fb", "#1f77b4",
-     "Phase 1: 2D Nickerson Taxonomy\n& Fairness Controls",
-     "• Dim 1: M1-M7 + Continuous E2E\n• Dim 2: Compute, WAL, Egress, PD\n• @sha256 Digests & Patch Versions\n• 16 GiB Hard Cgroup (65% Buffer)\n• Stock vs 4 GiB WAL & Full-DDL"),
-    (26.5, 3.5, 22.5, 23.0, "#f2f9f2", "#2ca02c",
-     "Phase 2: 5 Open-Source Engines\n& Local Pre-Migration Estimator",
-     "• PG 17.12 (MVCC Heap + WAL)\n• MySQL 8.4.9 & MariaDB 12.3.4\n• ClickHouse 24.8.14 (MergeTree)\n• DuckDB 2.0.0 (In-Proc Vectorized)\n• Cold-Container vs Warm Separation"),
-    (52.0, 3.5, 22.5, 23.0, "#fff6ee", "#ff7f0e",
-     "Phase 3: Multi-VM & Multi-Zone\nGCE Cloud Calibration",
-     "• E2, Intel N2, AMD N2D (Zone B & C)\n• pd-balanced / pd-ssd / Local NVMe\n• 100M E2E Pipeline (N=10, 2 Zones)\n• TPC-H SF=1/10 & ClickBench 10M\n• In-Process Cloud Concurrency"),
-    (77.5, 3.5, 21.0, 23.0, "#f7f1fa", "#9467bd",
-     "Phase 4: Quantized GCE FinOps\n& Server-Side Audit Ledger",
-     "• 10 GiB PD Min & M=20 Pool\n• H_arch* Horizon & f_crit* Ceiling\n• Within-Scale rho_s & E_cal(S)\n• GCE Cloud Audit Reconciliation\n• Practitioner Decision Matrix"),
-]
-for x, y, w, h, fc, ec, title_s, body_s in boxes:
-    p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=1.1", facecolor=fc, edgecolor=ec, linewidth=1.5)
-    ax.add_patch(p)
-    ax.text(x + w/2, y + h - 3.3, title_s, ha="center", va="center", fontsize=8.4, fontweight="bold", color="#111111")
-    ax.text(x + 1.1, y + h - 7.5, body_s, ha="left", va="top", fontsize=7.3, linespacing=1.38, color="#222222")
-for x_arr in (23.8, 49.3, 74.8):
-    ax.annotate("", xy=(x_arr + 2.4, 15.0), xytext=(x_arr, 15.0),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", lw=1.6, color="#444444"))
-ax.text(50, 1.1, f"CLOUD-SQL-FINOPS Corpus: {grand_total_runs:,} SHA-256-Verified Executions Across {len(active_corpus_manifest)} Telemetry CSVs | Cross-Engine Decimal Checksum Gates",
-        ha="center", va="center", fontsize=8.0, fontweight="bold", color="#333333")
-fig.tight_layout(pad=0.2)
-fig.savefig(FIG_DIR / "fig1_unified_5engine_dualcloud_workflow.pdf", bbox_inches="tight")
+# Fig 1: Workflow Architecture (Locked to Latest Supplied Image)
+from PIL import Image as _PILImage
+_img_p = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2\Gemini_Generated_Image_m8iuk9m8iuk9m8iu.jpeg")
+_im = _PILImage.open(_img_p).convert("RGB")
+_w, _h = _im.size
+_fw = 11.4
+_fh = _fw * (_h / max(_w, 1))
+fig, ax = plt.subplots(figsize=(_fw, _fh))
+ax.imshow(_im)
+ax.axis("off")
+fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+fig.savefig(FIG_DIR / "fig1_unified_5engine_dualcloud_workflow.pdf", dpi=300, bbox_inches="tight", pad_inches=0.01)
 plt.close(fig)
 
 # Fig 2: Core 500K GM Speedup Ratios WITH Paired 95% Bootstrap CI Error Bars & B/W Hatching
@@ -981,14 +965,15 @@ main_tex = r"""\documentclass[10pt,journal,compsoc]{IEEEtran}
 \setlength{\intextsep}{5pt plus 2pt minus 2pt}
 
 \markboth{CLOUD-SQL-FINOPS: MULTI-VM CLOUD COST CALIBRATION AND FIVE-ENGINE EMPIRICAL BENCHMARK}%
-{Noiumkar: CLOUD-SQL-FINOPS Multi-VM Cloud Cost Calibration and Five-Engine Empirical Benchmark}
+{Noiumkar and Noiumkar: CLOUD-SQL-FINOPS Multi-VM Cloud Cost Calibration and Five-Engine Empirical Benchmark}
 
 \begin{document}
 
 \title{CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost--Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to $10^8$ Rows}
 
-\author{Preecha~Noiumkar%
-\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem P. Noiumkar is with the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Kham Riang, Kantharawichai, Maha Sarakham 44150, Thailand. E-mail: preecha.n@msu.ac.th.}%
+\author{Siriporn~Noiumkar and Preecha~Noiumkar%
+\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem S.~Noiumkar is with the Department of New Media, Faculty of Informatics, Mahasarakham University, Kham Riang, Kantharawichai, Maha Sarakham 44150, Thailand. E-mail: siriporn.p@msu.ac.th (ORCID: 0009-0006-8444-7177).%
+\IEEEcompsocthanksitem P.~Noiumkar (Corresponding author) is with the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Kham Riang, Kantharawichai, Maha Sarakham 44150, Thailand. E-mail: preecha.n@msu.ac.th.}%
 \thanks{This research project was financially supported by Mahasarakham University. All digest-pinned container manifests, GCE multi-VM orchestration scripts, single-command reproduction entry point (\texttt{reproduce\_\allowbreak all.py}), raw telemetry CSVs (\FinOpsGrandTotalRuns{} verified executions across \FinOpsActiveCsvCount{} files), server-side cloud audit logs, and SHA-256 checksums are publicly archived under the MIT License at \url{https://github.com/preecha-msu/CLOUD-SQL-FINOPS}.}}
 
 \IEEEtitleabstractindextext{%
@@ -1182,13 +1167,21 @@ Across \FinOpsGrandTotalRuns{} verified executions spanning five open-source dat
 
 \section*{Declarations}
 \noindent\textbf{Availability of Data and Materials:} All Dockerfiles, \texttt{@sha256}-locked manifests, GCE multi-VM orchestration scripts, single-command reproduction script (\texttt{reproduce\_\allowbreak all.py}), raw telemetry CSVs (\FinOpsGrandTotalRuns{} verified executions across \FinOpsActiveCsvCount{} files), GCE Cloud Audit billing logs, and SHA-256 digests are publicly available under the MIT License at \url{https://github.com/preecha-msu/CLOUD-SQL-FINOPS}.\\
-\textbf{Competing Interests:} The author declares no competing financial or non-financial interests.\\
+\textbf{Competing Interests:} The authors declare no competing financial or non-financial interests.\\
 \textbf{Funding:} This research project was financially supported by Mahasarakham University.\\
-\textbf{Author Contributions:} P.~Noiumkar conceived the taxonomy and quantized FinOps model, executed the local and multi-VM cloud experiments, performed the statistical and audit analyses, and wrote the manuscript.\\
-\textbf{Acknowledgments:} The author thanks the Faculty of Informatics, Mahasarakham University, for laboratory and cloud computing support.
+\textbf{Author Contributions:} S.~Noiumkar contributed to conceptualizing the analytical evaluation framework, visual communication synthesis, statistical validation design, and manuscript drafting and revision. P.~Noiumkar conceived the two-dimensional taxonomy and quantized FinOps model, executed the local and multi-VM cloud experiments, performed server-side billing audit reconciliation, and co-wrote the manuscript. Both authors read and approved the final manuscript.\\
+\textbf{Acknowledgments:} The authors thank the Faculty of Informatics, Mahasarakham University, for laboratory and cloud computing support.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
+
+\begin{IEEEbiographynophoto}{Siriporn Noiumkar}
+is an Assistant Professor in the Department of New Media, Faculty of Informatics, Mahasarakham University, Maha Sarakham, Thailand. Her research interests include 3D character animation and retargeting, optical and markerless motion capture systems, spatio-temporal graph neural networks for 3D skeletal restoration and gesture recognition, visual communication, and real-time virtual/\allowbreak extended reality (VR/XR) interactive media (ORCID: 0009-\allowbreak 0006-\allowbreak 8444-\allowbreak 7177).
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Preecha Noiumkar}
+is a faculty member in the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham, Thailand. His research interests include cloud computing, Cloud FinOps, database management systems, high-volume analytical data engineering, virtualized block-storage systems, and reproducible cloud benchmarking.
+\end{IEEEbiographynophoto}
 
 \end{document}
 """

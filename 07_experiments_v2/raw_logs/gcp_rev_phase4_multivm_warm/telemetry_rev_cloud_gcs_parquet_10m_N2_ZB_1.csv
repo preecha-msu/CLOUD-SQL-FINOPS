@@ -1,0 +1,6 @@
+vm_tag,zone,cpu_model,tier_rows,rep,raw_csv_mib,parquet_zstd_mib,gcs_upload_s,gcs_fetch_s,duckdb_scan_after_fetch_s,gcs_total_cold_query_s,pd_parquet_direct_scan_s,checksum,utc
+N2_ZB_1,asia-southeast1-b,Intel(R) Xeon(R) CPU @ 2.80GHz,10000000,1,480.15,35.37,0.4124,0.2405,0.0571,0.2976,0.0408,25124980248.83,2026-12-18T04:37:28Z
+N2_ZB_1,asia-southeast1-b,Intel(R) Xeon(R) CPU @ 2.80GHz,10000000,2,480.15,35.37,0.4124,0.2847,0.0569,0.3415,0.0378,25124980248.83,2026-12-18T04:37:34Z
+N2_ZB_1,asia-southeast1-b,Intel(R) Xeon(R) CPU @ 2.80GHz,10000000,3,480.15,35.37,0.4124,0.2238,0.0569,0.2807,0.0382,25124980248.83,2026-12-18T04:37:39Z
+N2_ZB_1,asia-southeast1-b,Intel(R) Xeon(R) CPU @ 2.80GHz,10000000,4,480.15,35.37,0.4124,0.2481,0.06,0.3081,0.0371,25124980248.83,2026-12-18T04:37:44Z
+N2_ZB_1,asia-southeast1-b,Intel(R) Xeon(R) CPU @ 2.80GHz,10000000,5,480.15,35.37,0.4124,0.2635,0.0598,0.3234,0.0378,25124980248.83,2026-12-18T04:37:50Z

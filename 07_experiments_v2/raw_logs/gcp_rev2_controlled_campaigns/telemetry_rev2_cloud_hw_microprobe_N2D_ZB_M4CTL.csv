@@ -1,0 +1,6 @@
+env,machine_type,zone,ssd_gb,cpu_model,rep,seq_write_mib_s,seq_read_mib_s,sync_16k_iops,sync_16k_lat_ms,cpu1_sha256_kops_s,utc
+N2D_ZB_M4CTL,n2d-standard-8,asia-southeast1-b,240,AMD EPYC 7B13,1,298.81,380.15,2291.76,0.4363,1761.76,2026-12-19T05:40:40Z
+N2D_ZB_M4CTL,n2d-standard-8,asia-southeast1-b,240,AMD EPYC 7B13,2,299.45,384.55,2361.09,0.4235,1722.11,2026-12-19T05:40:42Z
+N2D_ZB_M4CTL,n2d-standard-8,asia-southeast1-b,240,AMD EPYC 7B13,3,299.97,384.11,2305.54,0.4337,1748.86,2026-12-19T05:40:45Z
+N2D_ZB_M4CTL,n2d-standard-8,asia-southeast1-b,240,AMD EPYC 7B13,4,299.63,383.76,2221.86,0.4501,1770.13,2026-12-19T05:40:47Z
+N2D_ZB_M4CTL,n2d-standard-8,asia-southeast1-b,240,AMD EPYC 7B13,5,300.34,384.18,2402.37,0.4163,1780.6,2026-12-19T05:40:50Z

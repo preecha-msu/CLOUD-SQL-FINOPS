@@ -1,0 +1,40 @@
+[
+  {
+    "vm_tag": "N2D_ZB_M4CTL",
+    "vm_name": "finops-r2-n2d-zb-m4",
+    "disk_name": "finops-r2-ssd-zb-m4",
+    "zone": "asia-southeast1-b",
+    "machine_type": "n2d-standard-8",
+    "role": "m4_3rdbms_and_ctl",
+    "ssd_gb": 240,
+    "boot_pd_std_gb": 50,
+    "created_utc": "2026-12-19T09:39:11.508701+00:00",
+    "deleted_utc": "2026-12-19T09:54:16.544469+00:00",
+    "vm_create_to_ssh_s": 52.32,
+    "total_boot_and_image_pull_s": 246.17,
+    "wall_seconds": 905.04,
+    "gce_billed_seconds_min60": 905.04,
+    "hourly_rate_usd": 0.449853,
+    "modeled_eq4_cost_usd": 0.1131,
+    "boot_pull_overhead_usd": 0.0308
+  },
+  {
+    "vm_tag": "N2D_ZC_TPCH10",
+    "vm_name": "finops-r2-n2d-zc-sf10",
+    "disk_name": "finops-r2-ssd-zc-sf10",
+    "zone": "asia-southeast1-c",
+    "machine_type": "n2d-standard-8",
+    "role": "tpch_sf10_tuned_ch",
+    "ssd_gb": 220,
+    "boot_pd_std_gb": 50,
+    "created_utc": "2026-12-19T09:39:11.509242+00:00",
+    "deleted_utc": "2026-12-19T11:38:58.860737+00:00",
+    "vm_create_to_ssh_s": 51.32,
+    "total_boot_and_image_pull_s": 246.03,
+    "wall_seconds": 7187.35,
+    "gce_billed_seconds_min60": 7187.35,
+    "hourly_rate_usd": 0.44473,
+    "modeled_eq4_cost_usd": 0.8879,
+    "boot_pull_overhead_usd": 0.0304
+  }
+]

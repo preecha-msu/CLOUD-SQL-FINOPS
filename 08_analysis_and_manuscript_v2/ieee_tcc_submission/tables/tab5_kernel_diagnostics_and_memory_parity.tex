@@ -1,22 +1,22 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: Fair Full-DDL \texttt{M4} Parity ($2\text{M}$ Rows: $50\text{K/tx}$ Chunked DML on Indexed Table vs.\ CTAS + \texttt{PK} + Secondary Index + \texttt{ANALYZE} + Atomic Swap Across True Stock vs.\ Tuned $4\text{ GiB}$ WAL/Redo and $1\%/5\%/20\%$ Dirty Rates). Part~B: True Out-of-Core $20\text{M}$-Row Hard-Cgroup Memory Scaling ($4/8/16\text{ GiB}$, $65\%$ Buffer Rule). Part~C: Live GCE \texttt{n2d-standard-8} 3-Tier Cloud Block-Storage Virtualization ($20\text{M}$ Rows, $270$ Runs).}
+\caption{Part~A: Fair Full-DDL \texttt{M4} Parity From $2\text{M}$ to $10^8$ ($100\text{M}$) Rows (Indexed Chunked DML vs.\ CTAS + \texttt{PK} + Secondary Index + \texttt{ANALYZE} + Swap) \& $10\text{M}$-Row Uniform-$65\%$ vs.\ Engine-Native Tuned Sensitivity ($480$ Runs). Part~B: Out-of-Core $20\text{M}$ Hard-Cgroup Scaling ($4/8/16\text{ GiB}$). Part~C: Live GCE 3-Tier Block Storage ($20\text{M}$ Rows) \& Regional GCS ZSTD Parquet ($10\text{M}$ Rows).}
 \label{tab:memsens}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.7pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrr}
 \toprule
-\multicolumn{5}{c}{\textbf{Part A: Fair Full-DDL Parity ($2\text{M}$ Rows: Indexed $50\text{K/tx}$ Chunked DML vs.\ CTAS + \texttt{PK} + Index + \texttt{ANALYZE} + Swap)}} \\
+\multicolumn{5}{c}{\textbf{Part A: Fair Full-DDL \texttt{M4} Scaling ($2\text{M}$, $10\text{M}$, \& $\mathbf{100\text{M}}$ Rows) and Uniform-$65\%$ vs.\ Engine-Native Tuned Control ($10\text{M}$ Rows)}} \\
 \midrule
-\textbf{Engine} & \textbf{WAL / Redo \& Dirty-Row Regime} & \textbf{Indexed $50\text{K/tx}$ Chunked DML} & \textbf{CTAS + Full DDL + Swap} & \textbf{Full-DDL Speedup Ratio} \\
+\textbf{Engine / Protocol} & \textbf{Scale, WAL/Redo \& Tuning Regime} & \textbf{Indexed Chunked DML / Uniform-$65\%$} & \textbf{CTAS + Full DDL / Engine-Tuned} & \textbf{Speedup / WAL \& Rank Impact} \\
 \midrule
-PG 17.12 & Stock 1 GB WAL (5\% dirty) & 13.77s (1,006M) & \textbf{2.96s} (378M) & \textbf{4.65$\times$} (2.66$\times$ less log) \\
-PG 17.12 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 14.06 / 13.56 / 12.28s & 3.32 / 3.21 / 2.78s & 4.23$\times$ / 4.22$\times$ / \textbf{4.42$\times$} \\
-MySQL 8.4.9 & Stock 100 MB Redo (5\% dirty) & 11.86s (555M) & \textbf{14.49s} (388M) & \textbf{0.82$\times$} (1.43$\times$ less log) \\
-MySQL 8.4.9 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 10.55 / 11.23 / 11.52s & 11.38 / 11.07 / 10.53s & 0.93$\times$ / 1.01$\times$ / \textbf{1.09$\times$} \\
-MariaDB 12.3.4 & Stock 96 MB Redo (5\% dirty) & 17.98s (1,738M) & \textbf{9.16s} (329M) & \textbf{1.96$\times$} (5.28$\times$ less log) \\
-MariaDB 12.3.4 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 8.41 / 10.53 / 9.14s & 7.50 / 8.54 / 6.20s & 1.12$\times$ / 1.23$\times$ / \textbf{1.47$\times$} \\
+PG 17.12 (Full-DDL) & $2\text{M}$ Stock $1\text{ GB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 13.77s (1,006M) $|$ 14.06/13.56/12.28s & \textbf{2.96s} (378M) $|$ 3.32/3.21/2.78s & \textbf{4.65$\times$} ($-62.4\%$) $|$ 4.23/4.22/\textbf{4.42$\times$} \\
+PG 17.12 (Full-DDL) & $10\text{M}$ Local NVMe $|$ GCE \texttt{N2D-ZC} ($4\text{ GiB}$ WAL, 5\%) & 84.57s (4,595M) $|$ 107.11s (4,597M) & \textbf{22.36s} (1,623M) $|$ \textbf{27.01s} (1,623M) & \textbf{3.78$\times$} $|$ \textbf{3.97$\times$} ($-64.7\%$ WAL) \\
+PG 17.12 (Full-DDL) & $\mathbf{100\text{M}}$ GCE \texttt{N2D-ZC} ($4\text{ GiB}$ WAL, 5\% dirty, $1\text{M/tx}$) & \textbf{1,526.91s} (64,186 MiB WAL) & \textbf{337.82s} (193.6+144.3s; 16,221M) & \textbf{4.52$\times$} ($-74.7\%$ WAL; scales up w/ B+Tree) \\
+MySQL 8.4.9 (Full-DDL) & $2\text{M}$ Stock $100\text{ MB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 11.86s (555M) $|$ 10.55/11.23/11.52s & 14.49s (388M) $|$ 11.38/11.07/\textbf{10.53s} & 0.82$\times$ $|$ 0.93$\times$ / 1.01$\times$ / \textbf{1.09$\times$} (crossover $>5\%$) \\
+MariaDB 12.3.4 (Full-DDL) & $2\text{M}$ Stock $96\text{ MB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 17.98s (1,738M) $|$ 8.41/10.53/9.14s & \textbf{9.16s} (329M) $|$ 7.50/8.54/\textbf{6.20s} & \textbf{1.96$\times$} ($-81.1\%$) $|$ 1.12/1.23/\textbf{1.47$\times$} \\
+Engine-Tuned ($10\text{M}$ GCE) & PG $25\%$ buf.\ (\texttt{M2}/\texttt{M6}) $|$ MariaDB \texttt{ORDER BY NULL} (\texttt{M6}) & 1.46s / 13.55s $|$ 70.62s & \textbf{0.45s} / \textbf{12.67s} $|$ \textbf{65.44s} & PG \textbf{3.23$\times$}, MariaDB \textbf{1.08$\times$}; 5-DBMS rank invariant \\
 \bottomrule
 \end{tabular}%
 }
@@ -32,13 +32,14 @@ MariaDB 12.3.4 & Tuned 4 GiB (1\% / 5\% / 20\% dirty) & 8.41 / 10.53 / 9.14s & 7
 8 GiB (5325 MiB) & \texttt{M4\_OPT} / \texttt{M2\_OPT} & 37.59s [2,753M] / 4.03s & 76.62s [2,445M] / 11.05s & 90.82s [2,001M] / 6.91s & 5.59s [722M] / 0.36s & 11.58s [82M] / 0.58s \\
 16 GiB (10650 MiB) & \texttt{M4\_OPT} / \texttt{M2\_OPT} & 34.72s [2,544M] / 4.03s & 81.92s [25M] / 7.59s & 88.01s [13M] / 6.96s & 5.54s [712M] / 0.36s & 11.55s [82M] / 0.79s \\
 \midrule
-\multicolumn{7}{c}{\textbf{Part C: Live GCE \texttt{n2d-standard-8} 3-Tier Cloud Block-Storage Virtualization ($20\text{M}$ Rows, Quiesced $N=3$/Cell + Direct-I/O Kernel Probes)}} \\
+\multicolumn{7}{c}{\textbf{Part C: Live GCE \texttt{n2d-standard-8} 3-Tier Block Storage ($20\text{M}$ Rows, $270$ Runs) \& Regional \texttt{GCS} ZSTD Parquet Object Tier ($10\text{M}$ Rows, $15$ Runs)}} \\
 \midrule
-\textbf{Cloud Storage Tier (Sync 16K IOPS)} & \textbf{Workload ($20\text{M}$)} & \textbf{PG 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
+\textbf{Cloud Storage Tier (Sync 16K IOPS / Tariff)} & \textbf{Workload} & \textbf{PG 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
 \texttt{pd-balanced} (720.6 IOPS, \$0.110/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 124.2$\rightarrow$\textbf{64.9s} & 299.2$\rightarrow$\textbf{110.5s} & 264.9$\rightarrow$\textbf{81.6s} & 13.0$\rightarrow$\textbf{10.1s} & 23.2$\rightarrow$\textbf{13.0s} \\
 \texttt{pd-ssd} (772.5 IOPS, \$0.187/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 115.7$\rightarrow$\textbf{62.3s} & 281.5$\rightarrow$\textbf{104.8s} & 235.0$\rightarrow$\textbf{78.4s} & 12.8$\rightarrow$\textbf{9.5s} & 21.3$\rightarrow$\textbf{12.1s} \\
 \texttt{Local NVMe} (3,628.0 IOPS, \$0.088/GiB-mo) & \texttt{M4} (\texttt{BASE}$\rightarrow$\texttt{OPT}) & 122.4$\rightarrow$\textbf{60.9s} & 269.7$\rightarrow$\textbf{101.3s} & 232.4$\rightarrow$\textbf{70.9s} & 12.0$\rightarrow$\textbf{9.2s} & 20.1$\rightarrow$\textbf{12.6s} \\
+Regional \texttt{GCS} ZSTD Parquet (\$0.020/GiB-mo) & $10\text{M}$ Archive / Scan & \multicolumn{5}{c}{Footprint $\mathbf{35.37\text{ MiB}}$ ($9.3\times$ smaller vs.\ \texttt{pd-ssd} cost); Upload $\mathbf{0.44\text{s}}$; Cold GCS Fetch+Scan $\mathbf{0.31}\text{--}\mathbf{0.36}\text{s}$ (vs.\ local PD scan $0.038\text{s}$)} \\
 \bottomrule
 \end{tabular}%
 }
