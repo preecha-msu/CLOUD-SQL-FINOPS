@@ -1,27 +1,15 @@
 cff-version: 1.2.0
-message: "If you use CLOUD-SQL-FINOPS datasets, orchestration scripts, or FinOps models, please cite this work."
-title: "CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost-Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to 10^8 Rows"
-version: "2.1.0"
-date-released: "2026-12-17"
+message: "If you use CLOUD-SQL-FINOPS, please cite this artifact."
+title: "CLOUD-SQL-FINOPS: A Physics-Guided Framework for Local-to-Cloud Performance Calibration and Quantized Cost Optimization Across Heterogeneous Database Engines"
+version: "v2.2-ieee-tcc"
+date-released: "2026-12-26"
+license: "MIT"
 url: "https://github.com/preecha-msu/CLOUD-SQL-FINOPS"
 repository-code: "https://github.com/preecha-msu/CLOUD-SQL-FINOPS"
-license: MIT
 authors:
   - family-names: "Noiumkar"
     given-names: "Siriporn"
-    affiliation: "Department of New Media, Faculty of Informatics, Mahasarakham University, Thailand"
-    email: "siriporn.p@msu.ac.th"
     orcid: "https://orcid.org/0009-0006-8444-7177"
   - family-names: "Noiumkar"
     given-names: "Preecha"
-    affiliation: "Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand"
     email: "preecha.n@msu.ac.th"
-keywords:
-  - cloud-finops
-  - cloud-database-benchmark
-  - postgresql
-  - mysql
-  - mariadb
-  - clickhouse
-  - duckdb
-  - google-compute-engine
