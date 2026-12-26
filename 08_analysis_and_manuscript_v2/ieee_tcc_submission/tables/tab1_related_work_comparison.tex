@@ -3,6 +3,7 @@
 \caption{Comparison of \textbf{CLOUD-SQL-FINOPS} With Representative Cloud Query Cost Modeling, Public IaaS Variance, Imperative-to-SQL Compilation, and Analytical Storage Studies.}
 \label{tab:related}
 \scriptsize
+\renewcommand{\arraystretch}{0.85}
 \setlength{\tabcolsep}{2.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{L{3.3cm}L{2.5cm}ccccccL{3.5cm}}
@@ -17,7 +18,7 @@ TPC-H spec \cite{tpch2024spec}; Leis et al.\ \cite{leis2015good}; ClickBench \ci
 Zeng et al.\ \cite{zeng2023columnar}; Raasveldt et al.\ \cite{raasveldt2018fair,raasveldt2019duckdb} & Parquet, ORC, DuckDB, RDBMS & -- & -- & \checkmark & -- & -- & -- & Real-data columnar compression \& fair DB benchmarking \\
 Zhou \& He \cite{zhou2014transformation}; Tan et al.\ \cite{tan2019choosing} & Cloud workflow DAGs \& cloud DBMSs & -- & Partial & -- & -- & Partial & -- & Workflow monetary cost--makespan \& cloud storage trade-offs \\
 \midrule
-\textbf{CLOUD-SQL-FINOPS (This Work)} & \textbf{PG~17.12, MySQL~8.4.9, MariaDB~12.3.4, CH~24.8.14, DuckDB~2.0.0} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7} + \texttt{E2E}) & \textbf{\checkmark} (\texttt{E2}, \texttt{N2}, \texttt{N2D} 2-Zone) & \textbf{\checkmark} (Container vs.\ In-Proc) & \textbf{\checkmark} (Stock WAL + Full-DDL) & \textbf{\checkmark} ($10\text{ GiB}$ min, $60\text{s}$ floor, $C_{\mathrm{mig}}$) & \textbf{\checkmark} (Within-scale $\rho_s$ \& $\mathcal{E}_{\mathrm{cal}}$) & \textbf{Calibrating local-to-cloud cost prediction, multi-VM variance, \& quantized GCE FinOps up to $10^8$ rows} \\
+\textbf{CLOUD-SQL-FINOPS (This Work)} & \textbf{PG~17.12, MySQL~8.4.9, MariaDB~12.3.4, CH~24.8.14, DuckDB~2.0.0} & \textbf{\checkmark} (\texttt{M1}--\texttt{M7} + \texttt{E2E}) & \textbf{\checkmark} (\texttt{E2}, \texttt{N2}, \texttt{N2D} 2-Zone) & \textbf{\checkmark} (Container vs.\ In-Proc) & \textbf{\checkmark} (Stock WAL + Full-DDL) & \textbf{\checkmark} ($10\text{ GiB}$ min, $60\text{s}$ floor, $C_{\mathrm{mig}}$) & \textbf{\checkmark} (Within-scale $\rho_s$ \& $\mathcal{E}_{\mathrm{cal}}$) & \textbf{Physics-guided local$\rightarrow$cloud spill calibration (10 baselines, 4 CV protocols) \& quantized FinOps to $10^8$ rows} \\
 \bottomrule
 \end{tabular}%
 }

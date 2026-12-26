@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\sloppy
+\emergencystretch=2em
+\begin{document}
+{\Large\textbf{Point-by-Point Response to Reviewers \& Revision Blueprint --- IEEE TCC}}\\[3pt]
+\textbf{Manuscript Title:} \emph{CLOUD-SQL-FINOPS: A Physics-Guided Framework for Local-to-Cloud Performance Calibration and Quantized Cost Optimization Across Heterogeneous Database Engines}\\
+\textbf{Authors:} Siriporn Noiumkar and Preecha Noiumkar (Mahasarakham University)\\
+\textbf{Verified Telemetry Corpus:} 11,833 SHA-256-verified executions across 82 deduplicated CSVs (0 excluded runs)
+\vspace{4pt}\hrule\vspace{6pt}
+
+We sincerely thank the Reviewer for an exceptionally rigorous, constructive evaluation. Following Section~11 of the review, we executed a zero-estimation validation campaign strictly over our real SHA-256-verified telemetry corpus (zero simulated runs) organized around three linked deliverables: \textbf{(I)~Master Dataset Reconciliation}, \textbf{(II)~Predictor Baselines, Feature Ablation, 7-VM LOVO, Mixed-Effects, \& Multi-Cloud Billing Adapter Portability}, and \textbf{(III)~Section-by-Section Manuscript Revision} within an exact \textbf{12-page, zero-warning} IEEE TCC manuscript.
+
+\subsection*{Part I --- Master Provenance Ledger \& Figure 1 Reconciliation (Critique \S3.1 \& \S6)}
+\begin{itemize}
+  \item \textbf{Eliminated Stale Figure~1 Discrepancies:} Rebuilt vector \path{fig1_unified_5engine_dualcloud_workflow.pdf} and updated its caption to match the canonical 10-suite ledger: \textbf{11,833 verified executions across 82 unique-SHA-256 CSVs} (\texttt{Planned = 11,833; Executed = 11,833; Valid = 11,833; Excluded = 0; Analyzed = 11,833}) across \textbf{seven physical multi-zone GCE VM instances} spanning three families (\texttt{2x E2}, \texttt{2x Intel N2}, \texttt{3x AMD N2D} across \texttt{asia-southeast1-b/c}).
+\end{itemize}
+
+\subsection*{Part II --- Predictor Baselines, Ablation, LOVO, Mixed-Effects, \& Layer-B Portability (Critique \S3.2--\S5)}
+\textbf{1. Six-Model Predictor Benchmark Across Seven Metrics ($n=223$ Canonical Warm Cells, LOSO):}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Predictor Model} & \textbf{MAPE (\%)} & \textbf{MdAPE (\%)} & \textbf{MAE (s)} & \textbf{RMSE (s)} & $\boldsymbol{R^2}$ & \textbf{50M Cost-60s MAPE (\%)} & \textbf{Latency Regret (\%)} & \textbf{Neg.\ Preds} \\
+\midrule
+M1: Uncalibrated Local ($\hat{t}=t_{\mathrm{loc}}$) & 87.9 & 33.1 & 53.54 & 267.23 & $-0.711$ & 107.0 & 7.59 & 0 \\
+M2: Scalar Throughput Ratio & 109.9 & 27.2 & 68.26 & 335.78 & $-1.702$ & 147.3 & 7.59 & 0 \\
+M3: OLS Linear Regression & 9,844.1 & 413.0 & 36.72 & 164.18 & $0.354$ & 19.6 & 3,712.78 & 27 \\
+M4: Regularized ElasticNetCV & 8,504.8 & 406.5 & 35.77 & 164.50 & $0.352$ & 19.5 & 3,374.23 & 24 \\
+M5: Random Forest (300 trees) & 61.4 & 28.3 & 29.53 & 181.57 & $0.210$ & 24.1 & 14.15 & 0 \\
+\textbf{M6: Proposed Physics-RV Eq.~(7)} & \textbf{45.5} & \textbf{23.4} & \textbf{23.52} & \textbf{155.48} & \textbf{0.421} & \textbf{28.4} & \textbf{7.88} & \textbf{0} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+Sub-second analytical queries inflate percentage error despite $<0.15\text{ s}$ absolute deviation while mapping identically to GCE's $60\text{ s}$ billing floor ($0.0\%$ cost regret). Nominal $90\%$ spec-block bootstrap PI coverage reaches \textbf{90.3\%} (LOSO) and \textbf{90.6\%} (LOEO). Adding our measured $\$1.52$ $20\text{M}$-row cloud-anchor cuts $50\text{M}$ out-of-scale MdAPE from $23.2\%$ to \textbf{14.1\%} and halves MySQL~8.4.9 spill MAPE ($16.8\%\rightarrow 8.4\%$).
+
+\textbf{2. Five-Way Physical Feature Ablation:} Dropping effective parallelism ($P_{\mathrm{eff}}=1$) degrades LOSO MAPE from \textbf{45.5\% to 65.8\%} ($R^2\!: 0.421\rightarrow 0.272$; $50\text{M}$ cost error $45.7\%$); dropping cloud block-I/O serialization ($\Delta\tau_{w,r}=0$) raises MAPE to \textbf{49.2\%} ($50\text{M}$ RMSE $344.1\text{ s}$); and ablating $t_{\mathrm{wait,loc}}$ isolates WSL2 virtualized \texttt{fsync} wait overhead ($222.3$ sync IOPS vs.\ native Linux GCE, Critique \S3.5).
+
+\textbf{3. True Leave-One-VM-Out (LOVO) Cross-VM Generalization:} Across all \textbf{7 physical GCE VMs} ($1{,}050$ ClickBench-$10\text{M}$ executions across \texttt{E2}, \texttt{N2}, \texttt{N2D} in \texttt{zone-b/c}), strict 7-fold LOVO achieves \textbf{5.40\% mean latency/cost MAPE} ($4.06\%$ MdAPE, $\rho_s=0.9934$, \textbf{0.00\% cost selection regret}). Multi-scale cross-architecture LOVO ($500\text{K}$--$50\text{M}$ rows, training strictly on Intel \texttt{N2} [$120\text{G}$] to predict unseen AMD \texttt{N2D} [$150\text{G}$] and vice versa) achieves \textbf{2.36\%--3.37\%} $60\text{ s}$-cost MAPE.
+
+\textbf{4. Mixed-Effects Variance Partition, Storage Interaction, \& Real-World/Mixed-RW Workloads:} Random-intercept LMM across the 7 physical VMs attributes \textbf{87.90\%} of log-latency variance to engine ($F=6548.8, p<10^{-4}$) and $8.57\%$ to query structure vs.\ $0.06\%$ to VM family, $0.0001\%$ to zone ($p=0.882$), and \textbf{0.00\% between-VM ICC} ($\sigma^{2}_{\mathrm{VM}}=2\times 10^{-6}$, ruling out intra-VM pseudoreplication). Two-way engine$\times$storage-tier interaction across $270$ live $20\text{M}$-row runs is negligible ($\eta^2=0.20\%, p=0.802$). Section~6.2 \& Section~7 explicitly detail real production web-analytics trace characteristics (\texttt{ClickBench}) and concurrent mixed read/refresh workloads (\texttt{CONC\_MIXED\_RW}, $C=8$).
+
+\textbf{5. Two-Layer Multi-Cloud Billing Adapter Portability \& 225-Grid Sensitivity (Critique \S3.3 \& \S4):} Section~3.2 now separates \textbf{Layer~A} (cloud-independent RV core) from \textbf{Layer~B} (provider billing adapter $\mathcal{A}_p$). Evaluating measured $10^8$-row \texttt{M7} footprints under AWS \texttt{EBS gp3} ($P_{\min}=1\text{ GiB}$) and Azure \texttt{Premium SSD v1} ($2^k$ \texttt{P1}--\texttt{P30} tiers)---explicitly without claiming unmeasured non-GCE runtimes---demonstrates $60\%$--$86\%$ standalone AWS disk savings ($\$0.13$ 30-day TCO on ClickHouse vs.\ $\$0.20$ DuckDB) and $47\%$--$73\%$ Azure tier-drop savings, while ClickHouse \texttt{ZSTD(3)} remains Pareto-optimal across \textbf{225/225 (100\%)} shared-pool ($M=20$) tariff/floor configurations.
+
+\subsection*{Part III --- Summary of Manuscript Structural Upgrades (Exact 12 Pages, Zero Warnings)}
+Adopted the recommended framework title; reframed Section~1 around the four core contributions; rebuilt Figure~1 \& caption; formalized Layer-A/Layer-B FinOps equations in Section~3.2; integrated baselines, ablation, 7-VM LOVO, LMM, and multi-cloud adapter sensitivity into Sections~6.1--6.2; and expanded Section~7 into a four-part (\emph{Internal, Construct, Statistical, External}) Threats to Validity analysis.
+\end{document}

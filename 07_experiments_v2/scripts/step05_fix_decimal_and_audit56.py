@@ -2,7 +2,7 @@ import hashlib, json, subprocess, sys
 from pathlib import Path
 import duckdb, oracledb, psycopg, pymysql
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 SCRIPTS  = V2 / "07_experiments_v2/scripts"
 LAKE_DIR = V2 / "07_experiments_v2/data_lake"
 cfg      = json.loads((SCRIPTS / "v2_engines_config.json").read_text(encoding="utf-8"))

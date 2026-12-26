@@ -1,7 +1,7 @@
 import subprocess, sys
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 SCRIPT_C1 = V2 / "07_experiments_v2/scripts/step_c1_1_core500k_randomized_10reps.py"
 SCRIPT_C3 = V2 / "07_experiments_v2/scripts/step_c1_3_tpch_sf1_out_of_sample.py"
 

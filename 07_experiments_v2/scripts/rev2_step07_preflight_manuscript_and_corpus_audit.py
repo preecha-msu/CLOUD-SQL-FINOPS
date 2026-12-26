@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 import pandas as pd
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 

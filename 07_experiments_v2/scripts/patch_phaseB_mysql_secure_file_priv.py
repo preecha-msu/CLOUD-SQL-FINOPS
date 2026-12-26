@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 OUT_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 p = V2 / "07_experiments_v2/scripts/phaseB_step2_run_local_fair_baselines_and_forensics.py"
 s = p.read_text(encoding="utf-8")

@@ -2,7 +2,7 @@ import hashlib, json, os, shutil, subprocess
 from pathlib import Path
 import numpy as np, oracledb, pandas as pd, psycopg, pymysql
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 V1        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS")
 EXP_DIR   = V2 / "07_experiments_v2"
 RAW_DIR   = EXP_DIR / "raw_logs"

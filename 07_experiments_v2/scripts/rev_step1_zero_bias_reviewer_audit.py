@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 from scipy.stats import kendalltau, spearmanr
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 RAW_DIR = V2 / "07_experiments_v2/raw_logs"
 RAW_OSS = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 OUT_C   = RAW_DIR / "gcp_phaseC_multivm_calibration"

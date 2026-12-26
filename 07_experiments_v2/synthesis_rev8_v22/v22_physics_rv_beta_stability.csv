@@ -1,0 +1,8 @@
+Coefficient,Unit_Prior,LOSO_Mean_SD,LOSO_Min_Max,LOEO_Mean_SD,Drop_Term_LOSO_MAPE%,Delta_MAPE_pp,Physical_Meaning
+beta_u (User CPU / P_eff),1.05,1.086 +/- 0.071,"[1.019, 1.166]",1.091 +/- 0.161,78.3,32.8,Per-vCPU user compute scaling
+beta_s (Kernel Sys CPU / P_eff),1.05,0.416 +/- 0.032,"[0.400, 0.464]",0.433 +/- 0.048,42.8,-2.7,Per-vCPU kernel/syscall scaling
+beta_0 (Local Non-CPU Wait),0.85,0.200 +/- 0.000,"[0.200, 0.200]",0.200 +/- 0.000,36.9,-8.6,Residual sync & hypervisor wait dampening
+beta_w (Excess Cloud Write I/O),0.3,0.187 +/- 0.051,"[0.130, 0.232]",0.183 +/- 0.066,50.9,5.4,Steady-state cloud pd-ssd write serialization
+beta_r (Excess Cloud Read I/O),0.3,0.000 +/- 0.000,"[0.000, 0.000]",0.000 +/- 0.000,45.6,0.1,Steady-state cloud pd-ssd read serialization
+"beta_w,sp (Spill-Gated Write I/O)",0.3,0.000 +/- 0.000,"[0.000, 0.000]",0.000 +/- 0.000,45.4,-0.1,Buffer-exhaustion write amplification
+"beta_r,sp (Spill-Gated Read I/O)",0.3,0.169 +/- 0.125,"[0.075, 0.347]",0.110 +/- 0.079,45.1,-0.4,Buffer-exhaustion read thrashing

@@ -2,7 +2,7 @@ import json, shutil
 from pathlib import Path
 import oracledb, psycopg, pymysql
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 cfg = json.loads((V2 / "07_experiments_v2/scripts/v2_engines_config.json").read_text(encoding="utf-8"))
 
 print("=== [1/3] Physical Drive Free Space Audit (C:, D:, E:) ===")

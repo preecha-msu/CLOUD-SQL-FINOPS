@@ -1,7 +1,7 @@
 import shutil, subprocess
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 
 print("=== [1] Exact Lines L525-L640 of reviewer_task2_real_diagnostics_memsens_tpch10.py ===")
 t2_lines = (V2 / "07_experiments_v2/scripts/reviewer_task2_real_diagnostics_memsens_tpch10.py").read_text(encoding="utf-8").splitlines()

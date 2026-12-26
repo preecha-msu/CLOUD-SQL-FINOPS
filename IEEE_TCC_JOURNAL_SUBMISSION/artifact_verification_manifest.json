@@ -1,64 +1,90 @@
 {
-  "project": "CLOUD-SQL-FINOPS",
+  "project_title": "CLOUD-SQL-FINOPS: A Physics-Guided Framework for Local-to-Cloud Performance Calibration and Quantized Cost Optimization Across Heterogeneous Database Engines",
   "target_journal": "IEEE Transactions on Cloud Computing",
-  "grand_total_verified_runs": 11172,
-  "active_sha256_csv_count": 68,
-  "pre_rev2_verified_runs": 10102,
-  "rev2_new_verified_runs": 1070,
-  "rev2_new_csv_files": [
-    {
-      "path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
-      "rows": 48,
-      "sha256": "8e2b669c012fe30b996347be8584e4e2a6a0495a273ddfb0a28e3ff841aed8d6"
-    },
-    {
-      "path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_e2_5spawn_cpu_heterogeneity.csv",
-      "rows": 5,
-      "sha256": "fa6e1d7fa8f7c42e1aeb1f001ef3d043123d5e2cf5ab67a131f516b0be229544"
-    },
-    {
-      "path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
-      "rows": 5,
-      "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce"
-    },
-    {
-      "path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_hw_microprobe_N2D_ZC_TPCH10.csv",
-      "rows": 5,
-      "sha256": "ef2f63236419667ab2d32c67a9931724c615732d17d95be0a56ca33a787f22eb"
-    },
-    {
-      "path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_tpch_sf10_6configs_N2D_ZC_TPCH10.csv",
-      "rows": 216,
-      "sha256": "93dc873796ad0071ae539317ce4350d94dac1d368adb37d91dbf16d4e3178695"
-    },
-    {
-      "path": "raw_logs_5engines_oss/telemetry_rev2_hw_microprobe_local.csv",
-      "rows": 5,
-      "sha256": "c4463a40528d1fc4b99094e753319ca8348c31c0b59125573a5a98104ff2b196"
-    },
-    {
-      "path": "raw_logs_5engines_oss/telemetry_rev2_local_duckdb_3mode_harness_ablation.csv",
-      "rows": 117,
-      "sha256": "9e3c38e10279bb5a1592895c1be4336fe25e7fedd5ca5ada297158c29a280431"
-    },
-    {
-      "path": "raw_logs_5engines_oss/telemetry_rev2_local_warm_resource_vectors.csv",
-      "rows": 669,
-      "sha256": "9a22d4a7837df21a143e9045bef1f24f1380596a9a92de827b96180c7cd86957"
-    }
-  ],
-  "manuscript_pdf": {
-    "file": "CLOUD-SQL-FINOPS_Manuscript.pdf",
-    "pages": 12,
-    "bytes": 849070,
-    "sha256": "40f65c3e85ac6f1c7f919e5f8a66780d91f32aef3efa478ec101c7cfc45b41bb",
-    "overfull_boxes": 0,
-    "undefined_or_multiply_defined": 0,
-    "visible_legacy_term_hits": 0
+  "sealed_utc": "2026-12-26T11:11:10Z",
+  "grand_total_verified_executions": 11833,
+  "deduplicated_csv_files": 82,
+  "excluded_runs": 0,
+  "physical_gce_vm_instances": 7,
+  "manuscript_pages": 12,
+  "latex_quality_gates": {
+    "hyperref_pdf_warnings": 0,
+    "undefined_or_multiply_defined_refs": 0,
+    "overfull_hbox": 0,
+    "underfull_hbox": 0,
+    "fig1_stale_string_hits": 0
   },
-  "latex_source_zip": {
-    "file": "IEEE_TCC_LaTeX_Source_Package.zip",
-    "bytes": 979424,
-    "sha256": "ce9a127e3ec0ccc77b1e2bfc0d63d7cff39874d3a4532bdb3bb189b58d5d1ad4"
-  }
+  "deliverables": {
+    "manuscript_pdf": {
+      "file": "CLOUD-SQL-FINOPS_Manuscript.pdf",
+      "bytes": 857504,
+      "sha256": "1324d8b4f5b5a7687025ef8dd57237e1d5455a9d401a42ee17c905f7f20e6342"
+    },
+    "latex_source_zip": {
+      "file": "IEEE_TCC_LaTeX_Source_Package.zip",
+      "bytes": 274576,
+      "sha256": "1494bde20f91a90b7d34e8e5a9f1e884598c661bb8f93fc4d13dd0a26c6f971e"
+    },
+    "reviewer_response_pdf": {
+      "file": "REV5_RESPONSE_TO_REVIEWERS.pdf",
+      "bytes": 121176,
+      "sha256": "e0c40e3efc6fedc7cc4dec56b90bfc5362751e40995db06ad27c2478b8f7fc81"
+    }
+  },
+  "rev6_reviewer_validation_tables": {
+    "canonical_223cells_5way_ablation.csv": {
+      "bytes": 566,
+      "sha256": "ea04f43430d8dcb175aeef6c1f82637a92f7d38c6dead72969c97bf2135875b6"
+    },
+    "canonical_223cells_6baselines_loso.csv": {
+      "bytes": 661,
+      "sha256": "dc0624d8d5ee00090138c123bb6eba71d5053ae64f5699ba1147c56048284b15"
+    },
+    "lovo_7vm_clickbench10m_results.csv": {
+      "bytes": 434,
+      "sha256": "e43d1752f7c658b976898ec8f1f4b4e0f6d34250c9630833fa6f2a87735ecd8c"
+    },
+    "lovo_cross_arch_multiscale_n2_vs_n2d.csv": {
+      "bytes": 787,
+      "sha256": "29b3d0747e9e36fadf04f87575dfaf445b282bb1d61f75db96928197735c2cb2"
+    },
+    "master_experiment_ledger_82csvs.csv": {
+      "bytes": 17332,
+      "sha256": "175988d7d0a208755de83ae32db4a79f1e6d35712e49ac599628d39a58854520"
+    },
+    "multicloud_layerB_billing_adapter_portability.csv": {
+      "bytes": 622,
+      "sha256": "2bf54758431d378b7342b33da3396f3d6a299b8d900352a5c9674546b015da90"
+    },
+    "physics_rv_6way_feature_ablation.csv": {
+      "bytes": 607,
+      "sha256": "a65f1c2114b1cd445966f791b4e58e6fc1a5e6b21472461f46ea0a09a3c78dfa"
+    },
+    "physics_rv_ablation_balanced_and_50m_spill.csv": {
+      "bytes": 569,
+      "sha256": "0821330dc5df1e4f33fdb8e451e6bc8fb61f4ad798fc74072f4d38f596ac91c4"
+    },
+    "predictor_6baselines_LOEO_5Engines.csv": {
+      "bytes": 531,
+      "sha256": "07debfcd7bd7a4b8b96f267704dab1005b99a1f9a9cf5865e23521687dde2703"
+    },
+    "predictor_6baselines_LOSO_5Scales.csv": {
+      "bytes": 534,
+      "sha256": "39d848fc36a5c61fbc91c5e10498d1f514bd44cf31e3f179df8a935925bea68b"
+    }
+  },
+  "verification_gates_passed": 35,
+  "reproduce_entrypoint_sha256": "ed9a28143e13176aee922ddad048013522d6c91a90f626ba404b1675c569cc7f",
+  "project": "CLOUD-SQL-FINOPS",
+  "revision": "V2.2-IEEE-TCC-Evidence-Before-Claims",
+  "active_csv_files": 82,
+  "verified_active_executions": 11833,
+  "archived_interrupted_partial_csvs_reconciled": {
+    "files": 2,
+    "rows": 5
+  },
+  "latex_warnings": 0,
+  "manuscript_pdf_sha256": "9c25d53aa3447b632f292f728a58462574ffa7362c74f94bf9a89b3584dc3a61",
+  "latex_source_zip_sha256": "838ba137e80e7ead16491e04a68d0069bcc43044dd3550f4368beeefcbe174cc",
+  "cleanroom_max_numerical_diff": 0.0
 }

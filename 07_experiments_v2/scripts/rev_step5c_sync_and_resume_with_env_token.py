@@ -7,7 +7,7 @@ fresh token from GCLOUD_TOKEN or `gcloud auth print-access-token`.
 import json, os, socket, subprocess, time, urllib.request
 from pathlib import Path
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 WP  = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 OUT = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"
 OUT.mkdir(parents=True, exist_ok=True)

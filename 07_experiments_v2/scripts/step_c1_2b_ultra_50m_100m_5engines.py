@@ -2,7 +2,7 @@ import argparse, concurrent.futures, csv, datetime, hashlib, json, random, shuti
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 STACK_DIR = V2 / "09_docker_5engines_parity"
 RAW_OUT   = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 RAW_OUT.mkdir(parents=True, exist_ok=True)

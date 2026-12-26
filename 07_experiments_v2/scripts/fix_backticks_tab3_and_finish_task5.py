@@ -1,7 +1,7 @@
 import re, subprocess, sys
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 SUB_DIR = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 TBL_DIR = SUB_DIR / "tables"
 T4_PY   = V2 / "07_experiments_v2/scripts/reviewer_task4_rebuild_figures_tables_and_manuscript.py"

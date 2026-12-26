@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, kendalltau
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 RAW_OSS = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 RAW_MAIN = V2 / "07_experiments_v2/raw_logs"
 

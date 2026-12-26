@@ -1,7 +1,7 @@
 import hashlib, re, subprocess, sys, zipfile
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 SUB_DIR = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 SYNTH_P = V2 / "07_experiments_v2/scripts/phaseE_master_synthesis_and_verifier.py"
 LOG_P   = SUB_DIR / "main.log"

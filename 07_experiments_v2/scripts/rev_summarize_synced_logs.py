@@ -3,7 +3,7 @@
 import csv, hashlib, json
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 P4 = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"
 LOC = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 

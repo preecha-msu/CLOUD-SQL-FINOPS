@@ -5,7 +5,7 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.stats import spearmanr, kendalltau
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 OUT_DIR = EXP / "processed_csv"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

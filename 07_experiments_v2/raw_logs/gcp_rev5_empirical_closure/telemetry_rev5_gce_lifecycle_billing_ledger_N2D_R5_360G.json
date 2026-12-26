@@ -1,0 +1,23 @@
+{
+  "project": "cascade-sql-v4-msu-2026",
+  "zone": "asia-southeast1-b",
+  "vm_name": "finops-r5-360e2e",
+  "machine_type": "n2d-standard-8",
+  "pd_ssd_gib": 360,
+  "boot_pd_std_gib": 50,
+  "active_hourly_rate_usd": 0.480593,
+  "created_utc": "2026-12-25T13:39:02.122233+00:00",
+  "deleted_utc": "2026-12-26T00:27:21.321554+00:00",
+  "create_to_ssh_s": 45.55,
+  "boot_and_image_pull_s": 201.46,
+  "total_lifecycle_wall_s": 38899.2,
+  "billed_seconds_60s_floor": 38899.2,
+  "total_lifecycle_cost_usd": 5.193,
+  "suites_requested": [
+    "c1_s2_20m",
+    "c2_anchor_20m",
+    "c3_tpch_matched",
+    "c4_e2e_360g"
+  ],
+  "status": "FAILED"
+}

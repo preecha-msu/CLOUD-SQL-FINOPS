@@ -1,0 +1,21 @@
+{
+  "env": "N2D_R5_360G",
+  "ssd_gib": 360,
+  "tier_rows": 20000000,
+  "specs": [
+    "M1_OPT",
+    "M2_BASE",
+    "M2_OPT",
+    "M3_OPT",
+    "M4_BASE",
+    "M4_OPT",
+    "M5_OPT",
+    "M6_BASE",
+    "M6_OPT",
+    "M7_BASE",
+    "M7_OPT"
+  ],
+  "n_warm_reps": 2,
+  "total_suite_wall_s": 11371.82,
+  "utc": "2026-12-25T19:04:41Z"
+}

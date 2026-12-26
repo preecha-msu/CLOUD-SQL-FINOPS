@@ -48,7 +48,8 @@ elif cmd == "poll":
     print("POLL_JSON:" + json.dumps({"next_offset": len(lines), "rc": rc, "lines": lines[offset:]}))
 
 elif cmd == "bundle":
-    src = Path("/tmp/finops_gce_results")
+    src_dir = sys.argv[2] if len(sys.argv) > 2 else "/tmp/finops_gce_results"
+    src = Path(src_dir)
     dst = Path("/tmp/finops_results_bundle.tar.gz")
     files = sorted(p for p in src.glob("*.*") if p.is_file()) if src.exists() else []
     if not files:

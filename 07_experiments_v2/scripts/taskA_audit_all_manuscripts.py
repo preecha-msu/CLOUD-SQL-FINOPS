@@ -1,6 +1,6 @@
 import datetime, pathlib, re, subprocess, zipfile
 
-V2 = pathlib.Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = pathlib.Path(__file__).resolve().parents[2]
 
 print("=== [1] ALL main.tex FILES INSIDE PLSQL-FINOPS-V2 ===")
 for p in sorted(V2.rglob("main.tex")):

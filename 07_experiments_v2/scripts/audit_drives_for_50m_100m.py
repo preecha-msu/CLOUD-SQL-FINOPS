@@ -52,7 +52,7 @@ if vhdx_f.exists():
 print("\n======================================================================")
 print("=== [3/5] PROJECT DIRECTORY (PLSQL-FINOPS-V2) SIZE BREAKDOWN       ===")
 print("======================================================================")
-v2_root = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+v2_root = Path(__file__).resolve().parents[2]
 if v2_root.exists():
     tot_v2 = 0
     for item in sorted(v2_root.iterdir()):

@@ -1,0 +1,7 @@
+Model,All_MAPE%,All_MdAPE%,All_MAE_s,All_RMSE_s,All_R2,50M_MAPE%,50M_RMSE_s,50M_Cost60s_MAPE%,Lat_Regret%,Neg_Clipped
+M1: Uncalibrated Local (t_cld = t_loc),87.9,33.1,53.54,267.23,-0.711,221.2,579.6,107.0,7.59,0
+M2: Scalar Ratio Calibration,109.9,27.2,68.26,335.78,-1.702,302.9,728.7,147.3,7.59,0
+M3: OLS Linear Regression,9844.1,413.0,36.72,164.18,0.354,306.3,340.6,19.6,3712.78,27
+M4: Regularized Ridge/ElasticNetCV,8504.8,406.5,35.77,164.5,0.352,318.2,342.5,19.5,3374.23,24
+M5: Nonlinear Random Forest (300 trees),61.4,28.3,29.53,181.57,0.21,108.7,394.3,24.1,14.15,0
+M6: Proposed Physics-RV Eq. (7),45.5,23.4,23.52,155.48,0.421,92.1,337.5,28.4,7.88,0

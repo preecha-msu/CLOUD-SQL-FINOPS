@@ -2,7 +2,7 @@ import ast, csv, datetime, hashlib, json, math, os, shutil, subprocess, sys, tim
 from pathlib import Path
 import duckdb, numpy as np, oracledb, pandas as pd, pyarrow as pa, pyarrow.parquet as pq, psycopg, pymysql
 
-V2         = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = Path(__file__).resolve().parents[2]
 SCRIPTS    = V2 / "07_experiments_v2/scripts"
 RAW_DIR    = V2 / "07_experiments_v2/raw_logs"
 ENG_ROOT   = V2 / "_local_engines"

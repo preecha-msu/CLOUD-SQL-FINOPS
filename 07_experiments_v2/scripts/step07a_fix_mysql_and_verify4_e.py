@@ -2,7 +2,7 @@ import json, os, shutil, socket, subprocess, time
 from pathlib import Path
 import duckdb, oracledb, psutil, psycopg, pymysql
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 CFG_FILE  = V2 / "07_experiments_v2/scripts/v2_engines_config.json"
 ENG_ROOT  = V2 / "_local_engines"
 ULTRA_DIR = ENG_ROOT / "ultra_e_storage"

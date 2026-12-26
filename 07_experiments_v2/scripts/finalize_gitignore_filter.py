@@ -1,6 +1,6 @@
 from pathlib import Path
 
-v2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+v2 = Path(__file__).resolve().parents[2]
 gi = v2 / ".gitignore"
 
 extra_rules = """

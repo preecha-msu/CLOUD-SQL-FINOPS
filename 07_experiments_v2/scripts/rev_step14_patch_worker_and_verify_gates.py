@@ -12,7 +12,7 @@ Step 14:
 import ast
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 WK = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 LAKE = Path(r"E:\DockerWSL\finops_data_lake")
 

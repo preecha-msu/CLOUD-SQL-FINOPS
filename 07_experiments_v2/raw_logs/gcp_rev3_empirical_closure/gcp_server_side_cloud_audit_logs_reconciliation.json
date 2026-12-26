@@ -1,0 +1,242 @@
+[
+  {
+    "timestamp": "2026-12-19T15:14:36.810420Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:14:35.535435Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:13:24.254046Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:13:22.991636Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:10:54.282110Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T15:10:53.877092Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:10:51.846115Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T15:09:58.207977Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:08:37.955262Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T15:06:43.268779Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T11:46:56.879690Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T11:46:47.333849Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T11:46:44.162307Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T11:46:43.139786Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T11:38:58.586235Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/disks/finops-r2-ssd-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T11:38:58.084943Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/disks/finops-r2-ssd-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T11:38:56.620923Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/instances/finops-r2-n2d-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T11:38:01.432055Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/instances/finops-r2-n2d-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:54:16.074989Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:54:15.658829Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:54:12.536461Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:53:17.946462Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:39:26.676494Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:39:25.635270Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/instances/finops-r2-n2d-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:39:16.676886Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/instances/finops-r2-n2d-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:39:16.481638Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r2-n2d-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:39:14.079814Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:39:14.066196Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/disks/finops-r2-ssd-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": null,
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-19T09:39:13.128763Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r2-ssd-zb-m4",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-19T09:39:13.119194Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-c/disks/finops-r2-ssd-zc-sf10",
+    "principal": "preecha.n@msu.ac.th",
+    "operation_first": true,
+    "operation_last": null
+  }
+]

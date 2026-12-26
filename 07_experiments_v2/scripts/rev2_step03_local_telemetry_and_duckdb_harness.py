@@ -2,7 +2,7 @@ import argparse, csv, hashlib, json, os, shutil, statistics, subprocess, sys, ti
 from decimal import Decimal
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 PAYLOAD_DIR = V2 / "07_experiments_v2/gcp_cloud_payload"
 sys.path.insert(0, str(PAYLOAD_DIR))
 

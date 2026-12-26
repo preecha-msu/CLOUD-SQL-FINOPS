@@ -1,0 +1,7 @@
+Ablation_Variant,MAPE_pct,MdAPE_pct,MAE_s,RMSE_s,R2,Cost60s_MAPE_pct,Cost60s_Regret_pct
+"1. CPU-Only (no Wait, no Mem, no I/O)",43.65,36.42,20.18,130.73,0.4807,4.27,0.0
+2. CPU + Wait + Memory (no Cloud I/O BW),45.99,38.37,21.71,133.79,0.456,5.36,0.0
+3. Physics-RV w/o I/O Serialization (dt_w=dt_r=0),46.59,36.45,22.49,134.62,0.4493,5.68,0.0
+4. Physics-RV w/o Memory-Pressure Spill (phi_buf=0),42.48,35.41,22.9,129.68,0.489,6.24,0.0
+5. Physics-RV w/o Effective Parallelism (P_eff=1),64.37,59.88,37.93,159.91,0.2229,11.7,0.0
+6. Full Proposed Physics-RV Eq. (7),46.81,36.17,26.97,135.76,0.4399,9.88,0.0

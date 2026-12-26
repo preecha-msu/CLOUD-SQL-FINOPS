@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-12-26T00:27:21.066861Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r5-ssd-360",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-26T00:27:19.463376Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-26T00:27:18.641593Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r5-ssd-360",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-26T00:27:17.319834Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-26T00:26:32.760912Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-26T00:26:18.889905Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-25T13:39:17.470977Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-25T13:39:07.332721Z",
+    "method": "v1.compute.instances.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-25T13:39:04.225782Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r5-ssd-360",
+    "operation_last": true
+  },
+  {
+    "timestamp": "2026-12-25T13:39:03.527068Z",
+    "method": "v1.compute.disks.insert",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r5-ssd-360",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-25T13:39:01.923161Z",
+    "method": "v1.compute.disks.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/disks/finops-r5-ssd-360",
+    "operation_last": null
+  },
+  {
+    "timestamp": "2026-12-25T13:39:00.574342Z",
+    "method": "v1.compute.instances.delete",
+    "resource": "projects/cascade-sql-v4-msu-2026/zones/asia-southeast1-b/instances/finops-r5-360e2e",
+    "operation_last": null
+  }
+]

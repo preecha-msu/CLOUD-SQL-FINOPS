@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 P4 = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"
 OUT = V2 / "07_experiments_v2/rev_synthesis_reports"
 OUT.mkdir(parents=True, exist_ok=True)

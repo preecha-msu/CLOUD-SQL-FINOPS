@@ -2,7 +2,7 @@ import csv, datetime, io, shutil, time
 from pathlib import Path
 import psutil
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 U_CSV     = V2 / "07_experiments_v2/raw_logs/telemetry_v2_ultrascale_4engines.csv"
 CSV_STAGE = V2 / "_local_engines/ultra_e_storage/csv_stage"
 TZ_TH     = datetime.timezone(datetime.timedelta(hours=7))

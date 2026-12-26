@@ -2,7 +2,7 @@ import hashlib, json
 from pathlib import Path
 import pandas as pd
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 SEARCH_DIRS = [
     V2 / "07_experiments_v2/raw_logs_5engines_oss",
     V2 / "07_experiments_v2/raw_logs",

@@ -1,7 +1,7 @@
 import ast, json, subprocess, sys
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 SCRIPTS = EXP / "scripts"
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
@@ -16,7 +16,7 @@ code_s09 = r'''import hashlib, json, re, shutil, subprocess, zipfile
 from pathlib import Path
 import pandas as pd
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 PKG = V2 / "IEEE_TCC_JOURNAL_SUBMISSION"
@@ -358,7 +358,7 @@ s10 = SCRIPTS / "rev2_step10_zero_overfull_final_seal.py"
 code_s10 = r'''import hashlib, json, re, shutil, subprocess, zipfile
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 PKG = V2 / "IEEE_TCC_JOURNAL_SUBMISSION"

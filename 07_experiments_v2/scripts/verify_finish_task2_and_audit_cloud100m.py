@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-V2 = pathlib.Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = pathlib.Path(__file__).resolve().parents[2]
 V1 = pathlib.Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS")
 ONP_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 TASK2_SCRIPT = V2 / "07_experiments_v2/scripts/reviewer_task2_real_diagnostics_memsens_tpch10.py"

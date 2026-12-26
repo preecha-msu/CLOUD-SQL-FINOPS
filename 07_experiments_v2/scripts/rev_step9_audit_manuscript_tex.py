@@ -8,7 +8,7 @@ Read-only audit of LaTeX manuscript files in PLSQL-FINOPS-V2:
 import re
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 
 tex_files = sorted(
     p for p in V2.rglob("*.tex")

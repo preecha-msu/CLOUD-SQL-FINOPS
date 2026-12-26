@@ -2,7 +2,7 @@ import ast
 import csv
 from pathlib import Path
 
-v2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+v2 = Path(__file__).resolve().parents[2]
 fp = v2 / "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_3tier_storage_20m.csv"
 
 with fp.open("r", encoding="utf-8") as f:

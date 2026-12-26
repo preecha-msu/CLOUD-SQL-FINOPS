@@ -1,0 +1,8 @@
+HeldOut_VM,VM_SKU,CPU_Arch,Zone,Storage,Train_Runs,Test_Runs,Train_Cells,Test_Cells,InFold_Scale_Used,InFold_MAPE%,InFold_MdAPE%,Probe_MAPE%,Spearman_rho,Cost_Regret%,PI90_Cov%
+E2_ZB_1,e2-standard-8,AMD EPYC Rome/Milan (shared-core),us-central1-b,100G pd-balanced,900,150,90,15,1.1308,4.5,3.4,4.42,0.9929,0.0,100.0
+E2_ZC_1,e2-standard-8,AMD EPYC Rome/Milan (shared-core),us-central1-c,100G pd-balanced,900,150,90,15,1.1748,6.52,6.74,5.79,0.9893,0.0,100.0
+N2D_ZB_1,n2d-standard-8,AMD EPYC Milan 7B13,us-central1-b,150G pd-ssd,900,150,90,15,1.0,6.66,4.33,6.89,0.9893,0.0,80.0
+N2D_ZB_2,n2d-standard-8,AMD EPYC Milan 7B13 (replica VM),us-central1-b,150G pd-ssd,900,150,90,15,1.0,5.72,5.56,4.84,1.0,0.0,86.7
+N2D_ZC_1,n2d-standard-8,AMD EPYC Milan 7B13,us-central1-c,150G pd-ssd,900,150,90,15,1.0,5.08,5.67,4.99,1.0,0.0,93.3
+N2_ZB_1,n2-standard-8,Intel Xeon Cascade/Ice Lake,us-central1-b,120G pd-ssd,900,150,90,15,1.0478,5.17,4.73,5.5,0.9929,0.0,93.3
+N2_ZC_1,n2-standard-8,Intel Xeon Cascade/Ice Lake,us-central1-c,120G pd-ssd,900,150,90,15,1.0298,5.74,5.09,5.39,0.9929,0.0,86.7

@@ -1,0 +1,2566 @@
+[
+  {
+    "rel_path": "_archived_rev2_staging/_backup_20261219_221340/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "bytes": 6679,
+    "rows": 48,
+    "sha256": "8e2b669c012fe30b996347be8584e4e2a6a0495a273ddfb0a28e3ff841aed8d6",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "rep",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/_backup_20261219_221340/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "bytes": 752,
+    "rows": 5,
+    "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/_backup_20261219_221453/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "bytes": 6679,
+    "rows": 48,
+    "sha256": "8e2b669c012fe30b996347be8584e4e2a6a0495a273ddfb0a28e3ff841aed8d6",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "rep",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/_backup_20261219_221453/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "bytes": 752,
+    "rows": 5,
+    "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/rescue_zb_m4/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "bytes": 6117,
+    "rows": 44,
+    "sha256": "5550e08b8e8cf1c8e2531ee52c18bbba77ce169f1cb34bea3d2e65a6a7fc27ba",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "rep",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/rescue_zb_m4/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "bytes": 752,
+    "rows": 5,
+    "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/rescue_zb_m4/unpacked/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "bytes": 5979,
+    "rows": 43,
+    "sha256": "ca589bfb2ff444f7d647f99ef7518b14d0d40110926a5bf761c031c598c05c07",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "rep",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "_archived_rev2_staging/rescue_zb_m4/unpacked/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "bytes": 752,
+    "rows": 5,
+    "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "data_lake/canonical_fact_1m.csv",
+    "file": "canonical_fact_1m.csv",
+    "bytes": 94880680,
+    "rows": 1000000,
+    "sha256": "77b42ccfeefebaec9b399c01e5b8c19a70f3ceceef212d9be474cd7f712c065a",
+    "envs": [],
+    "cols": [
+      "tx_id",
+      "acct_id",
+      "unif_acct_id",
+      "tx_type",
+      "amount",
+      "dirty_amount",
+      "fee_rate",
+      "channel"
+    ]
+  },
+  {
+    "rel_path": "data_lake/canonical_fact_200k.csv",
+    "file": "canonical_fact_200k.csv",
+    "bytes": 18887000,
+    "rows": 200000,
+    "sha256": "959680bcbf921ae17b38821e27f92dad3dcc6c9e1b90217ba9b2cba321a171f5",
+    "envs": [],
+    "cols": [
+      "tx_id",
+      "acct_id",
+      "unif_acct_id",
+      "tx_type",
+      "amount",
+      "dirty_amount",
+      "fee_rate",
+      "channel"
+    ]
+  },
+  {
+    "rel_path": "data_lake/canonical_master_accounts.csv",
+    "file": "canonical_master_accounts.csv",
+    "bytes": 1717366,
+    "rows": 50000,
+    "sha256": "40985e2882d915eee8247e26793317f6252b38e855635c76af34f1573ea68791",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit",
+      "active_flag"
+    ]
+  },
+  {
+    "rel_path": "derived_rev4_closure/canonical_deduplicated_corpus_ledger.csv",
+    "file": "canonical_deduplicated_corpus_ledger.csv",
+    "bytes": 14432,
+    "rows": 76,
+    "sha256": "e0fc41438a01d8c4d46d0fb02d6b36fd737190d183430dcfc1403da9c6573bad",
+    "envs": [],
+    "cols": [
+      "suite",
+      "rel_path",
+      "rows",
+      "sha256"
+    ]
+  },
+  {
+    "rel_path": "derived_rev4_closure/extrapolation_le10m_to_100m_47cells.csv",
+    "file": "extrapolation_le10m_to_100m_47cells.csv",
+    "bytes": 7338,
+    "rows": 47,
+    "sha256": "7b1199d0106cdd0cbd38c4eb861096cc596ce47e1a127a0d55009e9a250a0446",
+    "envs": [],
+    "cols": [
+      "tier_rows",
+      "engine",
+      "spec",
+      "loc_s",
+      "cpu_s",
+      "mem_mb",
+      "r_mb",
+      "w_mb"
+    ]
+  },
+  {
+    "rel_path": "derived_rev5_closure/lodso_20m_multimodule_3tier.csv",
+    "file": "lodso_20m_multimodule_3tier.csv",
+    "bytes": 2481,
+    "rows": 30,
+    "sha256": "e667e34d8e9d7c74a33af3cbf3e692ca7bd2d35b60156eadd64d57f452b81502",
+    "envs": [],
+    "cols": [
+      "engine",
+      "spec",
+      "LOCAL_NVME",
+      "PD_BALANCED",
+      "PD_SSD",
+      "log_ratio_ssd_nvme",
+      "log_ratio_bal_nvme"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/core_500k/dirty_src.csv",
+    "file": "dirty_src.csv",
+    "bytes": 38990330,
+    "rows": 500000,
+    "sha256": "92fa65ade960fc81cbfa7f5dafd4853a2338addfe267158def8fa0690c108b6f",
+    "envs": [],
+    "cols": [
+      "rec_id",
+      "acct_id",
+      "dirty_amount",
+      "national_id",
+      "email",
+      "card_pan"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/core_500k/fact_tx.csv",
+    "file": "fact_tx.csv",
+    "bytes": 24124380,
+    "rows": 500000,
+    "sha256": "e06518aa2d9a893ad2bd68175d53e6ab2b3812599e3bee390109850fa5f6e511",
+    "envs": [],
+    "cols": [
+      "tx_id",
+      "acct_id",
+      "tx_type",
+      "amount",
+      "fee_rate",
+      "channel",
+      "anomaly_score"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/core_500k/master_accounts.csv",
+    "file": "master_accounts.csv",
+    "bytes": 828148,
+    "rows": 25000,
+    "sha256": "a24133b0415edc08b53c039775a8f573db93de63160ecfd8fa3b7b9fe38c0301",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/scale_1000000/dirty_src.csv",
+    "file": "dirty_src.csv",
+    "bytes": 78516492,
+    "rows": 1000000,
+    "sha256": "ecbd55e97f6dcb8f1845c1bac5dc952bb042c8dc537f1cdd18357d66c68dd237",
+    "envs": [],
+    "cols": [
+      "rec_id",
+      "acct_id",
+      "dirty_amount",
+      "national_id",
+      "email",
+      "card_pan"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/scale_1000000/fact_tx.csv",
+    "file": "fact_tx.csv",
+    "bytes": 48572199,
+    "rows": 1000000,
+    "sha256": "734047761312e838dcbe8c183bc9ddd14818994eb6143671a945aec17edbb57c",
+    "envs": [],
+    "cols": [
+      "tx_id",
+      "acct_id",
+      "tx_type",
+      "amount",
+      "fee_rate",
+      "channel",
+      "anomaly_score"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/scale_1000000/master_accounts.csv",
+    "file": "master_accounts.csv",
+    "bytes": 1667354,
+    "rows": 50000,
+    "sha256": "3cd2949b2cfd55a93132666b48e2f50c7f9d2fec09e0cc078ae3151ab53a6555",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/scale_10000000/master_accounts.csv",
+    "file": "master_accounts.csv",
+    "bytes": 17173120,
+    "rows": 500000,
+    "sha256": "8c958ee5dc9e424240c21b8e9368172e966c33784a312ac943e053405f2bedc7",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit"
+    ]
+  },
+  {
+    "rel_path": "local_warm_lake/scale_50000000/master_accounts.csv",
+    "file": "master_accounts.csv",
+    "bytes": 87809857,
+    "rows": 2500000,
+    "sha256": "8c897c6b396755efc70e4d0ff055c31bf941c965e3ed53273b038b3c6ccde800",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/finops_v2_100m_pareto_and_payback.csv",
+    "file": "finops_v2_100m_pareto_and_payback.csv",
+    "bytes": 1818,
+    "rows": 24,
+    "sha256": "154757f6df4bb47d9f06ee8e8ffa77a2a95c34ab64cd472461e5cd94c2502fa6",
+    "envs": [],
+    "cols": [
+      "spec_100m",
+      "oss_engine",
+      "oracle_med_s",
+      "oss_med_s",
+      "speedup_oss_vs_ora",
+      "oracle_incl_usd_100m",
+      "oss_usd_100m",
+      "savings_usd_per_100m_batch"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/predictions_rev2_warm_rv_loeo_loso_cells.csv",
+    "file": "predictions_rev2_warm_rv_loeo_loso_cells.csv",
+    "bytes": 84424,
+    "rows": 446,
+    "sha256": "13f24eb0e4147861dc7af8f2fa078345ea0813506b03da68a6c021ec7aaa7302",
+    "envs": [],
+    "cols": [
+      "tier_rows",
+      "engine",
+      "spec",
+      "loc_warm_s",
+      "cpu_total_s",
+      "cpu_user_s",
+      "cpu_sys_s",
+      "eff_r_mib"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev2_b2_b3_fullddl_fixedchunk.csv",
+    "file": "summary_rev2_b2_b3_fullddl_fixedchunk.csv",
+    "bytes": 1173,
+    "rows": 10,
+    "sha256": "4366e7908ccd20228cefccc258156f6e77a4f8cccfbbd02479de856b12dd5454",
+    "envs": [],
+    "cols": [
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "n_reps",
+      "med_data_s",
+      "med_idx_s",
+      "med_total_s"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev2_b4_cloud_tpch_sf10_6configs.csv",
+    "file": "summary_rev2_b4_cloud_tpch_sf10_6configs.csv",
+    "bytes": 825,
+    "rows": 12,
+    "sha256": "cd91df2c107ece50350a20b3db9e3954a00aec44c3261754082d13004d499671",
+    "envs": [],
+    "cols": [
+      "cache_mode",
+      "query_id",
+      "CLICKHOUSE_TUNED",
+      "CLICKHOUSE_UNINDEXED",
+      "DUCKDB",
+      "MARIADB123",
+      "MYSQL84",
+      "PG17"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev2_d1_block_bootstrap_10k.csv",
+    "file": "summary_rev2_d1_block_bootstrap_10k.csv",
+    "bytes": 1232,
+    "rows": 3,
+    "sha256": "a74ab46cc0786a2773083147d3bc0b91d540e0dd827982d0e918bb18db55f31f",
+    "envs": [],
+    "cols": [
+      "subset",
+      "n_blocks",
+      "raw_mape_mean",
+      "raw_mape_lo",
+      "raw_mape_hi",
+      "rv_loso_mape_mean",
+      "rv_loso_mape_lo",
+      "rv_loso_mape_hi"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev2_physics_roofline_loeo_loso.csv",
+    "file": "summary_rev2_physics_roofline_loeo_loso.csv",
+    "bytes": 2549,
+    "rows": 8,
+    "sha256": "fb1f79992b95d611365c576580922447c0901d93a25aaddac3d60d46cafdb362",
+    "envs": [],
+    "cols": [
+      "vm",
+      "tier_rows",
+      "n_cells",
+      "raw_mape",
+      "raw_mdape",
+      "scalar_loso_mape",
+      "scalar_loso_mdape",
+      "probe_0shot_mape"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev3_c1_identifiable_gmfe_ci.csv",
+    "file": "summary_rev3_c1_identifiable_gmfe_ci.csv",
+    "bytes": 2276,
+    "rows": 5,
+    "sha256": "1add8128d2e38040a1c4b035cc38e34af67eb11e64d5c9b512f806433808c01a",
+    "envs": [],
+    "cols": [
+      "scale",
+      "n",
+      "raw_gmfe",
+      "raw_gmfe_lo",
+      "raw_gmfe_hi",
+      "raw_mdfe",
+      "raw_mdape",
+      "raw_mape"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev3_c2_100m_pipeline_extrapolation.csv",
+    "file": "summary_rev3_c2_100m_pipeline_extrapolation.csv",
+    "bytes": 507,
+    "rows": 5,
+    "sha256": "7e0b5b77afd059316a32e990a86726b4463c5c6b600c36bea8b4249aa1af71d5",
+    "envs": [],
+    "cols": [
+      "engine",
+      "true_100m_sum_s",
+      "raw_loc_sum_s",
+      "pred_rv_le10_sum_s",
+      "raw_fold",
+      "rv_fold"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_rev3_c3_twotier_ephemeral_finops.csv",
+    "file": "summary_rev3_c3_twotier_ephemeral_finops.csv",
+    "bytes": 625,
+    "rows": 5,
+    "sha256": "b6b09ed29b44d8a5c1e2462006eabdc511d27c220debe04059f3cd5d607d5278",
+    "envs": [],
+    "cols": [
+      "engine",
+      "e2e_med_s",
+      "p_min_scratch_gib",
+      "p_run_billed_gib",
+      "r_exec_hr_usd",
+      "t_boot_s",
+      "t_mig_s",
+      "warm_query_cost_usd"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_v2_4engine_local_vs_live_gcp_ultrascale.csv",
+    "file": "summary_v2_4engine_local_vs_live_gcp_ultrascale.csv",
+    "bytes": 16891,
+    "rows": 105,
+    "sha256": "936ebda01ad9cdfce294b64eebff86fcfaff6ec86752a1faed720e05af9f5b38",
+    "envs": [],
+    "cols": [
+      "tier_rows",
+      "spec",
+      "engine",
+      "loc_runs",
+      "loc_med_s",
+      "loc_iqr_s",
+      "loc_preads",
+      "loc_egress_mb"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_v2_core_local_and_gcp_wilcoxon.csv",
+    "file": "summary_v2_core_local_and_gcp_wilcoxon.csv",
+    "bytes": 5837,
+    "rows": 56,
+    "sha256": "d0679a76f04bc185cbe9a5292722ff64d4c5d96992711eef6882f0ad7c6c8af1",
+    "envs": [
+      "GCP_N2_STD_8_500K",
+      "ONPREM_CORE"
+    ],
+    "cols": [
+      "env",
+      "engine",
+      "module",
+      "n_pairs",
+      "base_med_s",
+      "opt_med_s",
+      "cold_base_s",
+      "cold_opt_s"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_v2_onprem_1120runs_stats.csv",
+    "file": "summary_v2_onprem_1120runs_stats.csv",
+    "bytes": 7171,
+    "rows": 56,
+    "sha256": "a06e45e644c772119779c5006852ee8dfefee75821f6b2f181b084685ebf4317",
+    "envs": [],
+    "cols": [
+      "cache_mode",
+      "module_code",
+      "engine",
+      "scale_rows",
+      "med_base_s",
+      "iqr_base_s",
+      "med_opt_s",
+      "iqr_opt_s"
+    ]
+  },
+  {
+    "rel_path": "processed_csv/summary_v2_ultrascale_300runs_stats.csv",
+    "file": "summary_v2_ultrascale_300runs_stats.csv",
+    "bytes": 11833,
+    "rows": 100,
+    "sha256": "34ba76b8da6dcaf2eda094b275c2325b5e2694230be4dcc058bd49df45d477e1",
+    "envs": [],
+    "cols": [
+      "tier_rows",
+      "spec",
+      "engine",
+      "runs",
+      "med_elap_s",
+      "iqr_elap_s",
+      "med_cpu_s",
+      "med_mem_mb"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/_archived_partial_runs/telemetry_phaseC_e2e_pipeline_E2_ZB.csv",
+    "file": "telemetry_phaseC_e2e_pipeline_E2_ZB.csv",
+    "bytes": 455,
+    "rows": 2,
+    "sha256": "03cff3074b47c4ccc24bd8693ebf5d8a2a0d2ce7e3e17167dd0d72fe26c88932",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "scale_tag",
+      "rows_in",
+      "engine",
+      "rep",
+      "s1_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/_archived_partial_runs/telemetry_phaseC_e2e_pipeline_N2_ZB.csv",
+    "file": "telemetry_phaseC_e2e_pipeline_N2_ZB.csv",
+    "bytes": 605,
+    "rows": 3,
+    "sha256": "fcde59f800d56beab16e6f2c15d88d28eb859b8cbdf11481ac1cd51f3a9629dc",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "scale_tag",
+      "rows_in",
+      "engine",
+      "rep",
+      "s1_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/dirty_src.csv",
+    "file": "dirty_src.csv",
+    "bytes": 38991335,
+    "rows": 500000,
+    "sha256": "d0588e4f1fa8ff2b230c8bb0a3803bf1d78326b5b4a9f97957ecb277e8131fd8",
+    "envs": [],
+    "cols": [
+      "rec_id",
+      "acct_id",
+      "dirty_amount",
+      "national_id",
+      "email",
+      "card_pan"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/fact_tx.csv",
+    "file": "fact_tx.csv",
+    "bytes": 24124924,
+    "rows": 500000,
+    "sha256": "ad8228a65de649a99e38547e7370ca7ee457e49ff3a9da8ec5746fc8912191a4",
+    "envs": [],
+    "cols": [
+      "tx_id",
+      "acct_id",
+      "tx_type",
+      "amount",
+      "fee_rate",
+      "channel",
+      "anomaly_score"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/master_accounts.csv",
+    "file": "master_accounts.csv",
+    "bytes": 828148,
+    "rows": 25000,
+    "sha256": "a24133b0415edc08b53c039775a8f573db93de63160ecfd8fa3b7b9fe38c0301",
+    "envs": [],
+    "cols": [
+      "acct_id",
+      "region_code",
+      "risk_tier",
+      "credit_limit"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv",
+    "file": "telemetry_onprem_concurrency_5engines_150runs.csv",
+    "bytes": 23323,
+    "rows": 150,
+    "sha256": "9330008b7c3f4a6223b94f7dac33966623efb64faef55e6b2056b0b906c3acd8",
+    "envs": [
+      "GCE_N2_INTEL_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv",
+    "file": "telemetry_onprem_core500k_5engines_720runs.csv",
+    "bytes": 106034,
+    "rows": 720,
+    "sha256": "183a49794fd2aeb41e90499f609adfecd35223e60447d9684226cafce26c5315",
+    "envs": [
+      "GCE_N2_INTEL_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "block_rep",
+      "rand_seq_in_eng",
+      "engine",
+      "spec",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_multiscale_5engines.csv",
+    "file": "telemetry_onprem_multiscale_5engines.csv",
+    "bytes": 45071,
+    "rows": 312,
+    "sha256": "c01a5ed03463b173b57aaabbacd2795323cea6981bc94216f310dc03ca03cac3",
+    "envs": [
+      "GCE_N2_INTEL_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "rep_no",
+      "engine",
+      "spec",
+      "rows_out",
+      "checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2_INTEL_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "file": "telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "bytes": 21165,
+    "rows": 150,
+    "sha256": "674149784560d0127a66693da8a09e99d83577445dfd08713332a8801fd10892",
+    "envs": [
+      "GCE_N2_INTEL_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "benchmark",
+      "scale_rows",
+      "engine",
+      "rep_no",
+      "query_id",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_concurrency_5engines_150runs.csv",
+    "file": "telemetry_onprem_concurrency_5engines_150runs.csv",
+    "bytes": 23190,
+    "rows": 150,
+    "sha256": "13a29a38e9eaf8a7ed0eae6f4d4b65e369228b35e2a628791e21ba8adf4bc9de",
+    "envs": [
+      "GCE_N2D_AMD_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_core500k_5engines_720runs.csv",
+    "file": "telemetry_onprem_core500k_5engines_720runs.csv",
+    "bytes": 105323,
+    "rows": 720,
+    "sha256": "83a119b793c1723e4f4b7cc9e6593b77f7650603b53d18e437b918d0ce9a4650",
+    "envs": [
+      "GCE_N2D_AMD_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "block_rep",
+      "rand_seq_in_eng",
+      "engine",
+      "spec",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_multiscale_5engines.csv",
+    "file": "telemetry_onprem_multiscale_5engines.csv",
+    "bytes": 44775,
+    "rows": 312,
+    "sha256": "328d6a80fb17a983e642c8d398acfc592cd1e63f1b4936635f1d9152d5634a3a",
+    "envs": [
+      "GCE_N2D_AMD_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "rep_no",
+      "engine",
+      "spec",
+      "rows_out",
+      "checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "file": "telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "bytes": 21047,
+    "rows": 150,
+    "sha256": "507f735cdc16e9f4d54003619d7c18d4e324e58a360dfba9bfc591381523735c",
+    "envs": [
+      "GCE_N2D_AMD_PDSSD"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "benchmark",
+      "scale_rows",
+      "engine",
+      "rep_no",
+      "query_id",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_100m_5engines_quiesced.csv",
+    "file": "telemetry_gce_100m_5engines_quiesced.csv",
+    "bytes": 17715,
+    "rows": 140,
+    "sha256": "41db47f24e8899384b24eff73b11a1b47b2741aec62fc6f19c21d39eceefba24",
+    "envs": [],
+    "cols": [
+      "tier_storage",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep_no",
+      "rows_out",
+      "checksum",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_live_3tier_and_100m_5engines/telemetry_gce_3tier_storage_20m.csv",
+    "file": "telemetry_gce_3tier_storage_20m.csv",
+    "bytes": 32777,
+    "rows": 270,
+    "sha256": "7a60b7ae0fbfc5c6d297b03c7c02815fb2a4a8eebfa884ea1f83c59752fb1945",
+    "envs": [],
+    "cols": [
+      "tier_storage",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep_no",
+      "rows_out",
+      "checksum",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_E2_ZB.csv",
+    "file": "telemetry_phaseC_clickbench_derived_10m_E2_ZB.csv",
+    "bytes": 3951,
+    "rows": 45,
+    "sha256": "a1b3dd4516a748e4348668d0c400a5e3631fb61477707eebc4b5eedbf2b5e3a1",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep",
+      "elapsed_s",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2_ZB.csv",
+    "file": "telemetry_phaseC_clickbench_derived_10m_N2_ZB.csv",
+    "bytes": 3945,
+    "rows": 45,
+    "sha256": "389cd175494a769b7afd8faf70b47e12f46e02b6848d14c2f4fa1a3a9429649d",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep",
+      "elapsed_s",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2D_ZB.csv",
+    "file": "telemetry_phaseC_clickbench_derived_10m_N2D_ZB.csv",
+    "bytes": 4052,
+    "rows": 45,
+    "sha256": "f430354c85761928e92eb67a8bd431b4b22c618850a92a71569a1d30e731c72b",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep",
+      "elapsed_s",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_clickbench_derived_10m_N2D_ZC.csv",
+    "file": "telemetry_phaseC_clickbench_derived_10m_N2D_ZC.csv",
+    "bytes": 4053,
+    "rows": 45,
+    "sha256": "e0e5fa0e8ff8833bcc2277325e665fdd577e971abb64db658117da51d096b1b0",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep",
+      "elapsed_s",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_E2_ZB.csv",
+    "file": "telemetry_phaseC_cold_warm_and_concurrency_E2_ZB.csv",
+    "bytes": 1904,
+    "rows": 15,
+    "sha256": "cd835a2c5e22cc00386a1c533b9e5e8d05283f71a49224be1359c938231e29c2",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "suite",
+      "engine",
+      "scale_rows",
+      "c_clients",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2_ZB.csv",
+    "file": "telemetry_phaseC_cold_warm_and_concurrency_N2_ZB.csv",
+    "bytes": 1905,
+    "rows": 15,
+    "sha256": "5da2295fc0885c84033f0ed101204d865358c6130ca2ec12481f8d6c4006c5c1",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "suite",
+      "engine",
+      "scale_rows",
+      "c_clients",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2D_ZB.csv",
+    "file": "telemetry_phaseC_cold_warm_and_concurrency_N2D_ZB.csv",
+    "bytes": 1934,
+    "rows": 15,
+    "sha256": "fa85cd67d86a97241769bac9dabc9bb2a0b627b1f4c5ac009ba9003302b08c54",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "suite",
+      "engine",
+      "scale_rows",
+      "c_clients",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_cold_warm_and_concurrency_N2D_ZC.csv",
+    "file": "telemetry_phaseC_cold_warm_and_concurrency_N2D_ZC.csv",
+    "bytes": 1934,
+    "rows": 15,
+    "sha256": "69be82165ad02939d89beb2b6287cea45aa2e5ca32c2ead60b1e75c04788791b",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "suite",
+      "engine",
+      "scale_rows",
+      "c_clients",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_100m_n10_N2D_100M_ZB.csv",
+    "file": "telemetry_phaseC_e2e_100m_n10_N2D_100M_ZB.csv",
+    "bytes": 3153,
+    "rows": 19,
+    "sha256": "095fc37708f13e013cbdd3f4a4d97effddcc03b2490ac89021c9aa77bcdf79a6",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "zone",
+      "machine_type",
+      "scale_rows",
+      "engine",
+      "rep",
+      "s1_load_s",
+      "s2_cleanse_idx_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_phaseC_multivm_calibration/telemetry_phaseC_e2e_100m_n10_N2D_100M_ZC.csv",
+    "file": "telemetry_phaseC_e2e_100m_n10_N2D_100M_ZC.csv",
+    "bytes": 3150,
+    "rows": 19,
+    "sha256": "0314014885f0b9f66cd0b4049c8f08c49e4950d4fac64b3f5c5c9e1d460756cb",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "zone",
+      "machine_type",
+      "scale_rows",
+      "engine",
+      "rep",
+      "s1_load_s",
+      "s2_cleanse_idx_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_3rdbms_fullddl_fixedchunk_N2D_ZB_M4CTL.csv",
+    "bytes": 6679,
+    "rows": 48,
+    "sha256": "8e2b669c012fe30b996347be8584e4e2a6a0495a273ddfb0a28e3ff841aed8d6",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "pattern",
+      "chunk_size",
+      "rep",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_e2_5spawn_cpu_heterogeneity.csv",
+    "file": "telemetry_rev2_cloud_e2_5spawn_cpu_heterogeneity.csv",
+    "bytes": 720,
+    "rows": 5,
+    "sha256": "fa6e1d7fa8f7c42e1aeb1f001ef3d043123d5e2cf5ab67a131f516b0be229544",
+    "envs": [],
+    "cols": [
+      "spawn_idx",
+      "vm_tag",
+      "zone",
+      "machine_type",
+      "cpu_model",
+      "vcpus",
+      "cpu_mhz",
+      "l3_cache"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZB_M4CTL.csv",
+    "bytes": 752,
+    "rows": 5,
+    "sha256": "cc45e2c06249012d2f039055572e383f05cf22889ab003773b56ac87c014ddce",
+    "envs": [
+      "N2D_ZB_M4CTL"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_hw_microprobe_N2D_ZC_TPCH10.csv",
+    "file": "telemetry_rev2_cloud_hw_microprobe_N2D_ZC_TPCH10.csv",
+    "bytes": 754,
+    "rows": 5,
+    "sha256": "ef2f63236419667ab2d32c67a9931724c615732d17d95be0a56ca33a787f22eb",
+    "envs": [
+      "N2D_ZC_TPCH10"
+    ],
+    "cols": [
+      "env",
+      "machine_type",
+      "zone",
+      "ssd_gb",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev2_controlled_campaigns/telemetry_rev2_cloud_tpch_sf10_6configs_N2D_ZC_TPCH10.csv",
+    "file": "telemetry_rev2_cloud_tpch_sf10_6configs_N2D_ZC_TPCH10.csv",
+    "bytes": 24461,
+    "rows": 216,
+    "sha256": "93dc873796ad0071ae539317ce4350d94dac1d368adb37d91dbf16d4e3178695",
+    "envs": [
+      "N2D_ZC_TPCH10"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "scale_factor",
+      "engine_config",
+      "load_index_s",
+      "query_id",
+      "cache_mode",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_100m_e2e_enginetuned_vs_uniform_N2D_W2_360E2E.csv",
+    "file": "telemetry_rev3_cloud_100m_e2e_enginetuned_vs_uniform_N2D_W2_360E2E.csv",
+    "bytes": 2305,
+    "rows": 15,
+    "sha256": "f18a86c62f0e1dfa0f243307e5e38eaa060193bc0604a1918638af312a713088",
+    "envs": [
+      "N2D_W2_360E2E"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "tuning_profile",
+      "rep",
+      "s1_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_disk_throttle_LOCAL_NVME_375G_N2D_W1B_150NV.csv",
+    "file": "telemetry_rev3_cloud_disk_throttle_LOCAL_NVME_375G_N2D_W1B_150NV.csv",
+    "bytes": 1327,
+    "rows": 8,
+    "sha256": "97a209b9eb74e63ec241639d634e7a5242e351219ec05292bb4d3fbb61810151",
+    "envs": [
+      "N2D_W1B_150NV"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "rep",
+      "s1_bulk_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_disk_throttle_PD_SSD_150G_N2D_W1B_150NV.csv",
+    "file": "telemetry_rev3_cloud_disk_throttle_PD_SSD_150G_N2D_W1B_150NV.csv",
+    "bytes": 1297,
+    "rows": 8,
+    "sha256": "312d533713383a3c23a61506a9c21f5df68b75702bc994e3d02933e10f8bc6b5",
+    "envs": [
+      "N2D_W1B_150NV"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "rep",
+      "s1_bulk_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_disk_throttle_PD_SSD_360G_N2D_W2_360E2E.csv",
+    "file": "telemetry_rev3_cloud_disk_throttle_PD_SSD_360G_N2D_W2_360E2E.csv",
+    "bytes": 1295,
+    "rows": 8,
+    "sha256": "413c4211956b1737b2c2c535ab02ef21f98b70b13ddf5ea4136fc933a793eeec",
+    "envs": [
+      "N2D_W2_360E2E"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "rep",
+      "s1_bulk_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_duckdb_sf10_parquet_build_N2D_W1A_CTL.csv",
+    "file": "telemetry_rev3_cloud_duckdb_sf10_parquet_build_N2D_W1A_CTL.csv",
+    "bytes": 372,
+    "rows": 3,
+    "sha256": "946a186795e7e30aaa095d4917240489fdd1d96b039847b7a22885620131d5cb",
+    "envs": [
+      "N2D_W1A_CTL"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "rep",
+      "csv_to_zstd3_parquet_s",
+      "warm_parquet_q6_s",
+      "parquet_total_mib",
+      "q6_checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_hw_microprobe_N2D_W1A_CTL.csv",
+    "file": "telemetry_rev3_cloud_hw_microprobe_N2D_W1A_CTL.csv",
+    "bytes": 632,
+    "rows": 5,
+    "sha256": "4546f6ccfd4648bde5391bcfeaa5b35fe12dcfea62f1deaf7de1b3347f05eed8",
+    "envs": [
+      "N2D_W1A_CTL"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s",
+      "sync_16k_iops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_hw_microprobe_N2D_W1B_150NV.csv",
+    "file": "telemetry_rev3_cloud_hw_microprobe_N2D_W1B_150NV.csv",
+    "bytes": 1185,
+    "rows": 10,
+    "sha256": "0bee1e29c71c6f6d69e65fd2af3cab289792e93a91011887c1b1329ff89eb97c",
+    "envs": [
+      "N2D_W1B_150NV"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s",
+      "sync_16k_iops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_hw_microprobe_N2D_W2_360E2E.csv",
+    "file": "telemetry_rev3_cloud_hw_microprobe_N2D_W2_360E2E.csv",
+    "bytes": 642,
+    "rows": 5,
+    "sha256": "958973f0d716f66c169d8dce5338858f058b6ab2ba3a54bf8da82f0c5806d05b",
+    "envs": [
+      "N2D_W2_360E2E"
+    ],
+    "cols": [
+      "env",
+      "storage_tier",
+      "disk_gib",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s",
+      "sync_16k_iops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_mariadb_mysql_sf10_q6_q12_forensics_N2D_W1A_CTL.csv",
+    "file": "telemetry_rev3_cloud_mariadb_mysql_sf10_q6_q12_forensics_N2D_W1A_CTL.csv",
+    "bytes": 3480,
+    "rows": 24,
+    "sha256": "1660b7ad56187af7fde7b49e63edce65a3c939045b43e9c5ab558a2d6e466689",
+    "envs": [
+      "N2D_W1A_CTL"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "engine",
+      "schema_mode",
+      "load_idx_s",
+      "query_id",
+      "pass_mode",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev3_empirical_closure/telemetry_rev3_cloud_mysql_ddl_threads_2m_N2D_W1A_CTL.csv",
+    "file": "telemetry_rev3_cloud_mysql_ddl_threads_2m_N2D_W1A_CTL.csv",
+    "bytes": 2965,
+    "rows": 20,
+    "sha256": "15ce6f70204844e0290507ee3166343dc00a62362ed79837203401f594407155",
+    "envs": [
+      "N2D_W1A_CTL"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "engine",
+      "config_label",
+      "ddl_threads",
+      "scale_rows",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_cloud_100m_e2e_matched360g_completion_N2D_R5_360G.csv",
+    "file": "telemetry_rev5_cloud_100m_e2e_matched360g_completion_N2D_R5_360G.csv",
+    "bytes": 2196,
+    "rows": 12,
+    "sha256": "110e48ce2803fe7d07f8830a21c73be9ffbcf0c44fbf150ce0d38539cc00055d",
+    "envs": [
+      "N2D_R5_360G"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "tuning_profile",
+      "rep",
+      "s1_load_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_cloud_20m_s2_substage_sha2_N2D_R5_360G.csv",
+    "file": "telemetry_rev5_cloud_20m_s2_substage_sha2_N2D_R5_360G.csv",
+    "bytes": 4888,
+    "rows": 36,
+    "sha256": "a5062d1b0a28c63f6cd722902df64587ec889eda3958735ea245401d72f02e19",
+    "envs": [
+      "N2D_R5_360G"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "rep",
+      "substage",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_cloud_anchor_20m_warm_N2D_R5_360G.csv",
+    "file": "telemetry_rev5_cloud_anchor_20m_warm_N2D_R5_360G.csv",
+    "bytes": 23073,
+    "rows": 165,
+    "sha256": "f21538fe0b5ca1f804af2813b2f0008be153ed5753c65ad4a504cbe0e33f0f6c",
+    "envs": [
+      "N2D_R5_360G"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_cloud_tpch_sf10_matched_index_3rdbms_N2D_R5_360G.csv",
+    "file": "telemetry_rev5_cloud_tpch_sf10_matched_index_3rdbms_N2D_R5_360G.csv",
+    "bytes": 11232,
+    "rows": 72,
+    "sha256": "e33911d9d9116d41907523f681938c36589a3ebba6300e34f872b267bf07f5ff",
+    "envs": [
+      "N2D_R5_360G"
+    ],
+    "cols": [
+      "env",
+      "ssd_gib",
+      "cpu_model",
+      "scale_factor",
+      "engine_config",
+      "schema_mode",
+      "load_data_s",
+      "index_build_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_local_20m_warm_resource_vectors.csv",
+    "file": "telemetry_rev5_local_20m_warm_resource_vectors.csv",
+    "bytes": 33993,
+    "rows": 165,
+    "sha256": "936be08fbc1b81141b53a185df6e0aa564cabcdad0eec2bd7216dd30f791a843",
+    "envs": [
+      "LOCAL_WSL2"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev5_empirical_closure/telemetry_rev5_local_s2_substage_sha2_forensics.csv",
+    "file": "telemetry_rev5_local_s2_substage_sha2_forensics.csv",
+    "bytes": 18980,
+    "rows": 110,
+    "sha256": "6deb76ff86fade13f4e08eb4dbf20d0be151fa808ac9d80ebfcbbdf8cc6faf70",
+    "envs": [
+      "LOCAL_WSL2_DOCKER"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "scale_rows",
+      "engine",
+      "rep",
+      "substage",
+      "elapsed_s",
+      "wal_redo_mib"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_E2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_E2_ZB_1.csv",
+    "bytes": 20355,
+    "rows": 150,
+    "sha256": "7d6af83b674065160e4d8bbda6e58cf511c9158173a90b5653258e6351bf861c",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_E2_ZC_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_E2_ZC_1.csv",
+    "bytes": 20352,
+    "rows": 150,
+    "sha256": "28ff550e3c5b44b4b148f2d014292fc61e338020f520dba8c70cba0b1c29dfd0",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_N2_ZB_1.csv",
+    "bytes": 22866,
+    "rows": 150,
+    "sha256": "edb75f664bafeeb24a50e7da2ff034743e9232b92111c02c016a0af5244b9dd4",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_N2_ZC_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_N2_ZC_1.csv",
+    "bytes": 22872,
+    "rows": 150,
+    "sha256": "24857a8e44a10492faa853612256ac8f9952f87450fb9551580c3232ea9d125c",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_N2D_ZB_1.csv",
+    "bytes": 20648,
+    "rows": 150,
+    "sha256": "8ae6ffe6099ef6b1b7d8ccbec536433dc19298962d076e42ab9b289bd6d94cef",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_N2D_ZB_2.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_N2D_ZB_2.csv",
+    "bytes": 20645,
+    "rows": 150,
+    "sha256": "beb30ab7a1fd28e637e786d15cd4bfa64effd31f57a1338db42d99ba95d9e4e1",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_clickbench10m_n10_N2D_ZC_1.csv",
+    "file": "telemetry_rev_cloud_clickbench10m_n10_N2D_ZC_1.csv",
+    "bytes": 20653,
+    "rows": 150,
+    "sha256": "71c43e61f6e1054e451f564802f797bba9118d8e4fb45a8cf71bfe10022cac18",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "zone",
+      "cpu_model",
+      "engine",
+      "load_s",
+      "query_id",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_concurrency_10m_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_concurrency_10m_N2_ZB_1.csv",
+    "bytes": 13430,
+    "rows": 90,
+    "sha256": "0b0d6875d19ecf21463a2b9b2d110d5622822643b4fa21037f3120166a78bda3",
+    "envs": [
+      "N2_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_concurrency_10m_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_concurrency_10m_N2D_ZB_1.csv",
+    "bytes": 11999,
+    "rows": 90,
+    "sha256": "ce2e09160131eea05d55457bfe2f4a5318f9b3f9a4217e39442dde907f52f036",
+    "envs": [
+      "N2D_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_fullddl_m4_10m_100m_N2D_ZC_1.csv",
+    "file": "telemetry_rev_cloud_fullddl_m4_10m_100m_N2D_ZC_1.csv",
+    "bytes": 754,
+    "rows": 4,
+    "sha256": "9a748e5a36fbabb876022167b07c02ececd4e56d191b0c7cd4939c6a48b9abc3",
+    "envs": [
+      "N2D_ZC_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "chunk_size",
+      "dirty_pct",
+      "pattern",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_gcs_parquet_10m_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_gcs_parquet_10m_N2_ZB_1.csv",
+    "bytes": 941,
+    "rows": 5,
+    "sha256": "6c8a518d44a924d2031464d854ce3aede302898ac78f7e2f25f0451c4959f4c6",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "zone",
+      "cpu_model",
+      "tier_rows",
+      "rep",
+      "raw_csv_mib",
+      "parquet_zstd_mib",
+      "gcs_upload_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_gcs_parquet_10m_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_gcs_parquet_10m_N2D_ZB_1.csv",
+    "bytes": 858,
+    "rows": 5,
+    "sha256": "9741fe27dde45481ca58712cbe10260b60539c1ac96a158fd75df6857c2b7aa2",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "zone",
+      "cpu_model",
+      "tier_rows",
+      "rep",
+      "raw_csv_mib",
+      "parquet_zstd_mib",
+      "gcs_upload_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_gcs_parquet_10m_N2D_ZC_1.csv",
+    "file": "telemetry_rev_cloud_gcs_parquet_10m_N2D_ZC_1.csv",
+    "bytes": 862,
+    "rows": 5,
+    "sha256": "83510cf088a6114fcfd76730f7a1ae4bfb00c8d71e78acf5b5cc4e34e29083f8",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "zone",
+      "cpu_model",
+      "tier_rows",
+      "rep",
+      "raw_csv_mib",
+      "parquet_zstd_mib",
+      "gcs_upload_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_uniform65_vs_tuned_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_uniform65_vs_tuned_N2_ZB_1.csv",
+    "bytes": 23918,
+    "rows": 160,
+    "sha256": "d8981f29cd9867a7840b6430de133779095345b9f9ada199e7af0933ca556977",
+    "envs": [
+      "N2_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_uniform65_vs_tuned_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_uniform65_vs_tuned_N2D_ZB_1.csv",
+    "bytes": 21367,
+    "rows": 160,
+    "sha256": "b72f856fe6d56cc9f4483a04f0066fea27042146ceae7e7ff808154443147004",
+    "envs": [
+      "N2D_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_warm_daemon_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_warm_daemon_N2_ZB_1.csv",
+    "bytes": 125660,
+    "rows": 845,
+    "sha256": "364d50d8a1433b654a09a29939fa3768dd6770f09793b88a7c05888509286f2e",
+    "envs": [
+      "N2_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_warm_daemon_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_warm_daemon_N2D_ZB_1.csv",
+    "bytes": 112141,
+    "rows": 845,
+    "sha256": "7074a800453bb0d9211979d9142687d995f1f197a1122b4c23f217845e5cbcc6",
+    "envs": [
+      "N2D_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_warm_tpch_sf1_N2_ZB_1.csv",
+    "file": "telemetry_rev_cloud_warm_tpch_sf1_N2_ZB_1.csv",
+    "bytes": 14484,
+    "rows": 120,
+    "sha256": "1cd6054cab0cd6fc70d5c43e1e9d0280faeb6df7f405ecde48bf9f3fc16eb301",
+    "envs": [
+      "N2_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "cache_mode",
+      "scale_factor",
+      "engine",
+      "query_id",
+      "rep",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/gcp_rev_phase4_multivm_warm/telemetry_rev_cloud_warm_tpch_sf1_N2D_ZB_1.csv",
+    "file": "telemetry_rev_cloud_warm_tpch_sf1_N2D_ZB_1.csv",
+    "bytes": 12549,
+    "rows": 120,
+    "sha256": "8496b183b8d307bc8bdfcc192e5ab025f0b18f94d75438c6a5bd83565fcc2453",
+    "envs": [
+      "N2D_ZB_1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "cache_mode",
+      "scale_factor",
+      "engine",
+      "query_id",
+      "rep",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_gcp_930runs_verified.csv",
+    "file": "telemetry_gcp_930runs_verified.csv",
+    "bytes": 187085,
+    "rows": 930,
+    "sha256": "d92ad52504c8d811fc0aa62ffeca60ce9088559d098f3bfc52637ed08acec814",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "campaign_tag",
+      "scale_factor",
+      "skew_mode",
+      "dirty_rate",
+      "module_code",
+      "variant_name",
+      "cache_mode"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_gcp_ultrascale_100m.csv",
+    "file": "telemetry_gcp_ultrascale_100m.csv",
+    "bytes": 14424,
+    "rows": 75,
+    "sha256": "ab292fe3962cd6869068d9bf1c5a95eb1b0e59b5a70580e6ba7246e4da4b7452",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "campaign_tag",
+      "scale_factor",
+      "skew_mode",
+      "dirty_rate",
+      "module_code",
+      "variant_name",
+      "cache_mode"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_v2_gcp_core_3engines.csv",
+    "file": "telemetry_v2_gcp_core_3engines.csv",
+    "bytes": 58616,
+    "rows": 420,
+    "sha256": "120d024617c030727322c7dd5503317e772656bd713df0cdc58ad907af7a465f",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "env_loc",
+      "tier_rows",
+      "cache_state",
+      "rep_no",
+      "spec",
+      "engine",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_v2_gcp_ultrascale_3engines.csv",
+    "file": "telemetry_v2_gcp_ultrascale_3engines.csv",
+    "bytes": 32737,
+    "rows": 216,
+    "sha256": "15c8d1ac5f5da3c7d2379b9aff852dcbc1148d8e78aac876756b48aae5e9e495",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "env_loc",
+      "tier_rows",
+      "cache_state",
+      "rep_no",
+      "spec",
+      "engine",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_v2_onprem_4engines_1120runs.csv",
+    "file": "telemetry_v2_onprem_4engines_1120runs.csv",
+    "bytes": 160697,
+    "rows": 1120,
+    "sha256": "29a375c30ddf5dab12389b9fa32cce0b80bfd59d43355d7524e9ba188f224cd4",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "env_loc",
+      "rep_no",
+      "cache_mode",
+      "module_code",
+      "variant_name",
+      "engine",
+      "scale_rows"
+    ]
+  },
+  {
+    "rel_path": "raw_logs/telemetry_v2_ultrascale_4engines.csv",
+    "file": "telemetry_v2_ultrascale_4engines.csv",
+    "bytes": 44294,
+    "rows": 300,
+    "sha256": "4c437b5b2db606fdf04024168bb7ac5e17088315d4c275352b5252bc36f6d324",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "env_loc",
+      "tier_rows",
+      "rep_no",
+      "spec",
+      "engine",
+      "rows_out",
+      "checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_concurrency_5engines_150runs.csv",
+    "file": "telemetry_onprem_concurrency_5engines_150runs.csv",
+    "bytes": 22996,
+    "rows": 150,
+    "sha256": "7737a86c654fc551df1bb24eeb68f986c523ec77a64111c249648cd08f348da5",
+    "envs": [
+      "ONPREM_WSL2_EXT4"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_core500k_5engines_720runs.csv",
+    "file": "telemetry_onprem_core500k_5engines_720runs.csv",
+    "bytes": 104813,
+    "rows": 720,
+    "sha256": "c5a4559f3c3e74074f9157a40211926f2e6701dd10244bac1fcffddf1bf1eabe",
+    "envs": [
+      "ONPREM_WSL2_EXT4"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "block_rep",
+      "rand_seq_in_eng",
+      "engine",
+      "spec",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_memory_sensitivity_180runs.csv",
+    "file": "telemetry_onprem_memory_sensitivity_180runs.csv",
+    "bytes": 16868,
+    "rows": 180,
+    "sha256": "74761bc5ae96f678ed425f92e2cc923877df173a7944cbae19865222a825b0fe",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "engine",
+      "mem_gib",
+      "internal_buf_mb",
+      "spec",
+      "rows",
+      "rep_no",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_multiscale_5engines.csv",
+    "file": "telemetry_onprem_multiscale_5engines.csv",
+    "bytes": 91495,
+    "rows": 624,
+    "sha256": "f36b77964c48a9b643003612c4ef55b034b27844fb39ddf4f6534db262017f15",
+    "envs": [
+      "ONPREM_WSL2_EXT4"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "tier_rows",
+      "rep_no",
+      "engine",
+      "spec",
+      "rows_out",
+      "checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_outofcore_20m_cgroup_4_8_16gib.csv",
+    "file": "telemetry_onprem_outofcore_20m_cgroup_4_8_16gib.csv",
+    "bytes": 3610,
+    "rows": 30,
+    "sha256": "29381aaeb6e9d4d27ea5915d4fc10343eb91274299da1b0694b4ddb042156470",
+    "envs": [],
+    "cols": [
+      "engine",
+      "mem_gib",
+      "internal_buf_mib",
+      "spec",
+      "rows_in",
+      "rows_out",
+      "checksum",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_quiesce_mariadb_100m_m2_5reps.csv",
+    "file": "telemetry_onprem_quiesce_mariadb_100m_m2_5reps.csv",
+    "bytes": 722,
+    "rows": 5,
+    "sha256": "7d828938329624b177da3d0fccdec6eed0b6b33d8b84b97681891ef33ab04aaa",
+    "envs": [],
+    "cols": [
+      "rep_no",
+      "engine",
+      "spec",
+      "tier_rows",
+      "dirty_pages_at_start",
+      "rows_out",
+      "checksum",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_rootcause_diagnostics.csv",
+    "file": "telemetry_onprem_rootcause_diagnostics.csv",
+    "bytes": 755,
+    "rows": 6,
+    "sha256": "3ad74949324ddb421e1adc8350df00765ddf52fc77c0ca45c63f3bafeb353eb3",
+    "envs": [],
+    "cols": [
+      "engine",
+      "spec",
+      "rows",
+      "elapsed_s",
+      "wal_or_redo_mb",
+      "data_written_mb",
+      "buffer_hit_ratio",
+      "pages_read_disk"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_90runs.csv",
+    "file": "telemetry_onprem_tpch_sf10_90runs.csv",
+    "bytes": 8792,
+    "rows": 90,
+    "sha256": "8d3b42ac97076621865c3e01e7972e16c74abe992b391794e79ef08fe71a6f9a",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "scale_factor",
+      "lineitem_rows",
+      "engine",
+      "query_id",
+      "rep_no",
+      "cache_state",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_realdata_compression.csv",
+    "file": "telemetry_onprem_tpch_sf10_realdata_compression.csv",
+    "bytes": 1155,
+    "rows": 13,
+    "sha256": "9691754ee986ba214359359f67c1efcff7cc33cedfbd090d8deac5b2b6d699a9",
+    "envs": [],
+    "cols": [
+      "engine",
+      "codec_level",
+      "table_rows",
+      "write_elapsed_s",
+      "cgroup_cpu_s",
+      "disk_mib",
+      "bytes_per_row",
+      "compression_ratio_x"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_tpch_sf10_verified_90runs.csv",
+    "file": "telemetry_onprem_tpch_sf10_verified_90runs.csv",
+    "bytes": 9097,
+    "rows": 90,
+    "sha256": "bb6cddfbf5de4d55c572e3b2512f44a798459f7094be8d9cc2fd11c04b175c81",
+    "envs": [],
+    "cols": [
+      "run_id",
+      "scale_factor",
+      "lineitem_rows",
+      "engine",
+      "query_id",
+      "rep_no",
+      "cache_state",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "file": "telemetry_onprem_tpch_sf1_5engines_150runs.csv",
+    "bytes": 20923,
+    "rows": 150,
+    "sha256": "d7906c6231497ea529545857538aa2f6a2a9dff9d16049816d601c74ef671e94",
+    "envs": [
+      "ONPREM_WSL2_EXT4"
+    ],
+    "cols": [
+      "run_id",
+      "env",
+      "benchmark",
+      "scale_rows",
+      "engine",
+      "rep_no",
+      "query_id",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_onprem_wal_redo_and_chunked_dml_ablation.csv",
+    "file": "telemetry_onprem_wal_redo_and_chunked_dml_ablation.csv",
+    "bytes": 2667,
+    "rows": 18,
+    "sha256": "7d1a22fe350a71fd2ced9cc1ec11365cdbdbc9ba036b66574f650e148a84b7bf",
+    "envs": [],
+    "cols": [
+      "engine",
+      "wal_redo_config",
+      "dml_pattern",
+      "rows_in",
+      "rows_clean",
+      "checksum",
+      "elapsed_s",
+      "cgroup_cpu_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_phaseB_duckdb_inprocess_concurrency_and_coldstart.csv",
+    "file": "telemetry_phaseB_duckdb_inprocess_concurrency_and_coldstart.csv",
+    "bytes": 497,
+    "rows": 7,
+    "sha256": "a0321e181298ff01e269910ef1635f2b3ef2051522499fc386b79a1fc5c3aa77",
+    "envs": [],
+    "cols": [
+      "record_type",
+      "c_clients",
+      "architecture_mode",
+      "metric_1",
+      "metric_2"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_phaseB_fair_m1_batch_ablation.csv",
+    "file": "telemetry_phaseB_fair_m1_batch_ablation.csv",
+    "bytes": 643,
+    "rows": 10,
+    "sha256": "f352e10097d1217c9e271b4949e94f4a94b17b58c08287b1e7f75a357bce2b08",
+    "envs": [],
+    "cols": [
+      "engine",
+      "rows",
+      "m1_mode",
+      "elapsed_s",
+      "checksum"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_phaseB_stock_wal_and_fair_m4_full_ddl.csv",
+    "file": "telemetry_phaseB_stock_wal_and_fair_m4_full_ddl.csv",
+    "bytes": 2367,
+    "rows": 24,
+    "sha256": "696de4962a92cfc95e6d7161d6a271ffb79b4fa170bda378caef70864a4818a7",
+    "envs": [],
+    "cols": [
+      "engine",
+      "wal_mode",
+      "kernel_wal_param",
+      "dirty_pct",
+      "pattern",
+      "elapsed_s",
+      "wal_redo_mib",
+      "verify"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev2_hw_microprobe_local.csv",
+    "file": "telemetry_rev2_hw_microprobe_local.csv",
+    "bytes": 659,
+    "rows": 5,
+    "sha256": "c4463a40528d1fc4b99094e753319ca8348c31c0b59125573a5a98104ff2b196",
+    "envs": [
+      "LOCAL_WSL2"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "rep",
+      "seq_write_mib_s",
+      "seq_read_mib_s",
+      "sync_16k_iops",
+      "sync_16k_lat_ms",
+      "cpu1_sha256_kops_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev2_local_duckdb_3mode_harness_ablation.csv",
+    "file": "telemetry_rev2_local_duckdb_3mode_harness_ablation.csv",
+    "bytes": 18123,
+    "rows": 117,
+    "sha256": "9e3c38e10279bb5a1592895c1be4336fe25e7fedd5ca5ada297158c29a280431",
+    "envs": [
+      "LOCAL_WSL2"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "tier_rows",
+      "harness_mode",
+      "query_spec",
+      "rep",
+      "wall_elapsed_s",
+      "daemon_inner_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev2_local_warm_resource_vectors.csv",
+    "file": "telemetry_rev2_local_warm_resource_vectors.csv",
+    "bytes": 133909,
+    "rows": 669,
+    "sha256": "9a22d4a7837df21a143e9045bef1f24f1380596a9a92de827b96180c7cd86957",
+    "envs": [
+      "LOCAL_WSL2"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep",
+      "elapsed_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev_local_concurrency_10m_5engines.csv",
+    "file": "telemetry_rev_local_concurrency_10m_5engines.csv",
+    "bytes": 14317,
+    "rows": 90,
+    "sha256": "7aef116f63c7a408c19c5f8399e2e40d201eefdb7f2616287ab42dc712a0b7da",
+    "envs": [
+      "LOC_CONC10M"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "tier_rows",
+      "engine",
+      "workload_mode",
+      "concurrency_c",
+      "rep_no",
+      "total_ops"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev_local_fullddl_m4_10m_100m.csv",
+    "file": "telemetry_rev_local_fullddl_m4_10m_100m.csv",
+    "bytes": 863,
+    "rows": 4,
+    "sha256": "ac7a828085a01a630079f3f43dc210df3d246f3f816002c625f91eb2771131d5",
+    "envs": [
+      "LOC_M4_SCALE"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "engine",
+      "scale_rows",
+      "chunk_size",
+      "dirty_pct",
+      "pattern",
+      "data_phase_s"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev_local_uniform65_vs_enginetuned_10m.csv",
+    "file": "telemetry_rev_local_uniform65_vs_enginetuned_10m.csv",
+    "bytes": 25066,
+    "rows": 160,
+    "sha256": "39a16a525cebab58d2a3ad36cc04c546870916c3c98120e21f85fc6d4a8512da",
+    "envs": [
+      "LOC_TUNE"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev_local_warm_daemon_multiscale.csv",
+    "file": "telemetry_rev_local_warm_daemon_multiscale.csv",
+    "bytes": 131608,
+    "rows": 845,
+    "sha256": "6f18a5e68d01200d7939cedd0c767d9b90103bc184cc57c8d959c96b61e9f4db",
+    "envs": [
+      "LOC_WARM"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "profile",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "rep"
+    ]
+  },
+  {
+    "rel_path": "raw_logs_5engines_oss/telemetry_rev_local_warm_tpch_sf1_5engines.csv",
+    "file": "telemetry_rev_local_warm_tpch_sf1_5engines.csv",
+    "bytes": 16036,
+    "rows": 120,
+    "sha256": "3dc299ad62a75e73f352c781ebdf4c407cde920adfbce6ba9b00e82bdd2cedd5",
+    "envs": [
+      "LOC_WARM_TPCH1"
+    ],
+    "cols": [
+      "env",
+      "cpu_model",
+      "cache_mode",
+      "scale_factor",
+      "engine",
+      "query_id",
+      "rep",
+      "rows_out"
+    ]
+  },
+  {
+    "rel_path": "rev_synthesis_reports/clickbench10m_by_vm_engine_query.csv",
+    "file": "clickbench10m_by_vm_engine_query.csv",
+    "bytes": 3507,
+    "rows": 45,
+    "sha256": "94ef4448f3a90027e99b5b631c7e7f95dbc070df4d661f40051f932df33734d2",
+    "envs": [],
+    "cols": [
+      "machine_type",
+      "engine",
+      "query_id",
+      "n_runs",
+      "median_s",
+      "ci95_lo_s",
+      "ci95_hi_s",
+      "iqr_s"
+    ]
+  },
+  {
+    "rel_path": "rev_synthesis_reports/clickbench10m_vm_engine_query_summary.csv",
+    "file": "clickbench10m_vm_engine_query_summary.csv",
+    "bytes": 6563,
+    "rows": 63,
+    "sha256": "c085408e885d6bf82ab9edbc849d47685c3d4d879f910ded828df05a7083b763",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "machine_type",
+      "cpu_model",
+      "engine",
+      "query_id",
+      "n",
+      "median_s",
+      "ci95_lo_s"
+    ]
+  },
+  {
+    "rel_path": "rev_synthesis_reports/warm_daemon_by_tier_mode_engine_spec.csv",
+    "file": "warm_daemon_by_tier_mode_engine_spec.csv",
+    "bytes": 30944,
+    "rows": 446,
+    "sha256": "719dcc8ab0c948de293ab8950cfb16040ce079d89301c198133e21e135d497af",
+    "envs": [],
+    "cols": [
+      "tier_rows",
+      "cache_mode",
+      "engine",
+      "spec",
+      "n_runs",
+      "median_s",
+      "ci95_lo_s",
+      "ci95_hi_s"
+    ]
+  },
+  {
+    "rel_path": "rev_synthesis_reports/warm_daemon_cloud_summary.csv",
+    "file": "warm_daemon_cloud_summary.csv",
+    "bytes": 21647,
+    "rows": 244,
+    "sha256": "cc304fa5a65caf43801758c81ab2ab6b7a55aea1fb08bff81794d06d377480a6",
+    "envs": [],
+    "cols": [
+      "vm_tag",
+      "cache_mode",
+      "tier_rows",
+      "engine",
+      "spec",
+      "n",
+      "median_s",
+      "mean_s"
+    ]
+  },
+  {
+    "rel_path": "task3_outofcore_ablation_data/dirty_20m.csv",
+    "file": "dirty_20m.csv",
+    "bytes": 1897225937,
+    "rows": 19999999,
+    "sha256": "d185a644d5271e417738a3d65657254036b3d167acbb24c375aa33eab0297c0e",
+    "envs": [],
+    "cols": [
+      "1",
+      "8353",
+      "99.82",
+      "0.0056",
+      "citizen_id_9751174486552",
+      "payload_segment_83672_audit_trail_record"
+    ]
+  },
+  {
+    "rel_path": "task3_outofcore_ablation_data/dirty_5m.csv",
+    "file": "dirty_5m.csv",
+    "bytes": 470972780,
+    "rows": 4999999,
+    "sha256": "f6496015913a8b4b8b9feba82e0184ce46fdb97ad25a6d1959d3bbd938b15597",
+    "envs": [],
+    "cols": [
+      "1",
+      "8353",
+      "99.82",
+      "0.0056",
+      "citizen_id_9751174486552",
+      "payload_segment_83672_audit_trail_record"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/customer.csv",
+    "file": "customer.csv",
+    "bytes": 1215073,
+    "rows": -1,
+    "sha256": "43f90a0396128e7a62f9749698ff631f8079a771384b41440d939f0f2a80d3cb",
+    "envs": [],
+    "cols": [
+      "ERR:Error tokenizing data. C error: Expected 5 fields in line 54, saw 6\n"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/lineitem.csv",
+    "file": "lineitem.csv",
+    "bytes": 37330055,
+    "rows": -1,
+    "sha256": "6da00aab9a8c8713bd3f24a2d25b0904912b7408fffd8f7fd0e5161a4d5d4ab8",
+    "envs": [],
+    "cols": [
+      "ERR:Error tokenizing data. C error: Expected 1 fields in line 3, saw 2\n"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/nation.csv",
+    "file": "nation.csv",
+    "bytes": 2192,
+    "rows": -1,
+    "sha256": "63630d49b3d5a943f85e85a02b28c97f427130eb79d5280b242729b023feda11",
+    "envs": [],
+    "cols": [
+      "ERR:Error tokenizing data. C error: Expected 1 fields in line 4, saw 2\n"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/orders.csv",
+    "file": "orders.csv",
+    "bytes": 8458250,
+    "rows": -1,
+    "sha256": "aaa78f2e21fa275380f178589ecf02e1fd5c99439d2165708f7e366e55464068",
+    "envs": [],
+    "cols": [
+      "ERR:Error tokenizing data. C error: Expected 2 fields in line 109, saw 3\n"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/region.csv",
+    "file": "region.csv",
+    "bytes": 383,
+    "rows": 4,
+    "sha256": "6022197031f809de4adea276957e2e45d62b23b6424c85df8f9811473ecb76af",
+    "envs": [],
+    "cols": [
+      "0|AFRICA|lar deposits. blithely final packages cajole. regular waters are final requests. regular accounts are according to"
+    ]
+  },
+  {
+    "rel_path": "tpch_parity_gate_tmp/supplier.csv",
+    "file": "supplier.csv",
+    "bytes": 70338,
+    "rows": -1,
+    "sha256": "42eb2cf076e4a8c13005c95b9c1c58c100d632fcb8fc82dda1ad6e6586f4bb26",
+    "envs": [],
+    "cols": [
+      "ERR:Error tokenizing data. C error: Expected 2 fields in line 11, saw 4\n"
+    ]
+  }
+]

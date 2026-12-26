@@ -1,7 +1,7 @@
 import subprocess
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 
 # 1. Stage .gitignore and manuscript directory cleanly (respecting .gitignore for .aux/.log)
 for base_p in [".gitignore", "08_analysis_and_manuscript_v2"]:

@@ -27,8 +27,8 @@ GCE AMD (\texttt{N2D}, 3-VM) & \texttt{n2d-standard-8} (EPYC 7B13) & $8$ dedicat
 \texttt{M5}--\texttt{M6} (Parallel / Join) & Serial/Lookup $\rightarrow$ Vector/Hash & $1$-worker scan; repeated skewed Zipfian dimension lookups & $4$-worker intra-VM rollup; hash / sorted zone-map join (+\emph{Engine-Tuned}) & Intra-VM vCPU scaling \& cgroup temp-sort spill \\
 \texttt{M7} \& \texttt{E2E\_PIPE} ($10^8$) & Raw Storage $\rightarrow$ Pooled/GCS & Uncompressed heap/InnoDB/\texttt{NONE}; isolated 7-module sum & Columnar/Parquet \texttt{ZSTD(3)}, $M$-table PD pool ($10\text{ GiB}$ floor) \& \texttt{GCS} & Quantized GiB-mo ($H_{\mathrm{arch}}^{*}, f_{\mathrm{crit}}^{*}$) \& $60\text{s}$ VM floor \\
 \midrule
-\multicolumn{5}{l}{\textbf{Nickerson Convergence \& Run Inventory (\FinOpsGrandTotalRuns{} Runs / \FinOpsActiveCsvCount{} CSVs):} Iter.~1 (C2E) mapped GCE SKU vectors $\rightarrow$ Iter.~2 (E2C) classified \texttt{M1}--\texttt{M7} across 5 DBMSs $\rightarrow$ Iter.~3 (E2C) split} \\
-\multicolumn{5}{l}{baseline ($5{,}384$), warm-daemon ($2{,}535$), 7-VM ClickBench ($1{,}050$), Engine-Tuned ($480$), Concurrency ($270$), Warm TPC-H ($360$), GCS ($15$), \& Rev-2 Resource-Vector/DDL/SF10-Tuned/3-Mode/E2 ($1{,}070$);} \\
+\multicolumn{5}{l}{\textbf{Nickerson Convergence \& Run Inventory (\FinOpsGrandTotalRuns{} Active Runs / \FinOpsActiveCsvCount{} CSVs; $+2$ archived interrupted partial CSVs [$5$ runs] reconciled separately):} Iter.~1 (C2E) mapped GCE SKU vectors $\rightarrow$ Iter.~2 (E2C) classified \texttt{M1}--\texttt{M7} across 5 DBMSs $\rightarrow$ Iter.~3 (E2C) split} \\
+\multicolumn{5}{l}{cold-spawn vs.\ warm-daemon ($2{,}535$ runs), fair batched/Full-DDL/$10^8$ E2E/storage ($5{,}384$ baseline), 7-VM ClickBench-10M ($1{,}050$), Engine-Tuned ($480$), 10M Concurrency ($270$), Warm TPC-H-derived ($360$), \& GCS ($15$);} \\
 \multicolumn{5}{l}{satisfying O1--O8 (all objects classified, zero cell merges/splits in Iter.~3, mutually exclusive \& collectively exhaustive [MECE] tuples) and S1--S5 (concise $8\times 5$, robust, comprehensive, extendible to GCS, explanatory).} \\
 \bottomrule
 \end{tabular}%

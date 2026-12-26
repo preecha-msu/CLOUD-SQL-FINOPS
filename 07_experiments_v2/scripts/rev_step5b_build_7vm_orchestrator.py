@@ -10,7 +10,7 @@ Step 5B Builder:
 import ast
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 WP = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 ORC_P = V2 / "07_experiments_v2/scripts/rev_step5b_gce_multi_instance_orchestrator.py"
 
@@ -53,7 +53,7 @@ ap.add_argument("--dry-run", action="store_true")
 ap.add_argument("--execute", action="store_true")
 args = ap.parse_args()
 
-V2         = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = Path(__file__).resolve().parents[2]
 SDK_ROOT   = Path(r"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk")
 BUNDLED_PY = SDK_ROOT / "platform/bundledpython/python.exe"
 GCLOUD_PY  = SDK_ROOT / "lib/gcloud.py"

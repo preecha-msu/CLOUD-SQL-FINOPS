@@ -11,7 +11,7 @@ Extends finops_unified_warm_benchmark_worker.py with:
 import ast
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 WP = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 
 src = WP.read_text("utf-8")

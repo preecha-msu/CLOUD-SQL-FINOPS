@@ -6,7 +6,7 @@ and phaseC_remote_vm_worker.py so Phase 3 & 4 real executions preserve exact che
 """
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 SC = V2 / "07_experiments_v2/scripts"
 PL = V2 / "07_experiments_v2/gcp_cloud_payload"
 LAKE = Path(r"E:\DockerWSL\finops_data_lake")

@@ -1,0 +1,6 @@
+Resource_Regime,n_Cells,ZeroShot_LOSO_MAPE%,ZeroShot_LOSO_MdAPE%,With20M_LOSO_MAPE%,Cost60s_MAPE%,PI90_Coverage%,PI90_Median_HalfWidth%
+1. Spill-Heavy (Out-of-Core Write),36,53.0,34.0,59.1,34.5,83.3,55.5
+2. I/O-Bound (Block Scan/DML),23,75.4,19.2,75.1,9.5,91.3,89.4
+3. Memory-Bound (High RSS In-RAM),20,30.3,32.3,26.2,5.0,90.0,89.4
+4. CPU-Bound (Compute/Vectorized),100,34.9,23.2,35.4,0.0,96.0,84.5
+5. Mixed Workload (CPU + Wait/I/O),44,54.7,23.8,56.0,0.0,84.1,84.5

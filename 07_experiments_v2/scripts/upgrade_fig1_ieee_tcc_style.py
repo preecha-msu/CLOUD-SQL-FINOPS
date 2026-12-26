@@ -12,7 +12,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 SYNTH_P = V2 / "07_experiments_v2/scripts/phaseE_master_synthesis_and_verifier.py"
 SUB_SRC = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 PKG_DIR = V2 / "IEEE_TCC_JOURNAL_SUBMISSION"

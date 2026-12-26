@@ -2,7 +2,7 @@ import hashlib, json, shutil, subprocess, sys, time
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 STACK_DIR = V2 / "09_docker_5engines_parity"
 COMPOSE_F = STACK_DIR / "docker-compose.locked.yml"
 MAN_PATH  = STACK_DIR / "VERSION_PARITY_MANIFEST.json"

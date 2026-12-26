@@ -2,7 +2,7 @@ import csv, hashlib, json, statistics
 from collections import defaultdict
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 GCE_DIR = V2 / "07_experiments_v2/raw_logs/gcp_live_3tier_and_100m_5engines"
 ONP_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 

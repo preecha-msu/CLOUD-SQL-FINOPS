@@ -1,6 +1,6 @@
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 print("=== [1] Locating .tex, .bib, and generator scripts in PLSQL-FINOPS-V2 ===")
 for ext in ("*.tex", "*.bib", "*macro*.py", "*fig*.py", "*table*.py", "*build*.py"):
     for fp in sorted(V2.rglob(ext)):

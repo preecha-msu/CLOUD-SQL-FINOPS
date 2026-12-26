@@ -1,7 +1,7 @@
 import ctypes, datetime, os, subprocess, sys, time
 from pathlib import Path
 
-V2          = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2          = Path(__file__).resolve().parents[2]
 STACK_DIR   = V2 / "09_docker_5engines_parity"
 COMPOSE_F   = STACK_DIR / "docker-compose.locked.yml"
 SCRIPT_C1   = V2 / "07_experiments_v2/scripts/step_c1_1_core500k_randomized_10reps.py"

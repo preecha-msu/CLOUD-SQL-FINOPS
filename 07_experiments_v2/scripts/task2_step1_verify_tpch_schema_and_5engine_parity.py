@@ -2,7 +2,7 @@ import subprocess, tempfile, time
 from pathlib import Path
 import duckdb
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 
 print("=== [PART A] Inspecting Lines L490-L545 of step_c1_3_tpch_sf1_out_of_sample.py (DuckDB AMD N2D ~10s Root Cause) ===")
 tp_lines = (V2 / "07_experiments_v2/scripts/step_c1_3_tpch_sf1_out_of_sample.py").read_text(encoding="utf-8").splitlines()

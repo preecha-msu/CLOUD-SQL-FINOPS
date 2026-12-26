@@ -1,0 +1,8 @@
+HeldOut_VM,Family,Zone,n_Cells,Latency_MAPE_pct,Latency_MdAPE_pct,Cost1K_MAPE_pct,Spearman_rho,Cost_Selection_Regret_pct
+E2_ZB_1,E2,ZB,15,4.42,3.47,4.42,0.9964,0.0
+E2_ZC_1,E2,ZC,15,5.79,3.88,5.79,0.9893,0.0
+N2D_ZB_1,N2D,ZB,15,6.89,4.29,6.89,0.9893,0.0
+N2D_ZB_2,N2D,ZB,15,4.84,4.59,4.84,0.9964,0.0
+N2D_ZC_1,N2D,ZC,15,4.99,4.06,4.99,0.9964,0.0
+N2_ZB_1,N2,ZB,15,5.5,3.62,5.5,0.9929,0.0
+N2_ZC_1,N2,ZC,15,5.39,6.01,5.39,0.9929,0.0

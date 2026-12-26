@@ -2,7 +2,7 @@ import csv, datetime, hashlib, subprocess, time
 from pathlib import Path
 import duckdb
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 ONP_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 WDIR    = V2 / "07_experiments_v2/task3_outofcore_ablation_data"
 OUT_CSV = ONP_DIR / "telemetry_onprem_quiesce_mariadb_100m_m2_5reps.csv"

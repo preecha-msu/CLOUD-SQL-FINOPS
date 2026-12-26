@@ -1,7 +1,7 @@
 import csv, json, re, statistics
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 EXP_DIR = V2 / "07_experiments_v2"
 ANA_DIR = V2 / "08_analysis_and_manuscript_v2"
 SUB_DIR = ANA_DIR / "ieee_tcc_submission"

@@ -1,7 +1,7 @@
 import json, subprocess
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 GCLOUD = r"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.CMD"
 
 man_p = V2 / "07_experiments_v2/raw_logs/gcp_dual_arch/GCE_N2D_AMD_PDSSD/VERSION_PARITY_MANIFEST.json"

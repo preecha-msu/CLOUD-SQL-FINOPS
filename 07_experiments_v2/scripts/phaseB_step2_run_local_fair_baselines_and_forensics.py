@@ -1,7 +1,7 @@
 import csv, hashlib, json, os, shutil, statistics, subprocess, tempfile, time
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 OUT_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 STAGE   = V2 / "07_experiments_v2/phaseB_scratch_tmp"
 STAGE.mkdir(parents=True, exist_ok=True)

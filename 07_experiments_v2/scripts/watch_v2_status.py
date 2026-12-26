@@ -2,7 +2,7 @@ import csv, datetime, io, shutil, sys, time
 from pathlib import Path
 import psutil
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 U_CSV   = V2 / "07_experiments_v2/raw_logs/telemetry_v2_ultrascale_4engines.csv"
 TZ_TH   = datetime.timezone(datetime.timedelta(hours=7))
 TOTAL   = 108  # 9 specs x 4 engines x 3 reps (for 10M tier)

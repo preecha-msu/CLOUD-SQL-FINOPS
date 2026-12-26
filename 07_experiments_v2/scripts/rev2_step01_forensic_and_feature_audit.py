@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, kendalltau
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 MANIFEST_P = V2 / "IEEE_TCC_JOURNAL_SUBMISSION/artifact_verification_manifest.json"
 SUB_DIR = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 P3_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"

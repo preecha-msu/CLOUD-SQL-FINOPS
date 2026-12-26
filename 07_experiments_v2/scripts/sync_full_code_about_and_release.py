@@ -4,7 +4,7 @@ from pathlib import Path
 OWNER   = "preecha-msu"
 REPO    = "PLSQL-FINOPS"
 TAG     = "v2.0.0-ieee-tcc"
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 ANA_DIR = V2 / "08_analysis_and_manuscript_v2"
 BT3     = "`" * 3
 

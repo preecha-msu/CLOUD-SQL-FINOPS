@@ -3,7 +3,7 @@
 import datetime, json, subprocess
 from pathlib import Path
 
-V2         = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = Path(__file__).resolve().parents[2]
 SDK_ROOT   = Path(r"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk")
 BUNDLED_PY = SDK_ROOT / "platform/bundledpython/python.exe"
 GCLOUD_PY  = SDK_ROOT / "lib/gcloud.py"

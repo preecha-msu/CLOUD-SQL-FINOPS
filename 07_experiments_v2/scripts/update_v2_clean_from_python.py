@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 RAW_V2   = V2 / "07_experiments_v2/raw_logs"
 PROC_V2  = V2 / "07_experiments_v2/processed_csv"
 MS_V2    = V2 / "08_manuscript_ieee_tcc"

@@ -6,7 +6,7 @@ in 07_experiments_v2/rev_synthesis_reports/ and verifies numeric consistency.
 from pathlib import Path
 import pandas as pd
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 REP = V2 / "07_experiments_v2/rev_synthesis_reports"
 OUT_TEX = REP / "generated_tex_tables.tex"
 

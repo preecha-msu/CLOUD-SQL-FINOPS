@@ -1,7 +1,7 @@
 import ctypes, subprocess, sys
 from pathlib import Path
 
-V2          = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2          = Path(__file__).resolve().parents[2]
 SCRIPT_ULTR = V2 / "07_experiments_v2/scripts/step_c1_2b_ultra_50m_100m_5engines.py"
 
 print("=== [1/2] Replacing Nested f-string Braces With Parameterized DuckDB Query (? AND ?) ===", flush=True)

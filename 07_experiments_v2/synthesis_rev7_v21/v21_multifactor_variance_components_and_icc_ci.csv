@@ -1,0 +1,11 @@
+Variance_Component,Experimental_Unit,Sigma2_Est,Sigma2_95CI,ICC_Pct,ICC_95CI_Pct
+Database Engine Architecture (5 OSS DBMSs),5 engines (n=210 runs/engine),6.00535,"[0.18948, 17.57099]",64.25,"[1.57%, 77.17%]"
+Workload / Query Specification (Q1..Q10),10 ClickBench queries (n=105 runs/query),2.1529,"[0.00000, 26.23283]",23.03,"[0.00%, 80.30%]"
+Engine x Workload Interaction,50 engine-query pairs (n=21 runs/pair),1.17102,"[1.15198, 8.61222]",12.53,"[6.33%, 71.35%]"
+VM Family & Block Storage SKU (E2 pd-bal / N2 & N2D pd-ssd),3 hardware/storage tiers,0.00456,"[0.00000, 0.02370]",0.05,"[0.00%, 0.25%]"
+Engine x Storage/Family Interaction,15 engine-tier combinations,0.00097,"[0.00000, 0.00356]",0.01,"[0.00%, 0.04%]"
+Availability Zone (us-central1-b vs us-central1-c),2 multi-zone data centers,0.0,"[0.00000, 0.01162]",0.0,"[0.00%, 0.12%]"
+"Physical VM Instance Nested in (Family, Zone) [Pseudoreplication Check]",7 physical VMs (incl. replica N2D_ZB_1/2),0.00076,"[0.00000, 0.01735]",0.01,"[0.00%, 0.16%]"
+Higher-Order Cell Interaction (VM x Query / VM x Engine),"350 distinct (VM, engine, query) blocks",0.00833,"[0.01940, 0.03847]",0.09,"[0.07%, 0.57%]"
+Within-Block Execution Replicate Variance (3 reps/block),"1,050 raw runs -> collapsed to 350 medians",0.00327,"[0.00300, 0.00359]",0.03,"[0.01%, 0.06%]"
+"Multi-Scale Engine Random-Slope (1 + log T_loc | Engine, LRT=11.30, p=0.0035)","223 canonical (scale, engine, spec) cell medians",0.00349,"Intercept=0.0604, Slope=0.0035",13.93,Cell-median unit prevents intra-block df inflation

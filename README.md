@@ -2,7 +2,7 @@
 
 Replication package and SHA-256-verified telemetry corpus (**5,384 verified executions across 36 active CSV files**) for the manuscript:
 
-> **CLOUD-SQL-FINOPS: Calibrating Local-to-Cloud Cost-Performance, Block-Storage Virtualization, and Quantized FinOps Across Five Open-Source Database Engines Up to $10^8$ Rows**  
+> **CLOUD-SQL-FINOPS: A Physics-Guided Framework for Local-to-Cloud Performance Calibration and Quantized Cost Optimization Across Heterogeneous Database Engines**  
 > *Authors:* **Siriporn Noiumkar** (ORCID: `0009-0006-8444-7177`) and **Preecha Noiumkar** *(Corresponding Author)*, Faculty of Informatics, Mahasarakham University
 
 ## Digest-Pinned Open-Source Database Engines

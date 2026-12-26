@@ -8,7 +8,7 @@ Step 12 (Read-Only):
 import re, zlib
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 SUB_DEV = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 PKG_ROOT = V2 / "IEEE_TCC_JOURNAL_SUBMISSION"
 

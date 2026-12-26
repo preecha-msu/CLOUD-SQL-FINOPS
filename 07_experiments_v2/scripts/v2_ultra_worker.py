@@ -2,7 +2,7 @@ import concurrent.futures, json, os, sys, time
 from pathlib import Path
 import duckdb, oracledb, psutil, psycopg, pymysql
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 CFG       = json.loads((V2 / "07_experiments_v2/scripts/v2_engines_config.json").read_text(encoding="utf-8"))
 ULTRA_DIR = V2 / "_local_engines/ultra_e_storage"
 CSV_STAGE = ULTRA_DIR / "csv_stage"

@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 SUB     = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 TAB_DIR = SUB / "tables"
 FIG_DIR = SUB / "figures"

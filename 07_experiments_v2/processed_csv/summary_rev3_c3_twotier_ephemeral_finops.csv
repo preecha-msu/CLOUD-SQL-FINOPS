@@ -1,0 +1,6 @@
+engine,e2e_med_s,p_min_scratch_gib,p_run_billed_gib,r_exec_hr_usd,t_boot_s,t_mig_s,warm_query_cost_usd,ephem_lifecycle_cost_usd,ephem_vs_warm_ratio,p_arch_std_gib,p_arch_pool_gib,tco30_ephem_pool_usd,tco30_ephem_gcs_usd
+PG17,430.71,89,400,0.49084,51.82,31.91,0.0587,0.0701,1.19,10,8.65,1.688,0.22
+MYSQL84,1792.69,100,400,0.49084,51.82,12.6,0.2444,0.2532,1.04,10,3.4,0.889,0.312
+MARIADB123,11076.56,112,400,0.49084,51.82,12.8,1.5102,1.519,1.01,10,3.5,2.174,1.579
+CLICKHOUSE,262.8,36,400,0.49084,51.82,1.59,0.0358,0.0431,1.2,10,0.5,0.137,0.051
+DUCKDB,60.13,23,400,0.49084,51.82,6.12,0.0082,0.0161,1.96,10,1.7,0.334,0.045

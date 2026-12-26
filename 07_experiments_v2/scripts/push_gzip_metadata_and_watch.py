@@ -1,6 +1,6 @@
 import base64, datetime, gzip, hashlib, pathlib, subprocess, sys, time
 
-V2         = pathlib.Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = pathlib.Path(__file__).resolve().parents[2]
 PAY_DIR    = V2 / "07_experiments_v2/gcp_cloud_payload"
 SCRIPTS    = V2 / "07_experiments_v2/scripts"
 RUNNER_PY  = PAY_DIR / "gcp_v2_runner.py"

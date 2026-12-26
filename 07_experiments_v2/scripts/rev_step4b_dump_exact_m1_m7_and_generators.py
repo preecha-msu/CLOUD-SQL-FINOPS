@@ -6,7 +6,7 @@ so the Unified Warm Benchmark Worker preserves exact decimal checksum parity acr
 """
 from pathlib import Path
 
-V2   = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2   = Path(__file__).resolve().parents[2]
 SC   = V2 / "07_experiments_v2/scripts"
 LAKE = Path(r"E:\DockerWSL\finops_data_lake")
 

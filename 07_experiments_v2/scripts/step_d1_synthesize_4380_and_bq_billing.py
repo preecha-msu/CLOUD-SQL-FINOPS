@@ -7,7 +7,7 @@ from scipy import stats
 PROJECT_ID = "cascade-sql-v4-msu-2026"
 DATASET_ID = "finops_billing_export"
 
-V2_ROOT    = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2_ROOT    = Path(__file__).resolve().parents[2]
 ONPREM_DIR = V2_ROOT / "07_experiments_v2" / "raw_logs_5engines_oss"
 CLOUD_DIR  = V2_ROOT / "07_experiments_v2" / "raw_logs" / "gcp_dual_arch"
 OUT_DIR    = V2_ROOT / "08_analysis_and_manuscript_v2"

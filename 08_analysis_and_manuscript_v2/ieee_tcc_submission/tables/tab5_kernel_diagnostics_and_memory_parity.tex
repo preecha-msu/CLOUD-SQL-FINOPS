@@ -1,21 +1,21 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: Fair Full-DDL \texttt{M4} Parity From $2\text{M}$ to $10^8$ ($100\text{M}$) Rows (Indexed Chunked DML Across $50\text{K}/250\text{K}/1\text{M}$ Fixed Chunks vs.\ CTAS + \texttt{PK} + Secondary Index + \texttt{ANALYZE} + Swap, Including 3-RDBMS Cloud DDL-Thread Control) \& $10\text{M}$-Row Engine-Tuned Control ($528$ Runs). Part~B: Out-of-Core $20\text{M}$ Hard-Cgroup Scaling ($4/8/16\text{ GiB}$). Part~C: Live GCE 3-Tier Block Storage ($20\text{M}$ Rows) \& Regional GCS ZSTD Parquet ($10\text{M}$ Rows).}
+\caption{Part~A: Fair Full-DDL \texttt{M4} Parity From $2\text{M}$ to $10^8$ ($100\text{M}$) Rows (Indexed Chunked DML vs.\ CTAS + \texttt{PK} + Secondary Index + \texttt{ANALYZE} + Swap) \& $10\text{M}$-Row Uniform-$65\%$ vs.\ Engine-Native Tuned Sensitivity ($480$ Runs). Part~B: Out-of-Core $20\text{M}$ Hard-Cgroup Scaling ($4/8/16\text{ GiB}$). Part~C: Live GCE 3-Tier Block Storage ($20\text{M}$ Rows) \& Regional GCS ZSTD Parquet ($10\text{M}$ Rows).}
 \label{tab:memsens}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{2.7pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrr}
 \toprule
-\multicolumn{5}{c}{\textbf{Part A: Fair Full-DDL \texttt{M4} Scaling ($2\text{M}$, $10\text{M}$, \& $\mathbf{100\text{M}}$ Rows), Cloud Fixed-Chunk Control ($50\text{K}$--$1\text{M/tx}$), and $10\text{M}$ Engine-Tuned Control}} \\
+\multicolumn{5}{c}{\textbf{Part A: Fair Full-DDL \texttt{M4} Scaling ($2\text{M}$, $10\text{M}$, \& $\mathbf{100\text{M}}$ Rows) and Uniform-$65\%$ vs.\ Engine-Native Tuned Control ($10\text{M}$ Rows)}} \\
 \midrule
-\textbf{Engine / Protocol} & \textbf{Scale, WAL/Redo, Fixed-Chunk \& Tuning Regime} & \textbf{Indexed Chunked DML / Uniform-$65\%$} & \textbf{CTAS + Full DDL / Engine-Tuned} & \textbf{Speedup / WAL \& Architectural Impact} \\
+\textbf{Engine / Protocol} & \textbf{Scale, WAL/Redo \& Tuning Regime} & \textbf{Indexed Chunked DML / Uniform-$65\%$} & \textbf{CTAS + Full DDL / Engine-Tuned} & \textbf{Speedup / WAL \& Rank Impact} \\
 \midrule
-PG 17.12 (Local Full-DDL) & $2\text{M}$ Stock $1\text{ GB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 13.77s (1,006M) $|$ 14.06/13.56/12.28s & \textbf{2.96s} (378M) $|$ 3.32/3.21/2.78s & \textbf{4.65$\times$} ($-62.4\%$) $|$ 4.23/4.22/\textbf{4.42$\times$} \\
-PG 17.12 (GCE Fixed-Chunk) & $2\text{M}$ \texttt{N2D-ZB} ($50\text{K}$ / $250\text{K}$ / $1\text{M}$ chunked DML vs.\ CTAS) & 20.70s / 20.03s / 19.51s (874M WAL) & \textbf{5.26s} (3.46+1.80s; 327M WAL) & \textbf{3.94$\times$} / \textbf{3.81$\times$} / \textbf{3.71$\times$} ($-62.7\%$ WAL; chunk-invariant) \\
-PG 17.12 (GCE Scale-Out) & $10\text{M}$ $|$ $\mathbf{100\text{M}}$ GCE \texttt{N2D-ZC} ($4\text{ GiB}$ WAL, 5\% dirty) & 107.11s (4,597M) $|$ \textbf{1,526.91s} (64,186M) & \textbf{27.01s} (1,623M) $|$ \textbf{337.82s} (16,221M) & \textbf{3.97$\times$} ($-64.7\%$) $|$ \textbf{4.52$\times$} ($-74.7\%$ WAL at $10^8$) \\
-MySQL 8.4.9 (Local / GCE) & $2\text{M}$ Local (1/5/20\%) $|$ GCE \texttt{N2D-ZB} ($50\text{K}/250\text{K}/1\text{M}$, 4 DDL thr.) & 10.55--11.52s $|$ 14.56/14.72/14.41s (470M) & 11.38--10.53s $|$ \textbf{12.94s} (7.27+5.68s; 293M) & Local $>5\%$ crossover $|$ GCE \textbf{1.11--1.14$\times$} ($-37.7\%$ redo) \\
-MariaDB 12.3.4 (Local / GCE) & $2\text{M}$ Local Stock/$4\text{G}$ $|$ GCE \texttt{N2D-ZB} ($50\text{K}$ chunk vs.\ 1-thr.\ DDL) & 17.98s / 10.53s $|$ \textbf{11.02s} (1,137M redo) & \textbf{9.16s} / \textbf{8.54s} $|$ 20.88s (18.86+2.06s; 275M) & Local \textbf{1.96$\times$} $|$ GCE 0.53$\times$ (lacks parallel DDL loader; $-75.8\%$ redo) \\
+PG 17.12 (Full-DDL) & $2\text{M}$ Stock $1\text{ GB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 13.77s (1,006M) $|$ 14.06/13.56/12.28s & \textbf{2.96s} (378M) $|$ 3.32/3.21/2.78s & \textbf{4.65$\times$} ($-62.4\%$) $|$ 4.23/4.22/\textbf{4.42$\times$} \\
+PG 17.12 (Full-DDL) & $10\text{M}$ Local NVMe $|$ GCE \texttt{N2D-ZC} ($4\text{ GiB}$ WAL, 5\%) & 84.57s (4,595M) $|$ 107.11s (4,597M) & \textbf{22.36s} (1,623M) $|$ \textbf{27.01s} (1,623M) & \textbf{3.78$\times$} $|$ \textbf{3.97$\times$} ($-64.7\%$ WAL) \\
+PG 17.12 (Full-DDL) & $\mathbf{100\text{M}}$ GCE \texttt{N2D-ZC} ($4\text{ GiB}$ WAL, 5\% dirty, $1\text{M/tx}$) & \textbf{1,526.91s} (64,186 MiB WAL) & \textbf{337.82s} (193.6+144.3s; 16,221M) & \textbf{4.52$\times$} ($-74.7\%$ WAL; scales up w/ B+Tree) \\
+MySQL 8.4.9 (Full-DDL) & $2\text{M}$ Stock $100\text{ MB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 11.86s (555M) $|$ 10.55/11.23/11.52s & 14.49s (388M) $|$ 11.38/11.07/\textbf{10.53s} & 0.82$\times$ $|$ 0.93$\times$ / 1.01$\times$ / \textbf{1.09$\times$} (crossover $>5\%$) \\
+MariaDB 12.3.4 (Full-DDL) & $2\text{M}$ Stock $96\text{ MB}$ $|$ Tuned $4\text{ GiB}$ (1/5/20\% dirty) & 17.98s (1,738M) $|$ 8.41/10.53/9.14s & \textbf{9.16s} (329M) $|$ 7.50/8.54/\textbf{6.20s} & \textbf{1.96$\times$} ($-81.1\%$) $|$ 1.12/1.23/\textbf{1.47$\times$} \\
 Engine-Tuned ($10\text{M}$ GCE) & PG $25\%$ buf.\ (\texttt{M2}/\texttt{M6}) $|$ MariaDB \texttt{ORDER BY NULL} (\texttt{M6}) & 1.46s / 13.55s $|$ 70.62s & \textbf{0.45s} / \textbf{12.67s} $|$ \textbf{65.44s} & PG \textbf{3.23$\times$}, MariaDB \textbf{1.08$\times$}; 5-DBMS rank invariant \\
 \bottomrule
 \end{tabular}%

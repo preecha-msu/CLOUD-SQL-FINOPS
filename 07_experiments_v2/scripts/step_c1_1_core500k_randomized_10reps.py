@@ -6,7 +6,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 STACK_DIR = V2 / "09_docker_5engines_parity"
 RAW_OUT   = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 RAW_OUT.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,7 @@ import collections, csv, json, re, shutil, subprocess
 from pathlib import Path
 import numpy as np
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 ONP_DIR = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 CLD_DIR = V2 / "07_experiments_v2/raw_logs/gcp_dual_arch"
 ANA_DIR = V2 / "08_analysis_and_manuscript_v2"

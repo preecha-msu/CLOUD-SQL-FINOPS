@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-V2_ROOT    = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2_ROOT    = Path(__file__).resolve().parents[2]
 ANA_DIR    = V2_ROOT / "08_analysis_and_manuscript_v2"
 SUB_DIR    = ANA_DIR / "ieee_tcc_submission"
 FIG_DIR    = SUB_DIR / "figures"

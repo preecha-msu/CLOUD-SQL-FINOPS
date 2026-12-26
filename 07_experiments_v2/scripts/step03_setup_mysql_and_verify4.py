@@ -1,7 +1,7 @@
 import json, os, re, socket, subprocess, time
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 ENG_DIR = V2 / "_local_engines"
 ENG_DIR.mkdir(parents=True, exist_ok=True)
 

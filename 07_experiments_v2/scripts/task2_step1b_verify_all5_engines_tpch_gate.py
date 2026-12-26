@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import duckdb
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 CLD_DIR = V2 / "07_experiments_v2/raw_logs/gcp_dual_arch"
 
 print("=== [1] Checking blk_read_mb & cgroup_mem_mb on N2_INTEL vs N2D_AMD (DuckDB ~10s Forensics) ===")

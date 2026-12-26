@@ -41,7 +41,7 @@ plt.rcParams.update({
     "axes.linewidth": 0.7,
 })
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 P3       = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 P4       = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"
 SYNTH_P  = V2 / "07_experiments_v2/scripts/phaseE_master_synthesis_and_verifier.py"

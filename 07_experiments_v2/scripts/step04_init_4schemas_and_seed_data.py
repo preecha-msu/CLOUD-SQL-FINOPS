@@ -3,7 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 import duckdb, numpy as np, oracledb, pandas as pd, pyarrow as pa, pyarrow.parquet as pq, psycopg, pymysql
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 LAKE_DIR = V2 / "07_experiments_v2/data_lake"
 CFG_FILE = V2 / "07_experiments_v2/scripts/v2_engines_config.json"
 LAKE_DIR.mkdir(parents=True, exist_ok=True)

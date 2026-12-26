@@ -1,7 +1,7 @@
 import re, subprocess, zipfile
 from pathlib import Path
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 ANA = V2 / "08_analysis_and_manuscript_v2"
 

@@ -1,7 +1,7 @@
 import base64, datetime, gzip, hashlib, json, pathlib, subprocess, sys, time
 import pandas as pd
 
-V2         = pathlib.Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = pathlib.Path(__file__).resolve().parents[2]
 PAY_DIR    = V2 / "07_experiments_v2/gcp_cloud_payload"
 RAW_DIR    = V2 / "07_experiments_v2/raw_logs"
 TF_DIR     = V2 / "07_experiments_v2/gcp_terraform_v2"

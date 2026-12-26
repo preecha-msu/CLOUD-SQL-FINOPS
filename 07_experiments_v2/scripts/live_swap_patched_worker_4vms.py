@@ -1,7 +1,7 @@
 import subprocess, tempfile
 from pathlib import Path
 
-V2         = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2         = Path(__file__).resolve().parents[2]
 WORKER_P   = V2 / "07_experiments_v2/gcp_cloud_payload/phaseC_remote_vm_worker.py"
 SDK_ROOT   = Path(r"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk")
 BUNDLED_PY = SDK_ROOT / "platform/bundledpython/python.exe"

@@ -6,7 +6,7 @@ cleans up any leftover Wave-2 finops-rev-* GCE VMs/disks, and verifies intact CS
 import ast, csv, os, subprocess, sys
 from pathlib import Path
 
-V2     = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2     = Path(__file__).resolve().parents[2]
 ORCH   = V2 / "07_experiments_v2/scripts/rev_step5b_gce_multi_instance_orchestrator.py"
 WK     = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 P4     = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"

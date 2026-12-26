@@ -1,7 +1,7 @@
 import argparse, collections, csv, datetime, os, shutil, subprocess, time
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 STACK_DIR = V2 / "09_docker_5engines_parity"
 RAW_DIR   = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 LAKE_DIR  = Path(r"E:\DockerWSL\finops_data_lake")

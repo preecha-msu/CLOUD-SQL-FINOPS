@@ -1,0 +1,26 @@
+{
+  "step2a_sha256": "6deb76ff86fade13f4e08eb4dbf20d0be151fa808ac9d80ebfcbbdf8cc6faf70",
+  "eq7_ablation_pooled": {
+    "raw_mape": 87.92126911025896,
+    "cpu_mape": 49.24937529369074,
+    "lin_io_mape": 45.238455747260765,
+    "full_mape": 45.45745639470949,
+    "paired_raw_minus_full": [
+      42.46381271554947,
+      20.97337205312733,
+      77.02785210332424,
+      1.3372634029355564e-13
+    ],
+    "paired_cpu_minus_full": [
+      3.791918898981254,
+      1.1462263815712042,
+      6.518354405441804,
+      0.003015522588010581
+    ]
+  },
+  "lodso_20m_max_abs_log_ratio": {
+    "PD_SSD_vs_LOCAL_NVME": 0.1848685177378174,
+    "PD_BALANCED_vs_LOCAL_NVME": 2.010678513887979
+  },
+  "tariff_check_n2d_e2e_usd_h": 0.489935
+}

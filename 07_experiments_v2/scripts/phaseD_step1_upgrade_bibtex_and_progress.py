@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 BIB = SUB / "references.bib"
 OUT_C = V2 / "07_experiments_v2/raw_logs/gcp_phaseC_multivm_calibration"

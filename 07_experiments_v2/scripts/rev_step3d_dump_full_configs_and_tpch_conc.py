@@ -6,7 +6,7 @@ match existing schemas and ground-truth checksums down to 0.01.
 """
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 CFG = V2 / "09_docker_5engines_parity/configs"
 SC  = V2 / "07_experiments_v2/scripts"
 PL  = V2 / "07_experiments_v2/gcp_cloud_payload"

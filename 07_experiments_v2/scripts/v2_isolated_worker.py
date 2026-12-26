@@ -3,7 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 import duckdb, oracledb, psutil, psycopg, pymysql
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 LAKE_DIR = V2 / "07_experiments_v2/data_lake"
 CFG      = json.loads((V2 / "07_experiments_v2/scripts/v2_engines_config.json").read_text(encoding="utf-8"))
 

@@ -1,7 +1,7 @@
 import datetime, hashlib, os, shutil, subprocess, zipfile
 from pathlib import Path
 
-V2       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2       = Path(__file__).resolve().parents[2]
 V1       = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS")
 RAW_V2   = V2 / "07_experiments_v2/raw_logs"
 PROC_V2  = V2 / "07_experiments_v2/processed_csv"

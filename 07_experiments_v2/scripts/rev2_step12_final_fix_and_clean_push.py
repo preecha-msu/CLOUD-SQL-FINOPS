@@ -1,7 +1,7 @@
 import hashlib, json, re, subprocess, sys
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 SCRIPTS = EXP / "scripts"
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"

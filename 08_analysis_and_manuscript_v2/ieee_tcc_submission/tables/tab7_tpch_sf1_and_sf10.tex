@@ -1,30 +1,29 @@
 \begin{table*}[!t]
 \centering
-\caption{Part~A: Out-of-Sample TPC-H-Derived Queries Under Persistent Warm Daemons at $\text{SF}=1$ ($6\text{M}$ Rows, \texttt{LOC/N2/N2D}, $360$ Runs) and Live GCE \texttt{n2d-standard-8} $\text{SF}=10$ ($59.99\text{M}$ Rows, $216$ Cloud Runs Across Six Configurations Including Fairly Join/Filter-Key Tuned ClickHouse). Part~B: ClickBench-Derived $10\text{M}$-Row Warm-Daemon Calibration Across All Seven GCE VMs, Three Families, and Two Zones ($1,050$ Verified Runs; Bracketed Spans Denote 3-VM Two-Zone \texttt{N2D} $95\%$ Bootstrap CIs).}
+\caption{Part~A: Out-of-Sample TPC-H-Derived Decision-Support Queries Under Persistent Warm Daemons at $\text{SF}=1$ ($6\text{M}$ Rows, \texttt{LOC/N2/N2D}, $360$ New Warm Runs Eliminating DuckDB Cold-Spawn Skew) and Checksum-Verified $\text{SF}=10$ ($59.99\text{M}$ Rows, \texttt{Cold/Warm}). Part~B: ClickBench-Derived $10\text{M}$-Row Warm-Daemon Calibration Across All Seven GCE VM Instances, Three Families, and Two Zones (\texttt{2$\times$E2 / 2$\times$N2 / 2$\times$N2D-ZB / N2D-ZC}, $N=10$/Cell, $1,050$ Verified Runs; Bracketed Spans Denote 3-VM Two-Zone \texttt{N2D} $95\%$ Bootstrap CIs).}
 \label{tab:tpch}
 \scriptsize
-\setlength{\tabcolsep}{2.3pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l|rrrrrr}
+\begin{tabular}{l|rrrrr}
 \toprule
-\multicolumn{7}{c}{\textbf{Part A: Checksum-Verified TPC-H-Derived Queries ($\text{SF}=1$ Warm \texttt{LOC/N2/N2D} $|$ Live GCE \texttt{N2D} $\text{SF}=10$ \texttt{Cold/Warm} Seconds Across 6 Configurations)}} \\
+\multicolumn{6}{c}{\textbf{Part A: Checksum-Verified TPC-H-Derived Decision-Support Queries (Warm-Daemon $\text{SF}=1$ \texttt{LOC/N2/N2D} vs.\ $\text{SF}=10$ \texttt{Cold/Warm} Seconds)}} \\
 \midrule
-\textbf{Query ($\text{SF}=1$ $|$ GCE $\text{SF}=10$ C/W)} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{CH Default} & \textbf{CH Tuned (OrderKey)} & \textbf{DuckDB 2.0.0} \\
+\textbf{Query \& Scale Tier} & \textbf{PostgreSQL 17.12} & \textbf{MySQL 8.4.9} & \textbf{MariaDB 12.3.4} & \textbf{ClickHouse 24.8.14} & \textbf{DuckDB 2.0.0} \\
 \midrule
-Load + Index/Sort Build ($\text{SF}=10$ GCE) & 296.71s (B+Tree) & 696.84s (InnoDB) & 933.51s (InnoDB) & 42.52s (Unsorted) & 207.01s (Key+MinMax) & \textbf{0.01s} (Parquet View) \\
-\texttt{TPCH\_Q1} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.86/1.04/0.95 $|$ \textbf{27.26/7.95s} & 5.13/7.62/7.45 $|$ \textbf{81.82/82.17s} & 5.09/7.32/7.16 $|$ \textbf{61.84/61.07s} & 0.21/0.18/0.20 $|$ \textbf{4.70/0.75s} & -- $|$ \textbf{3.56/0.66s} & 0.02/0.03/0.03 $|$ \textbf{1.78/0.22s} \\
-\texttt{TPCH\_Q3} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.42/0.38/0.53 $|$ \textbf{17.01/2.13s} & 1.42/1.32/1.59 $|$ \textbf{50.72/24.02s} & 1.05/1.02/1.32 $|$ \textbf{147.5/32.97s} & 0.37/0.32/0.80 $|$ \textbf{5.54/3.79s} & -- $|$ \textbf{8.27/7.89s} & 0.03/0.03/0.04 $|$ \textbf{0.67/0.15s} \\
-\texttt{TPCH\_Q5} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.25/0.20/0.30 $|$ \textbf{49.99/2.84s} & 1.04/1.15/1.38 $|$ \textbf{71.21/15.23s} & 0.82/1.02/1.22 $|$ \textbf{98.93/14.21s} & 0.64/0.70/1.45 $|$ \textbf{8.13/5.70s} & -- $|$ \textbf{15.80/12.95s} & 0.03/0.02/0.03 $|$ \textbf{0.51/0.15s} \\
-\texttt{TPCH\_Q6} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.25/0.22/0.27 $|$ \textbf{76.62/3.61s} & 1.92/2.23/2.63 $|$ \textbf{104.4/22.08s} & 0.86/1.25/1.31 $|$ \textbf{96.67/96.63s} & 0.01/0.01/0.01 $|$ \textbf{4.11/0.31s} & -- $|$ \textbf{2.57/0.14s} & 0.03/0.01/0.01 $|$ \textbf{0.07/0.06s} \\
-\texttt{TPCH\_Q12} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.29/0.25/0.35 $|$ \textbf{26.69/2.67s} & 1.46/2.09/2.06 $|$ \textbf{51.06/27.27s} & 1.24/1.60/1.69 $|$ \textbf{212.9/210.9s} & 0.06/0.05/0.05 $|$ \textbf{2.05/0.43s} & -- $|$ \textbf{2.24/0.42s} & 0.03/0.02/0.02 $|$ \textbf{0.74/0.15s} \\
-\texttt{TPCH\_RF1} ($\text{SF}=1$ $|$ \textbf{GCE $\text{SF}=10$ C/W}) & 0.37/0.06/0.07 $|$ \textbf{0.08/0.011s} & 2.59/0.37/0.42 $|$ \textbf{0.12/0.079s} & 1.19/0.22/0.25 $|$ \textbf{0.20/0.068s} & 0.20/0.17/0.17 $|$ \textbf{0.72/0.155s} & -- $|$ \textbf{0.42/0.103s} & 0.10/0.10/0.10 $|$ \textbf{0.003/0.002s} \\
+\texttt{TPCH\_Q1} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.86/1.04/0.95 $|$ \textbf{8.93/7.64s} & 5.13/7.62/7.45 $|$ \textbf{41.60/41.93s} & 5.09/7.32/7.16 $|$ \textbf{33.29/32.68s} & 0.21/0.18/0.20 $|$ \textbf{1.00/0.88s} & 0.02/0.03/0.03 $|$ \textbf{1.66/0.18s} \\
+\texttt{TPCH\_Q3} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.42/0.38/0.53 $|$ \textbf{5.28/2.81s} & 1.42/1.32/1.59 $|$ \textbf{75.30/13.26s} & 1.05/1.02/1.32 $|$ \textbf{34.35/27.80s} & 0.37/0.32/0.80 $|$ \textbf{4.83/4.61s} & 0.03/0.03/0.04 $|$ \textbf{1.65/0.13s} \\
+\texttt{TPCH\_Q5} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.25/0.20/0.30 $|$ \textbf{5.93/4.00s} & 1.04/1.15/1.38 $|$ \textbf{75.20/12.19s} & 0.82/1.02/1.22 $|$ \textbf{8.74/8.56s} & 0.64/0.70/1.45 $|$ \textbf{8.08/7.18s} & 0.03/0.02/0.03 $|$ \textbf{1.85/0.13s} \\
+\texttt{TPCH\_Q6} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.25/0.22/0.27 $|$ \textbf{3.67/3.45s} & 1.92/2.23/2.63 $|$ \textbf{7.71/7.71s} & 0.86/1.25/1.31 $|$ \textbf{7.23/7.22s} & 0.01/0.01/0.01 $|$ \textbf{0.19/0.16s} & 0.03/0.01/0.01 $|$ \textbf{1.31/0.05s} \\
+\texttt{TPCH\_Q12} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.29/0.25/0.35 $|$ \textbf{6.16/3.65s} & 1.46/2.09/2.06 $|$ \textbf{12.63/12.62s} & 1.24/1.60/1.69 $|$ \textbf{23.28/23.03s} & 0.06/0.05/0.05 $|$ \textbf{0.47/0.40s} & 0.03/0.02/0.02 $|$ \textbf{1.27/0.11s} \\
+\texttt{TPCH\_RF1} (Warm $\text{SF}=1$ $|$ \textbf{$\text{SF}=10$ C/W}) & 0.37/0.06/0.07 $|$ \textbf{0.17/0.12s} & 2.59/0.37/0.42 $|$ \textbf{0.25/0.24s} & 1.19/0.22/0.25 $|$ \textbf{0.20/0.17s} & 0.20/0.17/0.17 $|$ \textbf{1.41/0.62s} & 0.10/0.10/0.10 $|$ \textbf{0.06/0.02s} \\
 \midrule
-\multicolumn{7}{c}{\textbf{Part B: ClickBench-Derived $10\text{M}$ 7-VM Multi-Instance Warm Calibration (\texttt{E2 [2-Zone] / N2 [2-Zone] / N2D-ZB [2-VM] / N2D-ZC} + \texttt{N2D} $95\%$ CI)}} \\
+\multicolumn{6}{c}{\textbf{Part B: ClickBench-Derived $10\text{M}$ 7-VM Multi-Instance Warm Calibration (\texttt{E2 [2-Zone] / N2 [2-Zone] / N2D-ZB [2-VM] / N2D-ZC} + \texttt{N2D} $95\%$ CI)}} \\
 \midrule
-3-Query Sum (\texttt{E2/N2/N2D}, \$/1K Suites \texttt{E2/N2D}) & 7.69/7.51/6.06s (\$0.69/\$0.71) & 53.62/47.54/45.20s (\$4.78/\$5.26) & 23.68/20.46/20.89s (\$2.11/\$2.43) & 0.32/0.31/0.27s (\$0.03) & \multicolumn{1}{c}{--} & 0.23/0.20/0.20s (\$0.02) \\
-\texttt{CB\_Q1} (Filter + Region Rollup) & 0.52/0.50/0.48/0.48s [0.48,0.48] & 5.29/5.14/5.07/5.05s [5.0,5.1] & 6.09/6.00/5.96/5.89s [5.9,6.0] & 0.05/0.05/0.05/0.05s & \multicolumn{1}{c}{--} & 0.02/0.02/0.02/0.02s [0.02,0.02] \\
-\texttt{CB\_Q2} (Top-K URL Aggregation) & 0.57/0.58/0.51/0.50s [0.50,0.51] & 5.33/4.69/4.89/4.87s [4.8,4.9] & 8.44/7.55/8.15/8.05s [8.0,8.1] & 0.10/0.10/0.09/0.09s & \multicolumn{1}{c}{--} & 0.03/0.02/0.02/0.02s [0.02,0.02] \\
-\texttt{CB\_Q3} (High-Card.\ User Funnel) & 6.60/6.44/5.28/5.08s [5.0,5.4] & 43.01/37.72/36.93/35.26s [35.1,36.9] & 9.14/6.91/7.10/6.89s [6.5,7.5] & 0.17/0.16/0.14/0.13s & \multicolumn{1}{c}{--} & 0.18/0.16/0.16/0.15s [0.15,0.16] \\
+\texttt{CB\_LOAD\_10M} (\texttt{E2 / N2 / N2D} Ingest+Idx) & 7.69/7.51/6.06s (\$0.69/\$0.71) & 53.62/47.54/45.20s (\$4.78/\$5.26) & 23.68/20.46/20.89s (\$2.11/\$2.43) & 0.32/0.31/0.27s (\$0.03/\$0.03) & 0.23/0.20/0.20s (\$0.02/\$0.02) \\
+\texttt{CB\_Q1} (Filter + Region Rollup) & 0.52/0.50/0.48/0.48s [0.48,0.48] & 5.29/5.14/5.07/5.05s [5.0,5.1] & 6.09/6.00/5.96/5.89s [5.9,6.0] & 0.05/0.05/0.05/0.05s [0.05,0.05] & 0.02/0.02/0.02/0.02s [0.02,0.02] \\
+\texttt{CB\_Q2} (Top-K URL Aggregation) & 0.57/0.58/0.51/0.50s [0.50,0.51] & 5.33/4.69/4.89/4.87s [4.8,4.9] & 8.44/7.55/8.15/8.05s [8.0,8.1] & 0.10/0.10/0.09/0.09s [0.09,0.09] & 0.03/0.02/0.02/0.02s [0.02,0.02] \\
+\texttt{CB\_Q3} (High-Card.\ User Funnel) & 6.60/6.44/5.28/5.08s [5.0,5.4] & 43.01/37.72/36.93/35.26s [35.1,36.9] & 9.14/6.91/7.10/6.89s [6.5,7.5] & 0.17/0.16/0.14/0.13s [0.13,0.14] & 0.18/0.16/0.16/0.15s [0.15,0.16] \\
 \bottomrule
 \end{tabular}%
 }

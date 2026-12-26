@@ -2,7 +2,7 @@ import json, os, shutil, socket, subprocess, time
 from pathlib import Path
 import duckdb, oracledb, psycopg, pymysql
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 ENG_ROOT  = V2 / "_local_engines"
 ULTRA_DIR = ENG_ROOT / "ultra_e_storage"
 TEMP_DIR  = ENG_ROOT / "temp_scratch"

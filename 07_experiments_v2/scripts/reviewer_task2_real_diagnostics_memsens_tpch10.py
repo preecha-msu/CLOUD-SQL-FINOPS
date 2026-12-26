@@ -2,7 +2,7 @@ import csv, datetime, hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 import duckdb
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 ONP_DIR   = V2 / "07_experiments_v2/raw_logs_5engines_oss"
 STACK_DIR = V2 / "09_docker_5engines_parity"
 MAN_PATH  = STACK_DIR / "VERSION_PARITY_MANIFEST.json"

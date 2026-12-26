@@ -1,7 +1,7 @@
 import datetime, hashlib, json, subprocess, sys
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 STACK_DIR = V2 / "09_docker_5engines_parity"
 CFG_DIR   = STACK_DIR / "configs"
 DUCK_DIR  = STACK_DIR / "duckdb_image"

@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2\07_experiments_v2\scripts\rev3_step05_gce_orchestrator.py", line 182, in <module>
+    main()
+    ~~~~^^
+  File "E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2\07_experiments_v2\scripts\rev3_step05_gce_orchestrator.py", line 164, in main
+    res = f.result()
+  File "C:\Users\ACER\anaconda3\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ACER\anaconda3\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\ACER\anaconda3\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2\07_experiments_v2\scripts\rev3_step05_gce_orchestrator.py", line 115, in run_vm_slot
+    gc(["compute", "ssh", vm, f"--zone={zone}", f"--command=bash payload/rev3_remote_run.sh {role} {tag} {ssd_gb}"], timeout=14400)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2\07_experiments_v2\scripts\rev3_step05_gce_orchestrator.py", line 29, in gc
+    raise RuntimeError(f"gcloud {' '.join(args[:5])} failed:\n{r.stderr[-1200:]}")
+RuntimeError: gcloud compute ssh finops-r3-w1a-ctl --zone=asia-southeast1-b --command=bash payload/rev3_remote_run.sh w1a_ctl_tpch N2D_W1A_CTL 240 failed:
+Using private SSH key [C:\Users\ACER\.ssh\google_compute_engine] to log in.
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh finops-r3-w1a-ctl --project=cascade-sql-v4-msu-2026 --zone=asia-southeast1-b --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh finops-r3-w1a-ctl --project=cascade-sql-v4-msu-2026 --zone=asia-southeast1-b --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\sdk\plink.exe] exited with return code [1].
+

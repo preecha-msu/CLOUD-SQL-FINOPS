@@ -1,7 +1,7 @@
 import collections, csv, hashlib, json
 from pathlib import Path
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 ANA = V2 / "08_analysis_and_manuscript_v2"
 man = json.loads((ANA / "MASTER_4872_SHA256_MANIFEST.json").read_text(encoding="utf-8"))
 

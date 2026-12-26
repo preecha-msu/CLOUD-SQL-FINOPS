@@ -1,0 +1,21 @@
+Protocol,HeldOut_Fold,Train_N,Test_N,Latency_MAPE%,Latency_MdAPE%,Cost_MAPE%,PI90_Cov%
+LOSO (Unseen Scale),"500,000 rows",151,72,36.27,19.21,0.0,93.1
+LOSO (Unseen Scale),"1,000,000 rows",171,52,28.97,25.86,0.0,100.0
+LOSO (Unseen Scale),"10,000,000 rows",171,52,32.68,22.36,4.37,94.2
+LOSO (Unseen Scale),"50,000,000 rows",176,47,92.09,44.9,28.38,72.3
+LOEO (Unseen Engine),CLICKHOUSE,176,47,63.93,31.77,0.74,89.4
+LOEO (Unseen Engine),DUCKDB,176,47,60.76,28.82,0.0,87.2
+LOEO (Unseen Engine),MARIADB123,180,43,61.58,30.63,19.91,81.4
+LOEO (Unseen Engine),MYSQL84,180,43,25.62,21.07,7.72,97.7
+LOEO (Unseen Engine),PG17,180,43,28.49,26.6,5.25,100.0
+LOVO-10M (Unseen Physical VM),"E2_ZB_1 (e2-standard-8, us-central1-b)",90,15,4.5,3.4,4.5,100.0
+LOVO-10M (Unseen Physical VM),"E2_ZC_1 (e2-standard-8, us-central1-c)",90,15,6.52,6.74,6.52,100.0
+LOVO-10M (Unseen Physical VM),"N2D_ZB_1 (n2d-standard-8, us-central1-b)",90,15,6.66,4.33,6.66,80.0
+LOVO-10M (Unseen Physical VM),"N2D_ZB_2 (n2d-standard-8, us-central1-b)",90,15,5.72,5.56,5.72,86.7
+LOVO-10M (Unseen Physical VM),"N2D_ZC_1 (n2d-standard-8, us-central1-c)",90,15,5.08,5.67,5.08,93.3
+LOVO-10M (Unseen Physical VM),"N2_ZB_1 (n2-standard-8, us-central1-b)",90,15,5.17,4.73,5.17,93.3
+LOVO-10M (Unseen Physical VM),"N2_ZC_1 (n2-standard-8, us-central1-c)",90,15,5.74,5.09,5.74,86.7
+LOZO-10M (Unseen Availability Zone),us-central1-b,45,60,5.21,2.97,5.21,
+LOZO-10M (Unseen Availability Zone),us-central1-c,60,45,4.94,4.2,4.94,
+LOVO-MultiScale (500K..50M Cross-Arch),"AMD N2D (150G SSD, 500K-50M)",223,223,43.3,24.03,6.13,91.0
+LOVO-MultiScale (500K..50M Cross-Arch),"Intel N2 (120G SSD, 500K-50M)",223,223,44.11,25.47,7.05,90.1

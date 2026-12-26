@@ -1,0 +1,10 @@
+Artifact,Metric,Paper_Value,Recomputed_Value,Abs_Diff,Class
+Table 2 (10-Suite Corpus Ledger),Total Verified Active Runs (82 CSVs),11833.0,11833.0,0.0,OFFLINE_RAW_CSV
+Table 3 & Fig. 2 (Core 500K 3-Env),3-Env Core 500K Total Runs (3x720),2160.0,2160.0,0.0,OFFLINE_RAW_CSV
+Table 5C & Fig. 4c (3-Tier 20M),DuckDB 20M Pooled pd-ssd Median (s),5.63,5.63,0.0,OFFLINE_RAW_CSV
+Table 6A & Fig. 5a (100M FinOps),ClickHouse M=20 Pool Share Eq.(1) (GiB),0.5,0.5,0.0,OFFLINE_EQ1
+Table 6A & Fig. 5a (100M FinOps),DuckDB 100M Standalone 30-Day TCO ($),1.878,1.878,0.0,TARIFF_PARAMETERIZED
+Table 7B & Fig. 6b (7-VM ClickBench),7-VM Suite S3 Raw Executions,1050.0,1050.0,0.0,OFFLINE_RAW_CSV
+Table 7B & Fig. 6b (7-VM LOVO),Zero-Leakage In-Fold 7-VM LOVO MAPE (%),5.63,5.63,0.0,OFFLINE_RAW_CSV
+Sec. 6.2 & Fig. 7a-b (223-Cell RV),Physics-RV Eq.(7) Zero-Shot LOSO MAPE (%),45.5,45.5,0.0,OFFLINE_RAW_CSV
+Sec. 6.2 & Fig. 7b (50M Billing),Physics-RV 50M 60s-Quantized Cost MAPE (%),28.4,28.4,0.0,TARIFF_PARAMETERIZED

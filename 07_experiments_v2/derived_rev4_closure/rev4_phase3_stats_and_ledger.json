@@ -1,0 +1,784 @@
+{
+  "canonical_runs": 11273,
+  "canonical_csvs": 76,
+  "suite_totals": {
+    "S1_Core_MultiScale_100ME2E_3Tier_PhaseBC": {
+      "count": 34,
+      "sum": 5379
+    },
+    "S2_WarmDaemon_and_100M_FullDDL": {
+      "count": 5,
+      "sum": 2543
+    },
+    "S3_7VM_ClickBench_10M": {
+      "count": 7,
+      "sum": 1050
+    },
+    "S4_10M_Uniform_vs_EngineTuned": {
+      "count": 3,
+      "sum": 480
+    },
+    "S5_10M_5Engine_Concurrency": {
+      "count": 3,
+      "sum": 270
+    },
+    "S6_Warm_TPCH_SF1_3Envs": {
+      "count": 3,
+      "sum": 360
+    },
+    "S7_Regional_GCS_Parquet_Tier": {
+      "count": 3,
+      "sum": 15
+    },
+    "S8_Controlled_RV_DDL_SF10_3Mode_Probes": {
+      "count": 8,
+      "sum": 1070
+    },
+    "S9_CrossTier_LODSO_Q12_100ME2E_Probes": {
+      "count": 10,
+      "sum": 106
+    }
+  },
+  "warm_rv_bootstrap_stats": {
+    "POOLED_ALL": {
+      "n_cells": 223,
+      "n_blocks": 47,
+      "pred_raw": {
+        "mape": 87.92,
+        "mape_ci95": [
+          57.0,
+          134.3
+        ],
+        "mdape": 33.13,
+        "mdape_ci95": [
+          30.7,
+          35.5
+        ],
+        "cost60s_mape": 24.9,
+        "cost60s_ci95": [
+          8.5,
+          46.0
+        ],
+        "spearman_rho": 0.9789
+      },
+      "pred_scalar_loso": {
+        "mape": 109.86,
+        "mape_ci95": [
+          67.1,
+          172.4
+        ],
+        "mdape": 27.17,
+        "mdape_ci95": [
+          22.4,
+          31.3
+        ],
+        "cost60s_mape": 33.87,
+        "cost60s_ci95": [
+          11.3,
+          62.9
+        ],
+        "spearman_rho": 0.9778
+      },
+      "pred_rv_loso": {
+        "mape": 45.5,
+        "mape_ci95": [
+          35.2,
+          58.1
+        ],
+        "mdape": 23.43,
+        "mdape_ci95": [
+          21.0,
+          30.6
+        ],
+        "cost60s_mape": 7.0,
+        "cost60s_ci95": [
+          2.9,
+          12.1
+        ],
+        "spearman_rho": 0.9866
+      },
+      "pred_rv_loeo": {
+        "mape": 48.59,
+        "mape_ci95": [
+          37.5,
+          62.1
+        ],
+        "mdape": 27.99,
+        "mdape_ci95": [
+          24.6,
+          31.8
+        ],
+        "cost60s_mape": 6.49,
+        "cost60s_ci95": [
+          2.8,
+          11.1
+        ],
+        "spearman_rho": 0.984
+      }
+    },
+    "500K": {
+      "n_cells": 72,
+      "n_blocks": 15,
+      "pred_raw": {
+        "mape": 57.18,
+        "mape_ci95": [
+          41.8,
+          75.8
+        ],
+        "mdape": 30.68,
+        "mdape_ci95": [
+          27.4,
+          36.7
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9485
+      },
+      "pred_scalar_loso": {
+        "mape": 72.72,
+        "mape_ci95": [
+          50.2,
+          99.4
+        ],
+        "mdape": 26.64,
+        "mdape_ci95": [
+          18.7,
+          44.4
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9485
+      },
+      "pred_rv_loso": {
+        "mape": 36.27,
+        "mape_ci95": [
+          26.6,
+          47.9
+        ],
+        "mdape": 19.21,
+        "mdape_ci95": [
+          17.4,
+          25.0
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9665
+      },
+      "pred_rv_loeo": {
+        "mape": 39.92,
+        "mape_ci95": [
+          28.9,
+          53.1
+        ],
+        "mdape": 25.33,
+        "mdape_ci95": [
+          17.2,
+          30.0
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9642
+      }
+    },
+    "1M": {
+      "n_cells": 52,
+      "n_blocks": 11,
+      "pred_raw": {
+        "mape": 44.55,
+        "mape_ci95": [
+          33.5,
+          58.1
+        ],
+        "mdape": 31.58,
+        "mdape_ci95": [
+          28.6,
+          35.1
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.981
+      },
+      "pred_scalar_loso": {
+        "mape": 42.82,
+        "mape_ci95": [
+          27.6,
+          61.1
+        ],
+        "mdape": 21.58,
+        "mdape_ci95": [
+          17.6,
+          29.5
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.981
+      },
+      "pred_rv_loso": {
+        "mape": 28.97,
+        "mape_ci95": [
+          23.1,
+          35.6
+        ],
+        "mdape": 25.86,
+        "mdape_ci95": [
+          21.8,
+          34.0
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9938
+      },
+      "pred_rv_loeo": {
+        "mape": 30.26,
+        "mape_ci95": [
+          21.1,
+          40.9
+        ],
+        "mdape": 25.98,
+        "mdape_ci95": [
+          17.7,
+          32.2
+        ],
+        "cost60s_mape": 0.0,
+        "cost60s_ci95": [
+          0.0,
+          0.0
+        ],
+        "spearman_rho": 0.9917
+      }
+    },
+    "10M": {
+      "n_cells": 52,
+      "n_blocks": 11,
+      "pred_raw": {
+        "mape": 53.37,
+        "mape_ci95": [
+          38.9,
+          71.8
+        ],
+        "mdape": 34.28,
+        "mdape_ci95": [
+          32.4,
+          36.3
+        ],
+        "cost60s_mape": 10.1,
+        "cost60s_ci95": [
+          2.7,
+          21.6
+        ],
+        "spearman_rho": 0.9857
+      },
+      "pred_scalar_loso": {
+        "mape": 53.88,
+        "mape_ci95": [
+          36.1,
+          76.9
+        ],
+        "mdape": 26.09,
+        "mdape_ci95": [
+          23.3,
+          27.6
+        ],
+        "cost60s_mape": 12.1,
+        "cost60s_ci95": [
+          3.2,
+          25.4
+        ],
+        "spearman_rho": 0.9857
+      },
+      "pred_rv_loso": {
+        "mape": 32.68,
+        "mape_ci95": [
+          21.0,
+          50.2
+        ],
+        "mdape": 22.36,
+        "mdape_ci95": [
+          12.0,
+          33.5
+        ],
+        "cost60s_mape": 4.37,
+        "cost60s_ci95": [
+          0.7,
+          9.8
+        ],
+        "spearman_rho": 0.9902
+      },
+      "pred_rv_loeo": {
+        "mape": 38.09,
+        "mape_ci95": [
+          22.9,
+          62.2
+        ],
+        "mdape": 26.38,
+        "mdape_ci95": [
+          18.3,
+          35.4
+        ],
+        "cost60s_mape": 4.42,
+        "cost60s_ci95": [
+          0.7,
+          9.6
+        ],
+        "spearman_rho": 0.9891
+      }
+    },
+    "50M": {
+      "n_cells": 47,
+      "n_blocks": 10,
+      "pred_raw": {
+        "mape": 221.23,
+        "mape_ci95": [
+          97.5,
+          405.9
+        ],
+        "mdape": 46.34,
+        "mdape_ci95": [
+          27.3,
+          159.6
+        ],
+        "cost60s_mape": 106.98,
+        "cost60s_ci95": [
+          47.3,
+          171.7
+        ],
+        "spearman_rho": 0.9221
+      },
+      "pred_scalar_loso": {
+        "mape": 302.86,
+        "mape_ci95": [
+          136.8,
+          544.9
+        ],
+        "mdape": 84.91,
+        "mdape_ci95": [
+          29.4,
+          240.5
+        ],
+        "cost60s_mape": 147.31,
+        "cost60s_ci95": [
+          63.6,
+          237.0
+        ],
+        "spearman_rho": 0.9221
+      },
+      "pred_rv_loso": {
+        "mape": 92.09,
+        "mape_ci95": [
+          59.2,
+          131.0
+        ],
+        "mdape": 44.9,
+        "mdape_ci95": [
+          21.0,
+          74.6
+        ],
+        "cost60s_mape": 28.38,
+        "cost60s_ci95": [
+          15.1,
+          42.9
+        ],
+        "spearman_rho": 0.96
+      },
+      "pred_rv_loeo": {
+        "mape": 93.76,
+        "mape_ci95": [
+          61.3,
+          132.5
+        ],
+        "mdape": 39.34,
+        "mdape_ci95": [
+          32.9,
+          64.3
+        ],
+        "cost60s_mape": 25.92,
+        "cost60s_ci95": [
+          14.9,
+          38.1
+        ],
+        "spearman_rho": 0.9558
+      }
+    },
+    "50M_NON_MARIADB": {
+      "n_cells": 38,
+      "n_blocks": 10,
+      "pred_raw": {
+        "mape": 122.65,
+        "mape_ci95": [
+          65.4,
+          185.9
+        ],
+        "mdape": 40.31,
+        "mdape_ci95": [
+          24.1,
+          193.4
+        ],
+        "cost60s_mape": 65.93,
+        "cost60s_ci95": [
+          22.4,
+          113.1
+        ],
+        "spearman_rho": 0.9549
+      },
+      "pred_scalar_loso": {
+        "mape": 174.97,
+        "mape_ci95": [
+          90.6,
+          265.6
+        ],
+        "mdape": 67.33,
+        "mdape_ci95": [
+          21.1,
+          284.9
+        ],
+        "cost60s_mape": 92.74,
+        "cost60s_ci95": [
+          30.0,
+          160.6
+        ],
+        "spearman_rho": 0.9549
+      },
+      "pred_rv_loso": {
+        "mape": 73.88,
+        "mape_ci95": [
+          45.9,
+          102.8
+        ],
+        "mdape": 47.15,
+        "mdape_ci95": [
+          19.8,
+          81.8
+        ],
+        "cost60s_mape": 17.86,
+        "cost60s_ci95": [
+          6.9,
+          29.9
+        ],
+        "spearman_rho": 0.9683
+      },
+      "pred_rv_loeo": {
+        "mape": 76.76,
+        "mape_ci95": [
+          49.8,
+          108.7
+        ],
+        "mdape": 38.69,
+        "mdape_ci95": [
+          32.7,
+          64.4
+        ],
+        "cost60s_mape": 14.89,
+        "cost60s_ci95": [
+          6.4,
+          24.3
+        ],
+        "spearman_rho": 0.9648
+      }
+    }
+  },
+  "extrap_le10m_to_100m_stats": {
+    "ALL_100M": {
+      "n_cells": 47,
+      "n_blocks": 10,
+      "pred_naive10x": {
+        "mape": 108.13,
+        "mape_ci95": [
+          42.8,
+          218.8
+        ],
+        "mdape": 40.88,
+        "mdape_ci95": [
+          33.6,
+          62.5
+        ],
+        "cost60s_mape": 31.06,
+        "cost60s_ci95": [
+          19.3,
+          47.2
+        ],
+        "spearman_rho": 0.8934
+      },
+      "pred_raw": {
+        "mape": 65.57,
+        "mape_ci95": [
+          38.6,
+          94.0
+        ],
+        "mdape": 23.48,
+        "mdape_ci95": [
+          17.9,
+          31.4
+        ],
+        "cost60s_mape": 46.72,
+        "cost60s_ci95": [
+          19.9,
+          75.8
+        ],
+        "spearman_rho": 0.9537
+      },
+      "pred_scalar_loso": {
+        "mape": 142.9,
+        "mape_ci95": [
+          90.0,
+          201.0
+        ],
+        "mdape": 57.54,
+        "mdape_ci95": [
+          51.0,
+          65.4
+        ],
+        "cost60s_mape": 99.69,
+        "cost60s_ci95": [
+          43.3,
+          161.0
+        ],
+        "spearman_rho": 0.9537
+      },
+      "pred_rv_loso": {
+        "mape": 105.09,
+        "mape_ci95": [
+          66.3,
+          150.1
+        ],
+        "mdape": 54.76,
+        "mdape_ci95": [
+          36.4,
+          70.9
+        ],
+        "cost60s_mape": 69.24,
+        "cost60s_ci95": [
+          31.4,
+          110.9
+        ],
+        "spearman_rho": 0.9557
+      },
+      "pred_rv_loeo": {
+        "mape": 103.31,
+        "mape_ci95": [
+          64.4,
+          148.3
+        ],
+        "mdape": 54.12,
+        "mdape_ci95": [
+          36.3,
+          64.4
+        ],
+        "cost60s_mape": 68.09,
+        "cost60s_ci95": [
+          30.4,
+          109.6
+        ],
+        "spearman_rho": 0.9572
+      }
+    },
+    "NON_CLIFF_100M": {
+      "n_cells": 29,
+      "n_blocks": 10,
+      "pred_naive10x": {
+        "mape": 114.54,
+        "mape_ci95": [
+          29.8,
+          260.1
+        ],
+        "mdape": 33.94,
+        "mdape_ci95": [
+          23.1,
+          47.4
+        ],
+        "cost60s_mape": 7.83,
+        "cost60s_ci95": [
+          3.3,
+          12.3
+        ],
+        "spearman_rho": 0.87
+      },
+      "pred_raw": {
+        "mape": 30.2,
+        "mape_ci95": [
+          18.0,
+          47.1
+        ],
+        "mdape": 17.85,
+        "mdape_ci95": [
+          12.5,
+          25.2
+        ],
+        "cost60s_mape": 2.83,
+        "cost60s_ci95": [
+          0.5,
+          6.0
+        ],
+        "spearman_rho": 0.9591
+      },
+      "pred_scalar_loso": {
+        "mape": 79.3,
+        "mape_ci95": [
+          51.6,
+          120.8
+        ],
+        "mdape": 57.77,
+        "mdape_ci95": [
+          48.3,
+          83.0
+        ],
+        "cost60s_mape": 15.07,
+        "cost60s_ci95": [
+          5.5,
+          24.5
+        ],
+        "spearman_rho": 0.9591
+      },
+      "pred_rv_loso": {
+        "mape": 72.84,
+        "mape_ci95": [
+          56.0,
+          93.7
+        ],
+        "mdape": 65.5,
+        "mdape_ci95": [
+          49.8,
+          76.2
+        ],
+        "cost60s_mape": 17.43,
+        "cost60s_ci95": [
+          5.5,
+          29.5
+        ],
+        "spearman_rho": 0.9818
+      },
+      "pred_rv_loeo": {
+        "mape": 68.79,
+        "mape_ci95": [
+          52.3,
+          89.8
+        ],
+        "mdape": 57.75,
+        "mdape_ci95": [
+          44.1,
+          66.5
+        ],
+        "cost60s_mape": 14.57,
+        "cost60s_ci95": [
+          4.6,
+          25.0
+        ],
+        "spearman_rho": 0.9828
+      }
+    },
+    "BTREE_SPILL_100M": {
+      "n_cells": 18,
+      "n_blocks": 9,
+      "pred_naive10x": {
+        "mape": 97.79,
+        "mape_ci95": [
+          43.3,
+          163.7
+        ],
+        "mdape": 45.05,
+        "mdape_ci95": [
+          33.6,
+          92.1
+        ],
+        "cost60s_mape": 68.5,
+        "cost60s_ci95": [
+          37.2,
+          114.3
+        ],
+        "spearman_rho": 0.6058
+      },
+      "pred_raw": {
+        "mape": 122.57,
+        "mape_ci95": [
+          53.2,
+          199.5
+        ],
+        "mdape": 31.59,
+        "mdape_ci95": [
+          25.5,
+          65.1
+        ],
+        "cost60s_mape": 117.43,
+        "cost60s_ci95": [
+          48.3,
+          193.5
+        ],
+        "spearman_rho": 0.6801
+      },
+      "pred_scalar_loso": {
+        "mape": 245.37,
+        "mape_ci95": [
+          94.8,
+          412.5
+        ],
+        "mdape": 51.95,
+        "mdape_ci95": [
+          36.8,
+          72.7
+        ],
+        "cost60s_mape": 236.02,
+        "cost60s_ci95": [
+          86.3,
+          399.0
+        ],
+        "spearman_rho": 0.6801
+      },
+      "pred_rv_loso": {
+        "mape": 157.04,
+        "mape_ci95": [
+          53.7,
+          275.5
+        ],
+        "mdape": 29.14,
+        "mdape_ci95": [
+          12.4,
+          82.5
+        ],
+        "cost60s_mape": 152.71,
+        "cost60s_ci95": [
+          51.6,
+          266.8
+        ],
+        "spearman_rho": 0.709
+      },
+      "pred_rv_loeo": {
+        "mape": 158.93,
+        "mape_ci95": [
+          57.9,
+          275.6
+        ],
+        "mdape": 29.76,
+        "mdape_ci95": [
+          16.1,
+          82.0
+        ],
+        "cost60s_mape": 154.33,
+        "cost60s_ci95": [
+          55.2,
+          266.7
+        ],
+        "spearman_rho": 0.7172
+      }
+    }
+  }
+}

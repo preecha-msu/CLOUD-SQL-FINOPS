@@ -1,7 +1,7 @@
 import json, re, shutil, subprocess, urllib.request
 from pathlib import Path
 
-V2      = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2      = Path(__file__).resolve().parents[2]
 ANA_DIR = V2 / "08_analysis_and_manuscript_v2"
 SCR_DIR = V2 / "07_experiments_v2/scripts"
 

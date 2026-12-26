@@ -1,7 +1,7 @@
 import csv, datetime, hashlib, json, subprocess, sys, time
 from pathlib import Path
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 SCRIPTS   = V2 / "07_experiments_v2/scripts"
 RAW_DIR   = V2 / "07_experiments_v2/raw_logs"
 WORKER    = SCRIPTS / "v2_isolated_worker.py"

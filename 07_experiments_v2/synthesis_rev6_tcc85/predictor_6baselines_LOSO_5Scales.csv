@@ -1,0 +1,7 @@
+Model,MAPE_pct,MdAPE_pct,MAE_s,RMSE_s,R2,Cost60s_MAPE_pct,Cost60s_Regret_pct,PI90_Coverage_pct,Neg_Preds_Clipped
+M1_Uncalibrated_Local,78.76,31.61,47.61,235.52,-0.6856,22.99,0.0,75.2,0
+M2_Scalar_Ratio,95.92,24.85,58.87,292.82,-1.6055,30.68,0.0,76.6,0
+M3_OLS_Linear,6398.01,370.41,50.44,181.49,-0.0009,23.48,0.0,93.9,22
+M4_Ridge_ElasticNet,4761.65,388.59,47.48,174.65,0.073,22.12,0.0,93.9,17
+M5_Random_Forest,55.15,25.15,31.49,163.37,0.189,10.93,0.0,92.4,0
+M6_Physics_RV_Eq7_NNLS,46.81,36.17,26.97,135.76,0.4399,9.88,0.0,90.3,0

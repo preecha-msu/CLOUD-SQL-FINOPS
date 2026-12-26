@@ -1,6 +1,6 @@
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 pb2 = (V2 / "07_experiments_v2/scripts/phaseB_step2_run_local_fair_baselines_and_forensics.py").read_text("utf-8", errors="replace").splitlines()
 print("=== [PHASE B STEP 2 FAIR M4 LINES 112-225] ===")
 for i in range(111, min(225, len(pb2))):

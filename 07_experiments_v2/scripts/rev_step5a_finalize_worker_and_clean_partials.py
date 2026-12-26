@@ -14,7 +14,7 @@ import ast
 import shutil
 from pathlib import Path
 
-V2    = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2    = Path(__file__).resolve().parents[2]
 OUT_C = V2 / "07_experiments_v2/raw_logs/gcp_phaseC_multivm_calibration"
 ARCH  = V2 / "07_experiments_v2/raw_logs/_archived_partial_runs"
 WP    = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"

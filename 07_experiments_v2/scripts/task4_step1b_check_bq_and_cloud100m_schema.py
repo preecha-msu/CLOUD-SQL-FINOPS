@@ -1,7 +1,7 @@
 import json, subprocess
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 PRJ = "cascade-sql-v4-msu-2026"
 
 print("=== [1] Existing gcp_billing_reconciliation.json Summary ===")

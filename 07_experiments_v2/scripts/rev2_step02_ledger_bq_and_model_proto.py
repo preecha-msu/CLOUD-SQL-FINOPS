@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import least_squares
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 EXP = V2 / "07_experiments_v2"
 
 print("=== [B1.a] 7-VM LIFECYCLE LEDGER & PROVISIONING/BOOT OVERHEAD AUDIT ===")

@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, psycopg, pymysql
 from scipy import stats
 
-V2        = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2        = Path(__file__).resolve().parents[2]
 RAW_CSV   = V2 / "07_experiments_v2/raw_logs/telemetry_v2_onprem_4engines_1120runs.csv"
 PROC_CSV  = V2 / "07_experiments_v2/processed_csv/summary_v2_onprem_1120runs_stats.csv"
 CFG_FILE  = V2 / "07_experiments_v2/scripts/v2_engines_config.json"

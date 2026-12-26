@@ -1,0 +1,296 @@
+{
+  "project_title_code": "CLOUD-SQL-FINOPS",
+  "rate_w2_360e2e_usd_per_hr": 0.48059,
+  "artifacts": {
+    "B1_1_DDL": {
+      "file": "telemetry_rev3_cloud_mysql_ddl_threads_2m_N2D_W1A_CTL.csv",
+      "rows": 20,
+      "bytes": 2965,
+      "sha256": "15ce6f70204844e0290507ee3166343dc00a62362ed79837203401f594407155"
+    },
+    "B1_2_PARQUET": {
+      "file": "telemetry_rev3_cloud_duckdb_sf10_parquet_build_N2D_W1A_CTL.csv",
+      "rows": 3,
+      "bytes": 372,
+      "sha256": "946a186795e7e30aaa095d4917240489fdd1d96b039847b7a22885620131d5cb"
+    },
+    "B1_3_FORENSIC": {
+      "file": "telemetry_rev3_cloud_mariadb_mysql_sf10_q6_q12_forensics_N2D_W1A_CTL.csv",
+      "rows": 24,
+      "bytes": 3480,
+      "sha256": "1660b7ad56187af7fde7b49e63edce65a3c939045b43e9c5ab558a2d6e466689"
+    },
+    "B1_3_EXPLAIN": {
+      "file": "explain_rev3_cloud_mariadb_mysql_sf10_q6_q12_N2D_W1A_CTL.json",
+      "rows": 1,
+      "bytes": 15683,
+      "sha256": "b90d696e4e1d0c10bead0680c9c39201f419c47f40e38d813c5c516c3d7e17ef"
+    },
+    "B2A_150G": {
+      "file": "telemetry_rev3_cloud_disk_throttle_PD_SSD_150G_N2D_W1B_150NV.csv",
+      "rows": 8,
+      "bytes": 1297,
+      "sha256": "312d533713383a3c23a61506a9c21f5df68b75702bc994e3d02933e10f8bc6b5"
+    },
+    "B2A_NVME": {
+      "file": "telemetry_rev3_cloud_disk_throttle_LOCAL_NVME_375G_N2D_W1B_150NV.csv",
+      "rows": 8,
+      "bytes": 1327,
+      "sha256": "97a209b9eb74e63ec241639d634e7a5242e351219ec05292bb4d3fbb61810151"
+    },
+    "B2B_360G": {
+      "file": "telemetry_rev3_cloud_disk_throttle_PD_SSD_360G_N2D_W2_360E2E.csv",
+      "rows": 8,
+      "bytes": 1295,
+      "sha256": "413c4211956b1737b2c2c535ab02ef21f98b70b13ddf5ea4136fc933a793eeec"
+    },
+    "B3_100M_E2E": {
+      "file": "telemetry_rev3_cloud_100m_e2e_enginetuned_vs_uniform_N2D_W2_360E2E.csv",
+      "rows": 15,
+      "bytes": 2305,
+      "sha256": "f18a86c62f0e1dfa0f243307e5e38eaa060193bc0604a1918638af312a713088"
+    }
+  },
+  "b1_1_ddl_threads_medians_s": {
+    "MARIADB123": 20.833,
+    "MYSQL84": 12.95
+  },
+  "b1_2_duckdb_sf10_parquet": {
+    "csv_to_zstd3_parquet_s_median": 39.022,
+    "warm_parquet_q6_s_median": 0.3631,
+    "parquet_total_mib_median": 1825.47
+  },
+  "b1_3_warm_forensics": [
+    {
+      "engine": "MARIADB123",
+      "schema_mode": "CLUSTERED_PK_AND_RECEIPT_IDX",
+      "query_id": "TPCH_Q12",
+      "elapsed_s": 123.45,
+      "phys_read_mib_est": 4396.245,
+      "logical_read_reqs": 1411441.0
+    },
+    {
+      "engine": "MARIADB123",
+      "schema_mode": "CLUSTERED_PK_AND_RECEIPT_IDX",
+      "query_id": "TPCH_Q6",
+      "elapsed_s": 2.812,
+      "phys_read_mib_est": 0.0,
+      "logical_read_reqs": 24926.0
+    },
+    {
+      "engine": "MARIADB123",
+      "schema_mode": "NO_PK_HEAP_CLUSTER",
+      "query_id": "TPCH_Q12",
+      "elapsed_s": 122.878,
+      "phys_read_mib_est": 3424.78,
+      "logical_read_reqs": 225199564.0
+    },
+    {
+      "engine": "MARIADB123",
+      "schema_mode": "NO_PK_HEAP_CLUSTER",
+      "query_id": "TPCH_Q6",
+      "elapsed_s": 15.315,
+      "phys_read_mib_est": 0.0,
+      "logical_read_reqs": 550170.0
+    },
+    {
+      "engine": "MYSQL84",
+      "schema_mode": "CLUSTERED_PK_AND_RECEIPT_IDX",
+      "query_id": "TPCH_Q12",
+      "elapsed_s": 68.436,
+      "phys_read_mib_est": 1349.28,
+      "logical_read_reqs": 1972794.0
+    },
+    {
+      "engine": "MYSQL84",
+      "schema_mode": "CLUSTERED_PK_AND_RECEIPT_IDX",
+      "query_id": "TPCH_Q6",
+      "elapsed_s": 2.637,
+      "phys_read_mib_est": 0.0,
+      "logical_read_reqs": 29852.0
+    },
+    {
+      "engine": "MYSQL84",
+      "schema_mode": "NO_PK_HEAP_CLUSTER",
+      "query_id": "TPCH_Q12",
+      "elapsed_s": 27.127,
+      "phys_read_mib_est": 0.0,
+      "logical_read_reqs": 61392961.0
+    },
+    {
+      "engine": "MYSQL84",
+      "schema_mode": "NO_PK_HEAP_CLUSTER",
+      "query_id": "TPCH_Q6",
+      "elapsed_s": 22.195,
+      "phys_read_mib_est": 0.0,
+      "logical_read_reqs": 60512378.0
+    }
+  ],
+  "b2_50m_lodso": [
+    {
+      "engine": "MARIADB123",
+      "storage_tier": "LOCAL_NVME",
+      "disk_gib": 375,
+      "s1_bulk_load_s": 118.983,
+      "s2a_ctas_clean_s": 3686.033,
+      "s2b_pk_sec_idx_s": 695.35,
+      "s2_total_s": 4381.383,
+      "nvme_ref_s": 4381.383,
+      "ratio_vs_nvme": 1.0,
+      "lodso": 0.0
+    },
+    {
+      "engine": "MARIADB123",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 150,
+      "s1_bulk_load_s": 119.795,
+      "s2a_ctas_clean_s": 3195.2725,
+      "s2b_pk_sec_idx_s": 414.4305,
+      "s2_total_s": 3609.7035,
+      "nvme_ref_s": 4381.383,
+      "ratio_vs_nvme": 0.8239,
+      "lodso": -0.1937
+    },
+    {
+      "engine": "MARIADB123",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 360,
+      "s1_bulk_load_s": 120.388,
+      "s2a_ctas_clean_s": 3587.1585,
+      "s2b_pk_sec_idx_s": 424.1885,
+      "s2_total_s": 4011.347,
+      "nvme_ref_s": 4381.383,
+      "ratio_vs_nvme": 0.9155,
+      "lodso": -0.0882
+    },
+    {
+      "engine": "MYSQL84",
+      "storage_tier": "LOCAL_NVME",
+      "disk_gib": 375,
+      "s1_bulk_load_s": 139.531,
+      "s2a_ctas_clean_s": 200.9825,
+      "s2b_pk_sec_idx_s": 157.425,
+      "s2_total_s": 358.4075,
+      "nvme_ref_s": 358.4075,
+      "ratio_vs_nvme": 1.0,
+      "lodso": 0.0
+    },
+    {
+      "engine": "MYSQL84",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 150,
+      "s1_bulk_load_s": 138.243,
+      "s2a_ctas_clean_s": 201.218,
+      "s2b_pk_sec_idx_s": 162.179,
+      "s2_total_s": 363.397,
+      "nvme_ref_s": 358.4075,
+      "ratio_vs_nvme": 1.0139,
+      "lodso": 0.0138
+    },
+    {
+      "engine": "MYSQL84",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 360,
+      "s1_bulk_load_s": 137.32,
+      "s2a_ctas_clean_s": 199.731,
+      "s2b_pk_sec_idx_s": 161.2015,
+      "s2_total_s": 360.932,
+      "nvme_ref_s": 358.4075,
+      "ratio_vs_nvme": 1.007,
+      "lodso": 0.007
+    },
+    {
+      "engine": "PG17",
+      "storage_tier": "LOCAL_NVME",
+      "disk_gib": 375,
+      "s1_bulk_load_s": 46.73,
+      "s2a_ctas_clean_s": 99.8515,
+      "s2b_pk_sec_idx_s": 45.9205,
+      "s2_total_s": 145.7715,
+      "nvme_ref_s": 145.7715,
+      "ratio_vs_nvme": 1.0,
+      "lodso": 0.0
+    },
+    {
+      "engine": "PG17",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 150,
+      "s1_bulk_load_s": 47.197,
+      "s2a_ctas_clean_s": 99.731,
+      "s2b_pk_sec_idx_s": 46.352,
+      "s2_total_s": 146.083,
+      "nvme_ref_s": 145.7715,
+      "ratio_vs_nvme": 1.0021,
+      "lodso": 0.0021
+    },
+    {
+      "engine": "PG17",
+      "storage_tier": "PD_SSD",
+      "disk_gib": 360,
+      "s1_bulk_load_s": 45.074,
+      "s2a_ctas_clean_s": 95.5885,
+      "s2b_pk_sec_idx_s": 41.216,
+      "s2_total_s": 136.8045,
+      "nvme_ref_s": 145.7715,
+      "ratio_vs_nvme": 0.9385,
+      "lodso": -0.0635
+    }
+  ],
+  "b2_100m_pg17_s2_medians_s": {
+    "LOCAL_NVME_375G": 298.818,
+    "PD_SSD_150G": 304.722,
+    "PD_SSD_360G": 282.082
+  },
+  "b3_100m_e2e_medians": [
+    {
+      "engine": "CLICKHOUSE",
+      "tuning_profile": "ENGINE_TUNED",
+      "s1_load_s": 19.739,
+      "s2_cleanse_idx_s": 40.743,
+      "s3_join_agg_s": 1.452,
+      "s4_persist_ckpt_s": 206.692,
+      "e2e_total_s": 268.747,
+      "cost_usd_per_100m_run": 0.0359
+    },
+    {
+      "engine": "CLICKHOUSE",
+      "tuning_profile": "UNIFORM_65PCT",
+      "s1_load_s": 19.831,
+      "s2_cleanse_idx_s": 40.383,
+      "s3_join_agg_s": 3.632,
+      "s4_persist_ckpt_s": 216.538,
+      "e2e_total_s": 279.608,
+      "cost_usd_per_100m_run": 0.0373
+    },
+    {
+      "engine": "DUCKDB",
+      "tuning_profile": "ENGINE_TUNED",
+      "s1_load_s": 15.955,
+      "s2_cleanse_idx_s": 23.988,
+      "s3_join_agg_s": 0.354,
+      "s4_persist_ckpt_s": 23.914,
+      "e2e_total_s": 64.24,
+      "cost_usd_per_100m_run": 0.0086
+    },
+    {
+      "engine": "PG17",
+      "tuning_profile": "ENGINE_TUNED",
+      "s1_load_s": 64.174,
+      "s2_cleanse_idx_s": 202.636,
+      "s3_join_agg_s": 16.451,
+      "s4_persist_ckpt_s": 0.332,
+      "e2e_total_s": 284.12,
+      "cost_usd_per_100m_run": 0.0379
+    },
+    {
+      "engine": "PG17",
+      "tuning_profile": "UNIFORM_65PCT",
+      "s1_load_s": 63.875,
+      "s2_cleanse_idx_s": 305.299,
+      "s3_join_agg_s": 65.688,
+      "s4_persist_ckpt_s": 0.297,
+      "e2e_total_s": 435.887,
+      "cost_usd_per_100m_run": 0.0582
+    }
+  ]
+}

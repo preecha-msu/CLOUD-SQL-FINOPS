@@ -6,7 +6,7 @@ while preserving all 36 verified telemetry CSVs, scripts, and IEEE TCC manuscrip
 """
 from pathlib import Path
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 FENCE = chr(96) * 3
 
 # 1. COVER_LETTER_IEEE_TCC.txt

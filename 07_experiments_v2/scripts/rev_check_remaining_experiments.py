@@ -4,7 +4,7 @@ import ast, shutil, subprocess
 from pathlib import Path
 import pandas as pd
 
-V2 = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2 = Path(__file__).resolve().parents[2]
 P4 = V2 / "07_experiments_v2/raw_logs/gcp_rev_phase4_multivm_warm"
 WK = V2 / "07_experiments_v2/gcp_cloud_payload/finops_unified_warm_benchmark_worker.py"
 

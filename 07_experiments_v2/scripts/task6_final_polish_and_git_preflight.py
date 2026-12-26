@@ -1,7 +1,7 @@
 import hashlib, json, re, subprocess
 from pathlib import Path
 
-V2  = Path(r"E:\TeachPree\Research_Academic_Services\PLSQL-FINOPS-V2")
+V2  = Path(__file__).resolve().parents[2]
 SUB = V2 / "08_analysis_and_manuscript_v2/ieee_tcc_submission"
 
 # 1. Fix line 109 Overfull \hbox (7.25pt) in main.tex via \allowbreak around '='
